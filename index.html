@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>مكتبتي الدراسية</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1d4e5f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مكتبتي">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -378,7 +387,7 @@ function drawMeta(){
  $('meta').innerHTML=(hij?'<span>'+hij+'</span>':'')
   +'<span>'+(nr?'أقرب اختبار: <b>'+nr.s.name+'</b> '+daysTxt(nr.n):'لم تحدد مواعيد الاختبارات بعد')+'</span>'
   +'<span>مذاكرة هذا الأسبوع: <b>'+(tot?hm(tot):'لا شيء بعد')+'</b></span>'
-  +'<button class="btn" id="setBtn">مواعيد الاختبارات والأهداف</button>';
+  +'<span style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn" id="setBtn">مواعيد الاختبارات والأهداف</button>'+(canInstall?'<button class="btn" id="instBtn">تثبيت التطبيق</button>':'')+'</span>';
 }
 const hr=new Date().getHours();
 $('hi').textContent=(hr<12?'صباح الخير':'مساء الخير')+' يا علي، اختر مجلّداً من الرف.';
@@ -492,6 +501,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('modal').innerHTM
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(byId(h))open(h)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
 
+/* التثبيت كتطبيق */
+let canInstall=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();canInstall=e;drawMeta()});
+window.addEventListener('appinstalled',()=>{canInstall=null;drawMeta()});
+$('meta').addEventListener('click',async e=>{if(!e.target.closest('#instBtn')||!canInstall)return;canInstall.prompt();try{await canInstall.userChoice}catch(x){}canInstall=null;drawMeta()});
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 /* البداية */
 drawMeta();
 const h0=location.hash.slice(1),l0=store.get('last');
