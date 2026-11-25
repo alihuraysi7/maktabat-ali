@@ -1,0 +1,404 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>تدريب أساسيات الرياضيات</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Noto+Kufi+Arabic:wght@600;800&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Layout: one centered exam card (max 680px) — mode tabs, progress rail, question, feedback, then a result sheet */
+:root{
+  --bg:#eef2f0; --paper:#ffffff; --ink:#17231e; --muted:#5b6b64; --line:#d5dfda;
+  --board:#2c5a47; --board-ink:#ffffff; --chalk:#e7f1ec;
+  --ok:#1d7a4f; --ok-bg:#e1f3e9; --bad:#b03a2e; --bad-bg:#fbe7e4; --amber:#b9770e;
+  --f-display:"Noto Kufi Arabic","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;
+  --f-math:"STIX Two Text","Cambria Math","Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#101a16; --paper:#17241f; --ink:#e6eeea; --muted:#9db0a7; --line:#2b3b34;
+  --board:#3f8a6b; --board-ink:#0d1713; --chalk:#1f3129;
+  --ok:#5fd09a; --ok-bg:#163527; --bad:#f08a7d; --bad-bg:#3a1d19; --amber:#e9b04f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#101a16; --paper:#17241f; --ink:#e6eeea; --muted:#9db0a7; --line:#2b3b34;
+  --board:#3f8a6b; --board-ink:#0d1713; --chalk:#1f3129;
+  --ok:#5fd09a; --ok-bg:#163527; --bad:#f08a7d; --bad-bg:#3a1d19; --amber:#e9b04f; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.7;direction:rtl;
+  padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:680px;margin:0 auto;display:grid;gap:16px}
+header{display:grid;gap:4px}
+.eyebrow{font-size:13px;color:var(--board);font-weight:700;letter-spacing:.02em}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(22px,5vw,30px);margin:0;line-height:1.4;text-wrap:balance}
+.sub{color:var(--muted);margin:0;font-size:14px}
+.tabs{display:flex;gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:4px;flex-wrap:wrap}
+.tabs button{flex:1 1 0;min-width:0;border:0;background:transparent;color:var(--ink);font:500 14px var(--f-body);padding:8px 6px;border-radius:9px;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--board);color:var(--board-ink);font-weight:700}
+.tabs small{opacity:.75;font-weight:400}
+.rail{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{flex:1;height:6px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--board);width:0;transition:width .3s}
+.score{font-weight:700;color:var(--ink)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:14px}
+.qtag{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.chip{background:var(--chalk);color:var(--board);border-radius:20px;padding:2px 10px;font-weight:700;font-size:12px}
+.q{font-size:18px;font-weight:500;margin:0;line-height:1.9}
+.opts{display:grid;gap:8px}
+.opts.tf{grid-template-columns:1fr 1fr}
+.opt{display:flex;align-items:center;gap:10px;width:100%;text-align:right;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);
+  font:inherit;font-size:16px;padding:10px 14px;border-radius:12px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--board)}
+.opt:focus-visible,.btn:focus-visible,.tabs button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.opt .k{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--chalk);color:var(--board);font-weight:700;font-size:14px;font-family:var(--f-math)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}
+.opt.ok .k{background:var(--ok);color:var(--paper)}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}
+.opt.bad .k{background:var(--bad);color:var(--paper)}
+.opt.dim{opacity:.55}
+.fb{border-radius:12px;padding:12px 14px;font-size:15px}
+.fb.ok{background:var(--ok-bg)}.fb.bad{background:var(--bad-bg)}
+.fb b{display:block;margin-bottom:2px}
+.fb.ok b{color:var(--ok)}.fb.bad b{color:var(--bad)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:11px;padding:10px 18px;font:700 15px var(--f-body);cursor:pointer;background:var(--board);color:var(--board-ink)}
+.btn.ghost{background:transparent;color:var(--board);border:1.5px solid var(--board)}
+.m{font-family:var(--f-math);font-size:1.08em;white-space:nowrap;unicode-bidi:isolate;direction:ltr}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-size:.82em;margin:0 1px}
+.frac>span:first-child{border-bottom:1.2px solid currentColor;padding:0 2px}
+.res-top{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.big{font-family:var(--f-display);font-weight:800;font-size:44px;line-height:1;color:var(--board);font-variant-numeric:tabular-nums}
+.big small{font-size:20px;color:var(--muted)}
+.verdict{font-weight:700;font-size:17px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.split div{background:var(--chalk);border-radius:10px;padding:8px 12px;font-size:14px}
+.split b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.review{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.review li{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px;display:grid;gap:4px;min-width:0}
+.review .ans{color:var(--ok);font-weight:700}
+.review .yours{color:var(--bad)}
+h2{font-family:var(--f-display);font-size:17px;margin:4px 0 0}
+.foot{color:var(--muted);font-size:12.5px;text-align:center}
+@media (max-width:420px){.opts.tf{grid-template-columns:1fr}.card{padding:16px}.q{font-size:17px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">مراجعة الميدترم</span>
+    <h1>تدريب تفاعلي: صح وخطأ واختيار من متعدد</h1>
+    <p class="sub">أجب عن السؤال وستظهر لك الإجابة الصحيحة وشرحها فوراً. كل مرة تبدأ فيها تتولد أسئلة جديدة بأرقام مختلفة، فلن تتكرر عليك نفس الأسئلة.</p>
+  </header>
+
+  <div class="tabs" role="group" aria-label="نوع الأسئلة">
+    <button id="m-all" data-mode="all" aria-pressed="true">الكل <small>(٣٠)</small></button>
+    <button id="m-tf" data-mode="tf" aria-pressed="false">صح وخطأ <small>(١٤)</small></button>
+    <button id="m-mc" data-mode="mc" aria-pressed="false">اختيار <small>(١٦)</small></button>
+  </div>
+
+  <div class="rail"><span id="pos">١ / ٣٠</span><div class="bar"><i id="barfill"></i></div><span>الصحيح: <span class="score" id="sc">٠</span></span></div>
+
+  <main id="stage"></main>
+  <p class="foot">إعداد ومراجعة: علي حريصي</p>
+</div>
+
+<script>
+// Markup: {…} = math (LTR), [a|b] = fraction inside math
+const BANK=[
+ // ---- True / False ----
+ {t:'tf',topic:'المجموعات',q:'العدد {0} عدد كلي.',a:true,e:'الأعداد الكلية {𝕎 = {0, 1, 2, …}} تبدأ من الصفر.'},
+ {t:'tf',topic:'المجموعات',q:'العدد {−3} عدد طبيعي.',a:false,e:'الطبيعية تبدأ من {1}. العدد {−3} صحيح {ℤ} وليس طبيعياً.'},
+ {t:'tf',topic:'المجموعات',q:'العدد {[1|3]} عدد نسبي.',a:true,e:'كل عدد يُكتب على صورة كسر {[a|b]} حيث {b ≠ 0} هو عدد نسبي.'},
+ {t:'tf',topic:'المجموعات',q:'العدد {π} نسبي لأنه يساوي {3.14} تماماً.',a:false,e:'{π} غير نسبي، و{3.14} أو {[22|7]} مجرد تقريب له.'},
+ {t:'tf',topic:'المجموعات',q:'كل عدد طبيعي هو عدد صحيح.',a:true,e:'{ℕ ⊂ 𝕎 ⊂ ℤ}، فكل طبيعي هو صحيح.'},
+ {t:'tf',topic:'المحايد والنظير',q:'العنصر المحايد لعملية الضرب هو {0}.',a:false,e:'المحايد الضربي هو {1} لأن {a × 1 = a}. أما {0} فهو المحايد الجمعي.'},
+ {t:'tf',topic:'المحايد والنظير',q:'النظير الضربي للعدد {8} هو {[1|8]}.',a:true,e:'{8 × [1|8] = 1}.'},
+ {t:'tf',topic:'الأس صفر',q:'{(−5)⁰ = −1}',a:false,e:'أي عدد غير الصفر أسه صفر يساوي {1}، حتى لو كان سالباً: {(−5)⁰ = 1}.'},
+ {t:'tf',topic:'الأس صفر',q:'{1¹⁰⁰ = 1}',a:true,e:'الواحد مرفوعاً لأي قوة يساوي {1}.'},
+ {t:'tf',topic:'ترتيب العمليات',q:'{3 + 4 × 2 = 14}',a:false,e:'الضرب قبل الجمع: {3 + 8 = 11}.'},
+ {t:'tf',topic:'النسبة المئوية',q:'{20% = [1|5]}',a:true,e:'{[20|100] = [1|5]} بقسمة البسط والمقام على {20}.'},
+ {t:'tf',topic:'التقريب',q:'تقريب {7.649} لأقرب جزء من مئة هو {7.65}.',a:true,e:'المنزلة الثانية هي {4}، والتالي {9 ≥ 5} فنضيف {1}: {7.65}.'},
+ {t:'tf',topic:'الدرجة الثانية',q:'إذا كان المميز {Δ} موجباً فللمعادلة حلان حقيقيان مختلفان.',a:true,e:'{Δ > 0}: حلان. {Δ = 0}: حل واحد. {Δ < 0}: لا يوجد حل حقيقي.'},
+ {t:'tf',topic:'الدرجة الثانية',q:'في القانون العام، إذا كانت {b = −6} فإن {−b = −6}.',a:false,e:'{−b = −(−6) = +6}. هذه هي النقطة التي أخطأت فيها في الاختبار التجريبي، فانتبه لها.'},
+ // ---- Multiple choice ----
+ {t:'mc',topic:'المجموعات',q:'أيّ الأعداد التالية ليس عدداً صحيحاً؟',o:['{0}','{−7}','{4}','{2.5}'],a:3,e:'{2.5} عدد نسبي وليس صحيحاً. الصحيحة {{…, −1, 0, 1, …}} ليس فيها كسور.'},
+ {t:'mc',topic:'المجموعات',q:'رمز مجموعة الأعداد الحقيقية:',o:['{ℕ}','{ℤ}','{ℚ}','{ℝ}'],a:3,e:'{ℝ} هي المجموعة الشاملة التي تحتوي كل المجموعات الأخرى.'},
+ {t:'mc',topic:'المحايد والنظير',q:'النظير الجمعي للعدد {[3|4]} هو:',o:['{−[3|4]}','{[4|3]}','{−[4|3]}','{[3|4]}'],a:0,e:'نعكس الإشارة فقط: {[3|4] + (−[3|4]) = 0}. أما {[4|3]} فهو النظير الضربي.'},
+ {t:'mc',topic:'التقريب',q:'تقريب {12.3456} لأقرب جزء من ألف:',o:['{12.345}','{12.346}','{12.35}','{12.3}'],a:1,e:'المنزلة الثالثة هي {5}، والتالي {6 ≥ 5} فنضيف {1}: {12.346}.'},
+ {t:'mc',topic:'الكسور',q:'{[2|5] + [1|3] =}',o:['{[3|8]}','{[11|15]}','{[3|15]}','{[2|15]}'],a:1,e:'بالضرب التبادلي: {[2×3 + 5×1|5×3] = [6+5|15] = [11|15]}.'},
+ {t:'mc',topic:'الكسور',q:'{[4|7] ÷ [2|3] =}',o:['{[8|21]}','{[6|7]}','{[7|6]}','{[2|7]}'],a:1,e:'نقلب الثاني ونضرب: {[4|7] × [3|2] = [12|14] = [6|7]}.'},
+ {t:'mc',topic:'ترتيب العمليات',q:'{10 − 2 × (−3) =}',o:['{24}','{4}','{16}','{−16}'],a:2,e:'الضرب أولاً: {2 × (−3) = −6}، ثم {10 − (−6) = 10 + 6 = 16}.'},
+ {t:'mc',topic:'النسبة المئوية',q:'{25%} من {80} تساوي:',o:['{20}','{25}','{40}','{55}'],a:0,e:'{[25|100] × 80 = 20}.'},
+ {t:'mc',topic:'النسبة المئوية',q:'العدد {0.45} على صورة نسبة مئوية:',o:['{4.5%}','{45%}','{0.45%}','{450%}'],a:1,e:'نضرب في {100}: {0.45 × 100 = 45%}.'},
+ {t:'mc',topic:'المعادلة الخطية',q:'حل المعادلة {3x + 6 = 0}:',o:['{x = −2}','{x = 2}','{x = 3}','{x = −3}'],a:0,e:'{3x = −6}، ثم {x = [−6|3] = −2}.'},
+ {t:'mc',topic:'المعادلة الخطية',q:'حل المعادلة {2x − 1 = 9}:',o:['{x = 4}','{x = 5}','{x = 10}','{x = 8}'],a:1,e:'{2x = 9 + 1 = 10}، ثم {x = 5}.'},
+ {t:'mc',topic:'الدرجة الثانية',q:'مميز المعادلة {x² − 6x + 9 = 0} يساوي:',o:['{0}','{72}','{45}','{−36}'],a:0,e:'{Δ = (−6)² − 4(1)(9) = 36 − 36 = 0}، فللمعادلة حل واحد.'},
+ {t:'mc',topic:'الدرجة الثانية',q:'كم عدد الحلول الحقيقية للمعادلة {x² + x + 5 = 0}؟',o:['حلان','حل واحد','لا يوجد حل حقيقي','ثلاثة حلول'],a:2,e:'{Δ = 1² − 4(1)(5) = 1 − 20 = −19 < 0}.'},
+ {t:'mc',topic:'الدرجة الثانية',q:'مجموعة حل المعادلة {x² − 3x + 2 = 0}:',o:['{{1, 2}}','{{−1, −2}}','{{1, −2}}','{{3, 2}}'],a:0,e:'{Δ = 9 − 8 = 1}، و{−b = +3}، إذن {x = [3 ± 1|2]}، فيكون {x = 2} أو {x = 1}. إذا اخترت {{−1, −2}} فقد نسيت عكس إشارة {b}.'},
+ {t:'mc',topic:'نظام معادلتين',q:'في النظام {x + y = 7} و {x − y = 3}، بجمع المعادلتين نحصل على:',o:['{x = 5}','{x = 4}','{x = 10}','{y = 5}'],a:0,e:'معاملا {y} متعاكسان: {2x = 10}، ثم {x = 5}، وبالتعويض {y = 2}.'},
+ {t:'mc',topic:'المستوى الإحداثي',q:'النقطة {(4, −2)} تقع في الربع:',o:['الأول','الثاني','الثالث','الرابع'],a:3,e:'{x} موجب و{y} سالب ← الربع الرابع {(+, −)}.'}
+];
+const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function fmt(s){
+  // match balanced {…} with one nesting level (sets like {{1, 2}})
+  return esc(s).replace(/\{((?:[^{}]|\{[^{}]*\})*)\}/g,(m,inner)=>{
+    const body=inner.replace(/\[([^|\]]+)\|([^\]]+)\]/g,'<span class="frac"><span>$1</span><span>$2</span></span>');
+    return '<span class="m" dir="ltr">'+body+'</span>';
+  });
+}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+// ---------- Question generators: new numbers on every run ----------
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const rnz=(a,b)=>{let v;do{v=ri(a,b)}while(v===0);return v};
+const pk=a=>a[Math.floor(Math.random()*a.length)];
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1};
+const N=x=>x<0?'−'+(-x):String(x);
+function fr(n,d){if(d<0){n=-n;d=-d}const g=gcd(n,d);n/=g;d/=g;if(d===1)return N(n);return (n<0?'−':'')+'['+Math.abs(n)+'|'+d+']'}
+const SUP=n=>String(n).replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+function term(c,v,first){ // coefficient c of variable v ('' for constant)
+  if(c===0)return '';const a=Math.abs(c);const body=(v&&a===1)?v:a+v;
+  if(first)return (c<0?'−':'')+body;return (c<0?' − ':' + ')+body;
+}
+const poly=(a,b,c)=>term(a,'x²',true)+term(b,'x',false)+term(c,'',false);
+function mcq(base,correct,cands){
+  const seen=new Set([correct]);const ds=[];
+  for(const c of cands){if(c!=null&&!seen.has(c)){seen.add(c);ds.push(c)}if(ds.length===3)break}
+  const opts=shuffle([correct,...ds]);
+  return Object.assign(base,{t:'mc',o:opts.map(s=>/^[؀-ۿ]/.test(s)?s:'{'+s+'}'),a:opts.indexOf(correct)});
+}
+const tf=(topic,q,a,e)=>({t:'tf',topic,q,a,e});
+
+// number kinds for set questions
+const SETS=[['ℕ','الأعداد الطبيعية'],['𝕎','الأعداد الكلية'],['ℤ','الأعداد الصحيحة'],['ℚ','الأعداد النسبية'],['ℝ','الأعداد الحقيقية']];
+function randNum(){
+  const k=pk(['nat','zero','neg','frac','dec','irr']);
+  if(k==='nat'){const v=ri(1,30);return {k,s:String(v),in:[1,1,1,1,1],why:'عدد طبيعي، فهو ينتمي لكل المجموعات'}}
+  if(k==='zero')return {k,s:'0',in:[0,1,1,1,1],why:'الصفر ليس طبيعياً، لكنه كلي وصحيح ونسبي وحقيقي'};
+  if(k==='neg'){const v=ri(1,20);return {k,s:'−'+v,in:[0,0,1,1,1],why:'عدد صحيح سالب: ينتمي إلى ℤ وℚ وℝ فقط'}}
+  if(k==='frac'){let n,d;do{n=ri(1,9);d=ri(2,9)}while(n%d===0);return {k,s:fr(n,d),in:[0,0,0,1,1],why:'كسر، فهو نسبي وحقيقي وليس صحيحاً'}}
+  if(k==='dec'){const v=ri(0,9)+'.'+ri(1,9);return {k,s:v,in:[0,0,0,1,1],why:'عدد عشري منتهٍ، فهو نسبي وحقيقي وليس صحيحاً'}}
+  return {k,s:pk(['√2','√3','√5','√7','π']),in:[0,0,0,0,1],why:'عدد غير نسبي، فهو حقيقي فقط'};
+}
+function roundStr(I,dec,p){ // I integer part, dec 4-digit int, p places
+  const Nn=I*10000+dec,f=10**(4-p);let q=Math.floor(Nn/f);const next=Math.floor(Nn/(f/10))%10;const up=next>=5;if(up)q++;
+  return {r:fx(q,p),trunc:fx(up?q-1:q+1,p),next,up};
+}
+function fx(q,p){if(p===0)return String(q);const s=String(q).padStart(p+1,'0');return s.slice(0,-p)+'.'+s.slice(-p)}
+const PLACES=['لأقرب عدد صحيح','لأقرب جزء من عشرة','لأقرب جزء من مئة','لأقرب جزء من ألف'];
+const PCTS=[[5,1,20],[10,1,10],[20,1,5],[25,1,4],[40,2,5],[50,1,2],[60,3,5],[75,3,4]];
+function randQuad(){let a,b,c;a=pk([1,1,2,3]);b=rnz(-7,7);c=rnz(-6,6);return {a,b,c,D:b*b-4*a*c}}
+const count=D=>D>0?'حلان':D===0?'حل واحد':'لا يوجد حل حقيقي';
+
+const dn=x=>{const v=Math.round(x*100)/100;return v<0?'−'+(-v):String(v)};
+const ITEMS=['جهاز','هاتف','حاسوب','كتاب','تلفاز','ساعة','حقيبة','غسالة'];
+
+const TFG=[
+ ()=>{const x=randNum(),si=ri(0,4),[sym,name]=SETS[si];const yes=!!x.in[si];
+   return tf('المجموعات',`العدد {${x.s}} ينتمي إلى مجموعة ${name} {${sym}}.`,yes,`{${x.s}} ${x.why}.`)},
+ ()=>{const n=ri(2,15),mult=Math.random()<.5,truth=Math.random()<.5;
+   if(mult)return tf('المحايد والنظير',`النظير الضربي للعدد {${n}} هو {${truth?fr(1,n):'−'+n}}.`,truth,`النظير الضربي هو المقلوب: {${n} × ${fr(1,n)} = 1}. أما {−${n}} فهو النظير الجمعي.`);
+   return tf('المحايد والنظير',`النظير الجمعي للعدد {${n}} هو {${truth?'−'+n:fr(1,n)}}.`,truth,`النظير الجمعي يعكس الإشارة: {${n} + (−${n}) = 0}.`)},
+ ()=>{const op=pk(['الجمع','الضرب']),claim=pk([0,1]);const right=op==='الجمع'?0:1;
+   return tf('المحايد والنظير',`العنصر المحايد لعملية ${op} هو {${claim}}.`,claim===right,`محايد الجمع {0} لأن {a + 0 = a}، ومحايد الضرب {1} لأن {a × 1 = a}.`)},
+ ()=>{const k=ri(0,2);
+   if(k===2){const p=ri(2,99),truth=Math.random()<.5;return tf('الأس صفر',`{1${SUP(p)} = ${truth?1:p}}`,truth,`الواحد مرفوعاً لأي قوة يساوي {1}.`)}
+   const base=k===0?N(rnz(-12,12)):'('+fr(ri(1,7),ri(2,9)).replace(/^/,'')+')';const b=k===0&&base.startsWith('−')?'('+base+')':base;
+   const claim=pk(['1','0',base.replace(/[()]/g,'')]);const truth=claim==='1';
+   return tf('الأس صفر',`{${b}⁰ = ${claim}}`,truth,`أي عدد غير الصفر مرفوع للأس صفر يساوي {1}.`)},
+ ()=>{const a=ri(1,9),b=ri(2,6),c=ri(2,6),truth=Math.random()<.5;const v=a+b*c,w=(a+b)*c;
+   return tf('ترتيب العمليات',`{${a} + ${b} × ${c} = ${truth?v:w}}`,truth,`الضرب قبل الجمع: {${a} + ${b*c} = ${v}}.`)},
+ ()=>{const [p,n,d]=pk(PCTS),truth=Math.random()<.5;let [p2,n2,d2]=pk(PCTS);while(p2===p)[p2,n2,d2]=pk(PCTS);
+   return tf('النسبة المئوية',`{${p}% = ${truth?fr(n,d):fr(n2,d2)}}`,truth,`{${p}% = [${p}|100] = ${fr(n,d)}}.`)},
+ ()=>{const I=ri(0,20),dec=ri(1,9999),p=ri(1,3),R=roundStr(I,dec,p),truth=Math.random()<.5;const x=fx(I*10000+dec,4);
+   return tf('التقريب',`تقريب العدد {${x}} ${PLACES[p]} هو {${truth?R.r:R.trunc}}.`,truth,`الرقم بعد المنزلة المطلوبة هو {${R.next}}، ${R.up?'وهو 5 أو أكبر فنضيف 1':'وهو أقل من 5 فيبقى الرقم كما هو'}: {${R.r}}.`)},
+ ()=>{const Q=randQuad(),truth=Math.random()<.5;const claim=truth?count(Q.D):pk(['حلان','حل واحد','لا يوجد حل حقيقي'].filter(s=>s!==count(Q.D)));
+   const txt=claim==='لا يوجد حل حقيقي'?'ليس لها حل حقيقي':claim==='حل واحد'?'لها حل حقيقي واحد':'لها حلان حقيقيان';
+   return tf('الدرجة الثانية',`المعادلة {${poly(Q.a,Q.b,Q.c)} = 0} ${txt}.`,truth,`{Δ = (${N(Q.b)})² − 4(${Q.a})(${N(Q.c)}) = ${N(Q.D)}}، إذن ${count(Q.D)}.`)},
+ ()=>{const b=rnz(-9,9),truth=Math.random()<.5;return tf('الدرجة الثانية',`في القانون العام، إذا كانت {b = ${N(b)}} فإن {−b = ${N(truth?-b:b)}}.`,truth,`{−b = −(${N(b)}) = ${N(-b)}}: نعكس إشارة {b} دائماً.`)},
+ ()=>{const a=ri(2,6),x=rnz(-6,9),b=rnz(-9,9),c=a*x+b,truth=Math.random()<.5;const claim=truth?x:pk([-x,x+1,c-b]);const t=claim===x;
+   return tf('المعادلة الخطية',`حل المعادلة {${term(a,'x',true)}${term(b,'',false)} = ${N(c)}} هو {x = ${N(claim)}}.`,t,`{${a}x = ${N(c)} ${b>0?'−':'+'} ${Math.abs(b)} = ${N(c-b)}}، ثم {x = ${N(x)}}.`)},
+ ()=>{const p=rnz(-9,9),q=rnz(-9,9);const Qn=p>0?(q>0?'الأول':'الرابع'):(q>0?'الثاني':'الثالث');const claim=Math.random()<.5?Qn:pk(['الأول','الثاني','الثالث','الرابع']);
+   return tf('المستوى الإحداثي',`النقطة {(${N(p)}, ${N(q)})} تقع في الربع ${claim}.`,claim===Qn,`إشارة {x} ${p>0?'موجبة':'سالبة'} وإشارة {y} ${q>0?'موجبة':'سالبة'} ← الربع ${Qn}.`)}
+ ,()=>{const n=ri(2,12),truth=Math.random()<.5;
+   return tf('المحايد والنظير',`النظير الضربي للعدد {(−${n})} هو {${truth?'−'+fr(1,n):fr(1,n)}}.`,truth,`المقلوب يحتفظ بالإشارة: {(−${n}) × (−${fr(1,n)}) = 1}.`)}
+ ,()=>{const a=ri(2,5),n=ri(2,4),paren=Math.random()<.5,v=paren?(-a)**n:-(a**n),truth=Math.random()<.5;
+   const ex=paren?`(−${a})${SUP(n)}`:`−${a}${SUP(n)}`;
+   return tf('الأسس',`{${ex} = ${N(truth?v:-v)}}`,truth,paren?`الأساس كله سالب: ${n%2?'أس فردي فالناتج سالب':'أس زوجي فالناتج موجب'}، {${ex} = ${N(v)}}.`:`الأس على {${a}} فقط والإشارة تبقى خارجه: {−(${a}${SUP(n)}) = ${N(v)}}.`)}
+ ,()=>{const b=ri(2,6),q=ri(2,8),c=ri(2,9),a=b*q,truth=Math.random()<.5;
+   return tf('ترتيب العمليات',`{${a} ÷ ${b} × ${c} = ${truth?q*c:fr(a,b*c)}}`,truth,`القسمة والضرب في نفس الدرجة فنحسب من اليسار: {${a} ÷ ${b} = ${q}}، ثم {${q} × ${c} = ${q*c}}.`)}
+
+ ,()=>{const P=ri(2,20)*100,p=pk([10,20,25,50]),up=P*(100+p)/100,back=up*(100-p)/100;
+   return tf('النسبة المئوية',`سعر ${pk(ITEMS)} {${P}} ريال، ارتفع بنسبة {${p}%} ثم انخفض بنسبة {${p}%}، فرجع إلى سعره الأصلي {${P}}.`,false,`النسبة الثانية تُحسب من السعر الجديد: {${P} → ${up} → ${dn(back)}}، فلا يرجع إلى {${P}}.`)}
+ ,()=>{const p=pk([5,10,15,20,25,30,40,50]),O=ri(2,40)*20,d=O*p/100,down=Math.random()<.5,Nw=down?O-d:O+d,truth=Math.random()<.5;const claim=truth?p:pk([Math.round(d/Nw*100*10)/10,d,100-p].filter(v=>v!==p));
+   return tf('النسبة المئوية',`كان السعر {${O}} وصار {${Nw}}، إذن نسبة ${down?'الانخفاض':'الارتفاع'} {${claim}%}.`,claim===p,`الفرق {${d}}، والنسبة {[${d}|${O}] × 100 = ${p}%}. نقسم على السعر الأصلي دائماً.`)}
+
+];
+
+const MCG=[
+ ()=>{const want=pk(['nat','int','irr','notint']);const pool=[];for(let k=0;k<40;k++)pool.push(randNum());
+   const test={nat:x=>x.in[0],int:x=>x.in[2],irr:x=>x.k==='irr',notint:x=>!x.in[2]}[want];
+   const good=pool.find(test),bad=[...new Set(pool.filter(x=>!test(x)).map(x=>x.s))];if(!good||bad.length<3)return null;
+   const q={nat:'أيّ الأعداد التالية عدد طبيعي؟',int:'أيّ الأعداد التالية عدد صحيح؟',irr:'أيّ الأعداد التالية عدد غير نسبي؟',notint:'أيّ الأعداد التالية ليس عدداً صحيحاً؟'}[want];
+   return mcq({topic:'المجموعات',q,e:`{${good.s}} ${good.why}.`},good.s,shuffle(bad))},
+ ()=>{const [sym,name]=pk(SETS);return mcq({topic:'المجموعات',q:`رمز مجموعة ${name}:`,e:`مجموعة ${name} رمزها {${sym}}.`},sym,shuffle(SETS.map(s=>s[0]).filter(s=>s!==sym)))},
+ ()=>{let n=ri(1,9),d=ri(2,9);if(n%d===0)d++;const x=fr(n,d),add=Math.random()<.5;
+   const inv=add?'−'+x:fr(d,n),cands=[add?fr(d,n):'−'+x,'−'+fr(d,n),x];
+   return mcq({topic:'المحايد والنظير',q:`النظير ${add?'الجمعي':'الضربي'} للعدد {${x}} هو:`,e:add?`نعكس الإشارة: {${x} + (${inv}) = 0}.`:`المقلوب: {${x} × ${inv} = 1}.`},inv,cands)},
+ ()=>{const a=ri(2,12),b=ri(2,5),c=ri(2,6),v=a+b*c;
+   return mcq({topic:'ترتيب العمليات',q:`{${a} − ${b} × (−${c}) =}`,e:`الضرب أولاً: {${b} × (−${c}) = −${b*c}}، ثم {${a} − (−${b*c}) = ${a} + ${b*c} = ${v}}.`},N(v),[N(a-b*c),N(-(a-b)*c),N(-v),N(v+1)])},
+ ()=>{const a=ri(1,9),b=ri(2,5),c=ri(2,5),d=ri(1,9),v=a+b*c-d;
+   return mcq({topic:'ترتيب العمليات',q:`{${a} + ${b} × ${c} − ${d} =}`,e:`الضرب أولاً: {${b} × ${c} = ${b*c}}، ثم {${a} + ${b*c} − ${d} = ${N(v)}}.`},N(v),[N((a+b)*c-d),N(a+b*(c-d)),N(v+2),N(v-1)])},
+ ()=>{let b=ri(2,9),d=ri(2,9);while(d===b)d=ri(2,9);const a=ri(1,b-1),c=ri(1,d-1),sub=Math.random()<.4;
+   const num=sub?a*d-c*b:a*d+c*b,ans=fr(num,b*d);
+   return mcq({topic:'الكسور',q:`{${fr(a,b)} ${sub?'−':'+'} ${fr(c,d)} =}`,e:`بالضرب التبادلي: {[${a}×${d} ${sub?'−':'+'} ${b}×${c}|${b}×${d}] = ${fr(num,b*d)}}.`},ans,[fr(sub?a-c:a+c,b+d),fr(a*c,b*d),fr(sub?a*d-c*b+1:a*d+c*b+1,b*d),fr(sub?-num:num+b,b*d)])},
+ ()=>{const a=ri(1,8),b=ri(2,9),c=ri(1,8),d=ri(2,9),div=Math.random()<.5;
+   const ans=div?fr(a*d,b*c):fr(a*c,b*d);
+   return mcq({topic:'الكسور',q:`{[${a}|${b}] ${div?'÷':'×'} [${c}|${d}] =}`,e:div?`نقلب الثاني ونضرب: {[${a}|${b}] × [${d}|${c}] = ${ans}}.`:`بسط × بسط ومقام × مقام: {[${a*c}|${b*d}] = ${ans}}.`},ans,div?[fr(a*c,b*d),fr(b*c,a*d),fr(a+c,b+d)]:[fr(a*d,b*c),fr(a+c,b+d),fr(a*c,b+d)])},
+ ()=>{const I=ri(0,30),dec=ri(1,9999),p=ri(0,3),R=roundStr(I,dec,p),x=fx(I*10000+dec,4);
+   const others=[0,1,2,3].filter(k=>k!==p).map(k=>roundStr(I,dec,k).r);
+   return mcq({topic:'التقريب',q:`تقريب العدد {${x}} ${PLACES[p]}:`,e:`الرقم بعد المنزلة المطلوبة {${R.next}} ${R.up?'≥ 5 فنضيف 1':'< 5 فيبقى الرقم'}: {${R.r}}.`},R.r,[R.trunc,...others])},
+ ()=>{const p=pk([5,10,15,20,25,30,40,50,75]),Nn=ri(1,20)*20,v=p*Nn/100;
+   return mcq({topic:'النسبة المئوية',q:`{${p}%} من {${Nn}} تساوي:`,e:`{[${p}|100] × ${Nn} = ${v}}.`},String(v),[String(Nn-v),String(v*10),String(p),String(v+p),String(Nn/p|0)])},
+ ()=>{let k=ri(1,99);if(k%10===0)k++;const d=fx(k,2);return mcq({topic:'النسبة المئوية',q:`العدد {${d}} على صورة نسبة مئوية:`,e:`نضرب في {100}: {${d} × 100 = ${k}%}.`},k+'%',[fx(k,1)+'%',(k*10)+'%',d+'%'])},
+ ()=>{const [p,n,d]=pk(PCTS);return mcq({topic:'النسبة المئوية',q:`الكسر {${fr(n,d)}} على صورة نسبة مئوية:`,e:`{${fr(n,d)} × 100 = ${p}%}.`},p+'%',[(n*10)+'%',(d*10)+'%',(100-p)+'%',n+d+'%'])},
+ ()=>{const a=ri(2,6),x=rnz(-6,9),b=rnz(-9,9),c=a*x+b;
+   return mcq({topic:'المعادلة الخطية',q:`حل المعادلة {${term(a,'x',true)}${term(b,'',false)} = ${N(c)}}:`,e:`ننقل {${N(b)}} بإشارة معاكسة: {${a}x = ${N(c-b)}}، ثم نقسم على {${a}}: {x = ${N(x)}}.`},'x = '+N(x),['x = '+N(-x),(c+b)%a===0?'x = '+N((c+b)/a):null,'x = '+N(c-b),'x = '+N(x+1),'x = '+N(x-2)])},
+ ()=>{const Q=randQuad();return mcq({topic:'الدرجة الثانية',q:`مميز المعادلة {${poly(Q.a,Q.b,Q.c)} = 0} يساوي:`,e:`{Δ = b² − 4ac = (${N(Q.b)})² − 4(${Q.a})(${N(Q.c)}) = ${Q.b*Q.b} ${4*Q.a*Q.c>=0?'−':'+'} ${Math.abs(4*Q.a*Q.c)} = ${N(Q.D)}}.`},N(Q.D),[N(Q.b*Q.b+4*Q.a*Q.c),N(-Q.D),N(-Q.b*Q.b-4*Q.a*Q.c),N(Q.D+2)])},
+ ()=>{const Q=randQuad();return mcq({topic:'الدرجة الثانية',q:`كم عدد الحلول الحقيقية للمعادلة {${poly(Q.a,Q.b,Q.c)} = 0}؟`,e:`{Δ = ${N(Q.D)}}، إذن ${count(Q.D)}.`},count(Q.D),['حلان','حل واحد','لا يوجد حل حقيقي','ثلاثة حلول'])},
+ ()=>{let r1=rnz(-6,6),r2=rnz(-6,6);while(Math.abs(r2)===Math.abs(r1))r2=rnz(-6,6);const b=-(r1+r2),c=r1*r2;if(b===0)return null;
+   const S=(u,v)=>'{'+[u,v].sort((m,n)=>n-m).map(N).join(', ')+'}';
+   return mcq({topic:'الدرجة الثانية',q:`مجموعة حل المعادلة {${poly(1,b,c)} = 0}:`,e:`{Δ = ${b*b} ${c>=0?'−':'+'} ${Math.abs(4*c)} = ${(r1-r2)**2}}، و{−b = ${N(-b)}}، إذن {x = [${N(-b)} ± ${Math.abs(r1-r2)}|2]}، فيكون {x = ${N(Math.max(r1,r2))}} أو {x = ${N(Math.min(r1,r2))}}.`},S(r1,r2),[S(-r1,-r2),S(r1,-r2),S(-r1,r2)])},
+ ()=>{const x=rnz(-5,6),y=rnz(-5,6);if(x===y||x===-y)return null;const b=ri(1,4),a1=ri(1,4),a2=ri(1,4);
+   const e1=`${term(a1,'x',true)}${term(b,'y',false)} = ${N(a1*x+b*y)}`,e2=`${term(a2,'x',true)}${term(-b,'y',false)} = ${N(a2*x-b*y)}`;
+   const P=(u,v)=>`x = ${N(u)}, y = ${N(v)}`;
+   return mcq({topic:'نظام معادلتين',q:`حل النظام: {${e1}} و {${e2}}`,e:`معاملا {y} متعاكسان، فنجمع: {${a1+a2}x = ${N((a1+a2)*x)}} ← {x = ${N(x)}}، ثم نعوّض: {y = ${N(y)}}.`},P(x,y),[P(y,x),P(x,-y),P(-x,y),P(-x,-y)])},
+ ()=>{const p=rnz(-9,9),q=rnz(-9,9);const Qn=p>0?(q>0?'الأول':'الرابع'):(q>0?'الثاني':'الثالث');
+   return mcq({topic:'المستوى الإحداثي',q:`النقطة {(${N(p)}, ${N(q)})} تقع في الربع:`,e:`{x} ${p>0?'موجب':'سالب'} و{y} ${q>0?'موجب':'سالب'} ← الربع ${Qn}.`},Qn,['الأول','الثاني','الثالث','الرابع'])}
+ ,()=>{let n=ri(1,9),d=ri(1,9);if(n===d)d++;const x=d===1?String(n):fr(n,d),inv=fr(-d,n);
+   return mcq({topic:'المحايد والنظير',q:`النظير الضربي للعدد {(−${x})} هو:`,e:`المقلوب يحتفظ بالإشارة: {(−${x}) × (${inv}) = 1}. أما {${x}} فهو النظير الجمعي.`},inv,[fr(d,n),x,'−'+x,'0'])}
+ ,()=>{const b=ri(2,6),q=ri(2,8),c=ri(2,6),long=Math.random()<.5,d=ri(2,8),a=b*q;
+   if(long){const v=q*c*d;return mcq({topic:'ترتيب العمليات',q:`{${a} ÷ ${b} × ${c} × ${d} =}`,e:`من اليسار لليمين: {${a} ÷ ${b} = ${q}}، ثم {${q} × ${c} × ${d} = ${v}}.`},String(v),[fr(a,b*c*d),String(a),String(q*c+d),String(v+a)])}
+   return mcq({topic:'ترتيب العمليات',q:`{${a} ÷ ${b} × ${c} =}`,e:`القسمة والضرب في نفس الدرجة فنحسب من اليسار: {${a} ÷ ${b} = ${q}}، ثم {${q} × ${c} = ${q*c}}.`},String(q*c),[fr(a,b*c),String(q+c),String(a*c),N(q*c-b)])}
+ ,()=>{const b=ri(2,6),q=ri(2,9),c=rnz(-6,8),a=b*q,v=q+c;
+   return mcq({topic:'ترتيب العمليات',q:`{${a} ÷ ${b} ${c<0?'−':'+'} ${Math.abs(c)} =}`,e:`القسمة قبل الجمع والطرح: {${q} ${c<0?'−':'+'} ${Math.abs(c)} = ${N(v)}}.`},N(v),[(b+c)===0?null:fr(a,b+c),N(-v),N(q*c),N(v+b)])}
+ ,()=>{const d=ri(3,20),n=ri(1,2*d);if(n===d)return null;
+   return mcq({topic:'الكسور',q:`{${fr(n,d).startsWith('−')?n+'/'+d:'['+n+'|'+d+']'} − 1 =}`,e:`نكتب الواحد {[${d}|${d}]}: {[${n} − ${d}|${d}] = ${fr(n-d,d)}}.`},fr(n-d,d),[fr(d-n,d),fr(n-1,d),fr(n-d,d-1),fr(n,d)])}
+ ,()=>{const a=rnz(-7,7),b=pk([3,4,6,12]),c=ri(1,9),d=ri(2,6),e=ri(1,5),f=ri(2,5);
+   const num=a*d*f+c*e*b,den=b*d*f;
+   return mcq({topic:'ترتيب العمليات',q:`{${fr(a,b)} + [${c}|${d}] × [${e}|${f}] =}`,e:`الضرب أولاً: {[${c}|${d}] × [${e}|${f}] = ${fr(c*e,d*f)}}، ثم نجمع: {${fr(a,b)} + ${fr(c*e,d*f)} = ${fr(num,den)}}.`},fr(num,den),[fr((a*d+c*b)*e,b*d*f),fr(a+c*e,b+d*f),fr(num,b*d),fr(-num,den)])}
+ ,()=>{const a=ri(1,5),b=ri(2,6),c=ri(1,7),d=ri(2,5),e=ri(1,9),f=pk([2,3,4,5]);
+   const num=a*d*f+e*b*c,den=b*c*f;
+   return mcq({topic:'ترتيب العمليات',q:`{[${a}|${b}] ÷ [${c}|${d}] + [${e}|${f}] =}`,e:`القسمة أولاً بقلب الثاني: {[${a}|${b}] × [${d}|${c}] = ${fr(a*d,b*c)}}، ثم نجمع: {${fr(a*d,b*c)} + ${fr(e,f)} = ${fr(num,den)}}.`},fr(num,den),[fr(a*c*f+e*b*d,b*d*f),fr(a*d*f,b*(c*f+e*d)),fr(num,b*c),fr(a*d+e,b*c+f)])}
+ ,()=>{const a=ri(2,5),n=ri(2,5),paren=Math.random()<.5,v=paren?(-a)**n:-(a**n);const ex=paren?`(−${a})${SUP(n)}`:`−${a}${SUP(n)}`;
+   return mcq({topic:'الأسس',q:`{${ex} =}`,e:paren?`الأساس كله سالب و${n%2?'الأس فردي فالناتج سالب':'الأس زوجي فالناتج موجب'}: {${N(v)}}.`:`الأس على {${a}} فقط: {${a}${SUP(n)} = ${a**n}}، والإشارة تبقى: {${N(v)}}. وانتبه: ليس {${a} × ${n}}.`},N(v),[N(-v),N(-a*n),String(a*n),N(-(a**(n-1)))])}
+ ,()=>{const P=ri(5,100)*20,p=pk([5,10,15,20,25,30,40,50]),k=ri(2,6),dsc=p*P/100,sav=Math.random()<.5;
+   const item=pk(['منتج','جوال','حقيبة','ساعة','جهاز']);
+   if(sav)return mcq({topic:'النسبة المئوية',q:`سعر ${item} {${P}} ريالاً، والمتجر يعطي خصماً بنسبة {${p}%}. إذا اشتريت {${k}} قطع، كم توفّر مقارنة بالسعر الأصلي؟`,e:`خصم القطعة {[${p}|100] × ${P} = ${dsc}}، والتوفير {${k} × ${dsc} = ${k*dsc}} ريالاً.`},String(k*dsc),[String(dsc),String(k*(P-dsc)),String(k*p),String(k*P-dsc)]);
+   return mcq({topic:'النسبة المئوية',q:`سعر ${item} {${P}} ريالاً، والمتجر يعطي خصماً بنسبة {${p}%}. كم السعر بعد الخصم؟`,e:`قيمة الخصم {[${p}|100] × ${P} = ${dsc}}، والسعر بعد الخصم {${P} − ${dsc} = ${P-dsc}} ريالاً.`},String(P-dsc),[String(dsc),String(P-p),String(P+dsc),String(P-2*dsc)])}
+ ,()=>{const x=rnz(-6,9),a=ri(3,9),c=ri(1,a-1),b=rnz(-9,9),d=(a-c)*x+b;
+   const L=`${term(a,'x',true)}${term(b,'',false)}`,R=`${term(c,'x',true)}${term(d,'',false)}`;
+   return mcq({topic:'المعادلة الخطية',q:`قيمة {x} في المعادلة {${L} = ${R||'0'}}:`,e:`نجمع {x} في طرف والأعداد في الطرف الآخر: {${a}x − ${c}x = ${N(d)} − (${N(b)})}، يعني {${a-c}x = ${N(d-b)}}، إذن {x = ${N(x)}}.`},'x = '+N(x),['x = '+N(-x),'x = '+fr(d+b,a-c),'x = '+fr(d-b,a+c),'x = '+N(x+1)])}
+
+ ,()=>{const P=ri(2,20)*100,p1=pk([10,20,25,30,50]),p2=pk([10,20,25,50]),u1=Math.random()<.5,u2=Math.random()<.5;
+   const s1=P*(100+(u1?p1:-p1))/100,s2=s1*(100+(u2?p2:-p2))/100,item=pk(ITEMS);
+   const w=v=>u=>u?'ارتفع':'انخفض';
+   return mcq({topic:'النسبة المئوية',q:`سعر ${item} {${P}} ريال. ${u1?'ارتفع':'انخفض'} سعره بنسبة {${p1}%}، ثم ${u2?'ارتفع':'انخفض'} مرة أخرى بنسبة {${p2}%}. كم سعره الآن؟`,e:`المرحلة الأولى: {${P} ${u1?'+':'−'} ${dn(P*p1/100)} = ${dn(s1)}}. المرحلة الثانية من السعر الجديد: {${dn(s1)} ${u2?'+':'−'} ${dn(s1*p2/100)} = ${dn(s2)}}.`},dn(s2),[dn(P+(u1?1:-1)*P*p1/100+(u2?1:-1)*P*p2/100),dn(s1),dn(s1*(100+(u2?-p2:p2))/100),dn(P*(100+(u1?-p1:p1))/100*(100+(u2?-p2:p2))/100)])}
+ ,()=>{const P=ri(2,40)*20,p=pk([5,10,15,20,25,30,40,50]),up=Math.random()<.5,d=P*p/100,Nw=up?P+d:P-d;
+   return mcq({topic:'النسبة المئوية',q:`سعر ${pk(ITEMS)} {${P}} ريال، ${up?'ارتفع':'انخفض'} بنسبة {${p}%}. كم سعره الآن؟`,e:`قيمة ${up?'الغلاء':'الخصم'} {[${p}|100] × ${P} = ${dn(d)}}، والسعر الجديد {${P} ${up?'+':'−'} ${dn(d)} = ${dn(Nw)}}.`},dn(Nw),[dn(d),dn(up?P-d:P+d),dn(up?P+p:P-p),dn(P*p/10)])}
+ ,()=>{const p=pk([5,10,15,20,25,30,40,50]),O=ri(2,40)*20,d=O*p/100,down=Math.random()<.5,Nw=down?O-d:O+d;
+   return mcq({topic:'النسبة المئوية',q:`كان سعر ${pk(ITEMS)} {${O}} ريال، ثم ${down?'انخفض':'ارتفع'} ليصبح {${Nw}}. كم نسبة ${down?'الانخفاض':'الارتفاع'}؟`,e:`الفرق {${O} − ${Nw}}`.replace(`{${O} − ${Nw}}`,down?`{${O} − ${Nw} = ${d}}`:`{${Nw} − ${O} = ${d}}`)+`، والنسبة {[${d}|${O}] × 100 = ${p}%}. نقسم على السعر الأصلي، لا على الجديد.`},p+'%',[dn(d/Nw*100)+'%',d+'%',(100-p)+'%',(2*p)+'%'])}
+ ,()=>{const p=pk([5,10,20,25,40,50]),O=ri(2,50)*20,d=O*p/100;
+   return mcq({topic:'النسبة المئوية',q:`خُفّض سعر ${pk(ITEMS)} بنسبة {${p}%}، وكانت قيمة التخفيض {${d}} ريال. كم كان السعر قبل التخفيض؟`,e:`{${p}%} من السعر الأصلي = {${d}}، إذن الأصل {${d} ÷ [${p}|100] = ${d} × [100|${p}] = ${O}}.${p===50?' (50% نصف السعر، فالأصل ضعف الخصم.)':''}`},String(O),[String(O-d),String(O+d),dn(d*p/100),String(d*2===O?d*4:d*2)])}
+ ,()=>{const b=pk([40,80,120,140,150,200,250,300,400,500,600,800,1000]),p=pk([5,10,15,20,25,30,40,50,60,75,80]),a=b*p/100;if(a!==Math.round(a))return null;
+   return mcq({topic:'النسبة المئوية',q:`كم نسبة {${a}} من أصل {${b}}؟`,e:`{[الجزء|الكل] × 100 = [${a}|${b}] × 100 = ${p}%}.`},p+'%',[dn(b/a)+'%',(100-p)+'%',a+'%',(p*2)+'%'])}
+ ,()=>{const X=ri(11,999),one=Math.random()<.4,m=one?pk([3,7,12,17,43,62]):pk([1.5,2,3,4,5.5,7]);const pct=one?m:m*10;const base=one?X/100:X/10,v=base*m;
+   return mcq({topic:'النسبة المئوية',q:`كم {${dn(pct)}%} من {${X}}؟`,e:`طريقة الدكتور: {${one?'1':'10'}%} من {${X}} = {${dn(base)}} (نحرك الفاصلة ${one?'خانتين':'خانة'} لليسار)، ثم نضرب في {${m}}: {${dn(base)} × ${m} = ${dn(v)}}.`},dn(v),[dn(v*10),dn(v/10),dn(base),dn(X-v)])}
+
+];
+
+function buildSet(type,n,fixedCount){
+  const out=[],seen=new Set();
+  shuffle(BANK.filter(q=>q.t===type)).slice(0,fixedCount).forEach(q=>{out.push(q);seen.add(q.q)});
+  const gens=type==='tf'?TFG:MCG;let order=[],guard=0;
+  while(out.length<n&&guard++<500){
+    if(!order.length)order=shuffle(gens.map((_,k)=>k));
+    const q=gens[order.pop()]();
+    if(q&&!seen.has(q.q)&&(q.t==='tf'||q.o.length===4)){seen.add(q.q);out.push(q)}
+  }
+  return shuffle(out);
+}
+
+let mode='all',list=[],i=0,correct=0,answers=[];
+const stage=document.getElementById('stage');
+
+function start(m,subset){
+  mode=m;
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
+  // fresh questions every run: a few conceptual ones from BANK + generated ones with new numbers. T/F first, like the real paper
+  if(subset)list=shuffle(subset);
+  else{const tfs=m!=='mc'?buildSet('tf',14,2):[],mcs=m!=='tf'?buildSet('mc',16,2):[];list=[...tfs,...mcs]}
+  i=0;correct=0;answers=[];render();
+}
+function rail(){
+  document.getElementById('pos').textContent=AR(Math.min(i+1,list.length))+' / '+AR(list.length);
+  document.getElementById('sc').textContent=AR(correct);
+  document.getElementById('barfill').style.width=(i/list.length*100)+'%';
+}
+function render(){
+  rail();
+  const q=list[i];
+  const kind=q.t==='tf'?'صح أم خطأ؟':'اختر الإجابة الصحيحة';
+  let opts;
+  if(q.t==='tf') opts=`<div class="opts tf">
+      <button class="opt" id="o-t" data-v="1"><span class="k">✓</span>صح</button>
+      <button class="opt" id="o-f" data-v="0"><span class="k">✗</span>خطأ</button></div>`;
+  else opts=`<div class="opts">${q.o.map((o,k)=>`<button class="opt" id="o-${k}" data-v="${k}"><span class="k">${'abcd'[k]}</span><span>${fmt(o)}</span></button>`).join('')}</div>`;
+  stage.innerHTML=`<section class="card" aria-live="polite">
+    <div class="qtag"><span>${kind}</span><span class="chip">${q.topic}</span></div>
+    <p class="q">${fmt(q.q)}</p>${opts}<div id="fbx"></div></section>`;
+  stage.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>pick(b)));
+}
+function pick(btn){
+  const q=list[i];
+  const v=q.t==='tf'?btn.dataset.v==='1':+btn.dataset.v;
+  const ok=v===q.a;
+  if(ok)correct++;
+  answers.push({q,v,ok});
+  stage.querySelectorAll('.opt').forEach(b=>{
+    const bv=q.t==='tf'?b.dataset.v==='1':+b.dataset.v;
+    b.disabled=true;
+    if(bv===q.a)b.classList.add('ok');else if(b===btn)b.classList.add('bad');else b.classList.add('dim');
+  });
+  const last=i===list.length-1;
+  document.getElementById('fbx').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><b>${ok?'إجابة صحيحة':'إجابة خاطئة'}</b>${fmt(q.e)}</div>
+    <div class="actions" style="margin-top:12px"><button class="btn" id="next">${last?'عرض النتيجة':'السؤال التالي'}</button></div>`;
+  rail();document.getElementById('sc').textContent=AR(correct);
+  const n=document.getElementById('next');n.focus();n.addEventListener('click',()=>{i++;i<list.length?render():result()});
+}
+function result(){
+  document.getElementById('barfill').style.width='100%';
+  document.getElementById('pos').textContent=AR(list.length)+' / '+AR(list.length);
+  const n=list.length,pct=Math.round(correct/n*100);
+  const verdict=pct>=90?'ممتاز، أنت جاهز لهذا الجزء من الاختبار.':pct>=75?'جيد جداً. راجع الأسئلة التي أخطأت فيها فقط.':pct>=60?'جيد. ارجع إلى ملف المراجعة في المواضيع التي أخطأت فيها.':'تحتاج مراجعة أكثر. اقرأ ملف المراجعة ثم أعد الاختبار.';
+  const part=t=>{const a=answers.filter(x=>x.q.t===t);return a.length?`<div>${t==='tf'?'صح وخطأ':'اختيار من متعدد'}<b>${AR(a.filter(x=>x.ok).length)} / ${AR(a.length)}</b></div>`:''};
+  const wrong=answers.filter(x=>!x.ok);
+  const show=v=>typeof v==='boolean'?(v?'صح':'خطأ'):null;
+  const items=wrong.map(x=>{const q=x.q;
+    const right=q.t==='tf'?show(q.a):fmt(q.o[q.a]);const yours=q.t==='tf'?show(x.v):fmt(q.o[x.v]);
+    return `<li><span>${fmt(q.q)}</span><span>إجابتك: <span class="yours">${yours}</span> · الصحيح: <span class="ans">${right}</span></span><span class="sub">${fmt(q.e)}</span></li>`}).join('');
+  stage.innerHTML=`<section class="card">
+    <div class="res-top"><div class="big">${AR(correct)}<small> / ${AR(n)}</small></div><div><div class="verdict">${verdict}</div><div class="sub">النسبة ${AR(pct)}٪</div></div></div>
+    <div class="split">${part('tf')}${part('mc')}</div>
+    <div class="actions">${wrong.length?'<button class="btn" id="redo-wrong">أعد الأسئلة الخاطئة فقط</button>':''}<button class="btn ghost" id="again">اختبار جديد بأسئلة جديدة</button></div>
+    ${wrong.length?`<h2>راجع أخطاءك (${AR(wrong.length)})</h2><ul class="review">${items}</ul>`:'<p>ما أخطأت في أي سؤال. ممتاز!</p>'}
+  </section>`;
+  const rw=document.getElementById('redo-wrong');
+  if(rw)rw.addEventListener('click',()=>start(mode,wrong.map(x=>x.q)));
+  document.getElementById('again').addEventListener('click',()=>start(mode));
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>start(b.dataset.mode)));
+start('all');
+</script>
+
+</body></html>

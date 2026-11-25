@@ -1,0 +1,963 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>مبادئ المحاسبة التفاعلي</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F3EC; --surface:#FFFFFF; --surface2:#EEF2EF; --ink:#1C2526; --muted:#5B6A6B; --line:#DCE2DE;
+  --brand:#24474A; --brand2:#2F6E73; --on-brand:#FFFFFF; --brand-soft:#E2EDEB;
+  --accent:#8E6A12; --accent-soft:#F6EDD5;
+  --ok:#2C7A4C; --ok-soft:#E1F1E6; --bad:#B03636; --bad-soft:#F8E3E0;
+  --dr:#1D6788; --dr-soft:#DFEEF5; --cr:#9C5418; --cr-soft:#F7E8DA;
+  --shadow:0 1px 2px rgba(20,32,32,.05),0 6px 18px rgba(20,32,32,.06);
+  --r:14px; color-scheme:light;
+}
+.fig{margin:16px auto 18px;max-width:600px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 12px 10px}
+.fig svg{display:block;width:100%;height:auto;direction:ltr;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;overflow:visible}
+.fig figcaption{font-size:.86rem;color:var(--muted);text-align:center;margin-top:8px;line-height:1.7}
+.fig{animation:figIn .55s ease-out both}
+@keyframes figIn{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.fig{animation:none!important}}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1516; --surface:#172022; --surface2:#1E2A2C; --ink:#E4EBE9; --muted:#97A7A5; --line:#2B393B;
+    --brand:#86C8C5; --brand2:#62B1AE; --on-brand:#0C1919; --brand-soft:#1C3234;
+    --accent:#E2BC5E; --accent-soft:#372F1B;
+    --ok:#6DCB92; --ok-soft:#173025; --bad:#F08B81; --bad-soft:#3A201F;
+    --dr:#74BFE0; --dr-soft:#152E39; --cr:#EBA86C; --cr-soft:#382716;
+    --shadow:0 1px 2px rgba(0,0,0,.35); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1516; --surface:#172022; --surface2:#1E2A2C; --ink:#E4EBE9; --muted:#97A7A5; --line:#2B393B;
+  --brand:#86C8C5; --brand2:#62B1AE; --on-brand:#0C1919; --brand-soft:#1C3234;
+  --accent:#E2BC5E; --accent-soft:#372F1B;
+  --ok:#6DCB92; --ok-soft:#173025; --bad:#F08B81; --bad-soft:#3A201F;
+  --dr:#74BFE0; --dr-soft:#152E39; --cr:#EBA86C; --cr-soft:#382716;
+  --shadow:0 1px 2px rgba(0,0,0,.35); color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;font-size:16px;line-height:1.8}
+a{color:var(--brand2)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--brand2);outline-offset:2px;border-radius:6px}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* header */
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-width:0}
+.logo{width:36px;height:36px;border-radius:10px;background:var(--brand);display:grid;place-items:center;flex:none}
+.logo svg{width:22px;height:22px;stroke:var(--on-brand);stroke-width:2.2;fill:none;stroke-linecap:round}
+.brand b{font-size:16.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{display:block;font-size:12px;color:var(--muted);font-weight:500;line-height:1.2}
+.sp{flex:1}
+.ib{width:42px;height:42px;border-radius:11px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.ib:hover{border-color:var(--brand2)}
+
+/* drawer */
+.drawer{position:fixed;inset:0;z-index:50;visibility:hidden}
+.drawer.open{visibility:visible}
+.scrim{position:absolute;inset:0;background:rgba(5,12,12,.42);opacity:0;transition:opacity .2s}
+.drawer.open .scrim{opacity:1}
+.panel{position:absolute;top:0;bottom:0;right:0;width:min(340px,88vw);background:var(--surface);overflow-y:auto;padding:14px 16px 28px;transform:translateX(100%);transition:transform .22s ease;box-shadow:-8px 0 30px rgba(0,0,0,.18)}
+.drawer.open .panel{transform:none}
+.panel h4{margin:16px 4px 6px;font-size:13px;color:var(--muted);font-weight:600}
+.panel a{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;text-decoration:none;color:var(--ink);font-size:15px;line-height:1.5}
+.panel a:hover,.panel a.cur{background:var(--brand-soft)}
+.panel a .n{width:26px;height:26px;border-radius:8px;background:var(--surface2);display:grid;place-items:center;font-size:13px;font-weight:700;flex:none;color:var(--brand)}
+.panel a.ok .n{background:var(--brand);color:var(--on-brand)}
+.phead{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+
+/* generic */
+h1{font-size:clamp(25px,5vw,34px);line-height:1.35;margin:0 0 6px;font-weight:700;letter-spacing:0}
+h2{font-weight:700}
+.sub{color:var(--muted);margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:11px;padding:10px 18px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-weight:600;font-size:15px;text-decoration:none;color:var(--ink);min-height:44px;transition:background .15s,border-color .15s}
+.btn:hover{border-color:var(--brand2)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.small{padding:6px 12px;min-height:36px;font-size:14px}
+.btn[disabled]{opacity:.5;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:12.5px;font-weight:600;background:var(--surface2);color:var(--muted);line-height:1.7}
+.chip.ok{background:var(--ok-soft);color:var(--ok)}
+.chip.gold{background:var(--accent-soft);color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.muted{color:var(--muted)}
+.loading{padding:60px 0;text-align:center;color:var(--muted)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:7px 14px;cursor:pointer;font-size:14.5px;font-weight:500;min-height:38px}
+.seg button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.bar{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand2);border-radius:99px;transition:width .3s}
+.pagehead{padding:24px 0 10px}
+.pagehead .eyebrow{color:var(--accent);font-weight:600;font-size:14px;margin-bottom:2px}
+.crumb{font-size:13.5px;color:var(--muted);margin-bottom:6px}
+.crumb a{color:var(--muted);text-decoration:none}
+.crumb a:hover{color:var(--brand2)}
+.section-title{font-size:18px;margin:28px 0 12px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.section-title small{color:var(--muted);font-weight:500;font-size:14px}
+footer.foot{margin:40px 0 0;padding:22px 0 calc(22px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer.foot .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* home */
+.hero{padding:30px 0 6px}
+.hero h1{font-size:clamp(28px,6vw,40px)}
+.hero .sub{font-size:16.5px;max-width:640px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}
+.stat{padding:14px 16px}
+.stat b{display:block;font-size:24px;line-height:1.3;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:13.5px}
+.stat .bar{margin-top:8px;height:6px}
+.cont{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:16px 18px;margin-top:14px;flex-wrap:wrap;background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.cont p{margin:0;line-height:1.6}
+.cont small{opacity:.8}
+.cont .btn{background:var(--on-brand);color:var(--brand);border-color:transparent}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.lcard{display:flex;gap:12px;align-items:flex-start;padding:14px;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
+.lcard:hover{border-color:var(--brand2);transform:translateY(-1px)}
+.num{flex:none;width:40px;height:40px;border-radius:11px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-weight:700;font-size:16px}
+.lcard.done .num{background:var(--brand);color:var(--on-brand)}
+.lcard h3{margin:0;font-size:16px;line-height:1.5}
+.lcard p{margin:2px 0 6px;color:var(--muted);font-size:13.5px;line-height:1.6}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.tool{display:flex;gap:12px;padding:14px;text-decoration:none;color:inherit;align-items:flex-start;transition:border-color .15s}
+.tool:hover{border-color:var(--brand2)}
+.tool .ti{width:40px;height:40px;border-radius:11px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
+.tool h3{margin:0;font-size:15.5px;line-height:1.5}
+.tool p{margin:2px 0 0;font-size:13.5px;color:var(--muted);line-height:1.6}
+
+/* lecture */
+.tabs{position:sticky;top:60px;z-index:20;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:10px 0;border-bottom:1px solid var(--line);scrollbar-width:none;margin-bottom:6px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{white-space:nowrap;padding:7px 15px;border-radius:99px;border:1px solid var(--line);background:var(--surface);font-size:14.5px;text-decoration:none;color:var(--ink);font-weight:500;min-height:38px;display:inline-flex;align-items:center}
+.tab[aria-current="page"]{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.sec{padding:18px 18px 12px;margin:14px 0}
+.sec>h2{font-size:18.5px;margin:0 0 10px;color:var(--brand);line-height:1.5}
+.rich p{margin:6px 0 10px}
+.def,.key,.warn{border-radius:11px;padding:10px 14px;margin:10px 0;border-inline-start:4px solid}
+.def{background:var(--brand-soft);border-color:var(--brand2)}
+.key{background:var(--accent-soft);border-color:var(--accent)}
+.warn{background:var(--bad-soft);border-color:var(--bad)}
+.def .tag{display:block;font-size:12.5px;font-weight:700;color:var(--brand2)}
+.eq{text-align:center;font-weight:700;font-size:18px;background:var(--surface2);border:1px dashed var(--brand2);border-radius:11px;padding:10px 12px;margin:10px 0;line-height:1.7}
+.eq.small{font-size:15px;font-weight:600;text-align:start}
+.hint{color:var(--muted);font-size:14.5px}
+ol.nums,ul.dots{padding-inline-start:24px;margin:6px 0}
+ol.nums li,ul.dots li{margin:4px 0}
+.ctas{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.cta{display:flex;align-items:center;gap:10px;padding:12px 16px;text-decoration:none;color:inherit;border-style:dashed;flex:1 1 260px}
+.cta .ti{color:var(--accent)}
+.cta b{display:block;font-size:15px}
+.cta span{font-size:13.5px;color:var(--muted)}
+.lnav{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:22px 0 0;align-items:center}
+.task{background:var(--surface2);border-radius:11px;padding:12px 14px;margin:8px 0 12px;font-size:15px}
+.task b{color:var(--brand)}
+.sumlist{list-style:none;padding:0;margin:0}
+.sumlist li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.sumlist li:last-child{border-bottom:0}
+.sumlist li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-top:11px}
+
+/* tables */
+.tw{overflow-x:auto;margin:10px 0 12px;border:1px solid var(--line);border-radius:11px;background:var(--surface)}
+.tw .cap{padding:8px 12px;font-weight:700;color:var(--brand);border-bottom:1px solid var(--line);font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.65}
+th{background:var(--brand);color:var(--on-brand);font-weight:600;padding:8px 10px;text-align:start;white-space:nowrap}
+td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+.tw:not(.jr) tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--surface2) 60%,transparent)}
+tfoot td{font-weight:700;background:var(--surface2);border-top:2px solid var(--brand2)}
+td.n,th.n{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+.jr table{min-width:440px}
+.jr tbody.ent{border-top:1px solid var(--line)}
+.jr tbody.ent td{border-top:0;padding-top:4px;padding-bottom:4px}
+.jr tbody.ent tr:first-child td{padding-top:9px}
+.jr tbody.ent tr.ex td{padding-bottom:9px}
+.jr td.dt{color:var(--muted);white-space:nowrap;text-align:center;vertical-align:middle;border-inline-start:1px solid var(--line);font-size:13.5px}
+.jr td.dr{color:var(--dr);font-weight:600}
+.jr td.cr{color:var(--cr);font-weight:600}
+.jr .jd{color:var(--dr);font-weight:600}
+.jr .jc{color:var(--cr);font-weight:600;padding-inline-start:2em;display:inline-block}
+.jr .sub{padding-inline-start:1em}
+.jr .jc.sub{padding-inline-start:3em}
+.jr tr.ex .ds{color:var(--muted);font-size:13.5px}
+.jr th:nth-child(3){width:100%}
+.jr .dtm{display:none}
+@media (max-width:560px){
+  .jr table{min-width:0}
+  .jr td.dt,.jr th:nth-child(4){display:none}
+  .jr .dtm{display:block;font-size:12px;color:var(--muted);font-weight:500;line-height:1.4}
+  .jr table{font-size:13.5px}
+  .jr td,.jr th{padding-left:6px;padding-right:6px}
+  .jr td.n,.jr tfoot td{font-size:13px}
+  .jr .jc{padding-inline-start:1.2em}
+  .jr .jc.sub{padding-inline-start:2em}
+}
+
+/* T account */
+.tacc{margin:12px 0;border:1px solid var(--line);border-radius:11px;background:var(--surface);overflow:hidden;font-size:14px}
+.tacc .th{text-align:center;font-weight:700;padding:8px;border-bottom:2px solid var(--ink);color:var(--brand);font-size:15.5px}
+.tacc .tg{display:grid;grid-template-columns:1fr 1fr}
+.tacc .tcol{padding:6px 10px 8px;min-width:0}
+.tacc .tcol:first-child{border-inline-end:2px solid var(--ink)}
+.tacc .tlab{font-size:12.5px;font-weight:700;text-align:center;padding-bottom:4px;margin-bottom:2px;border-bottom:1px dashed var(--line)}
+.tacc .tcol:first-child .tlab{color:var(--dr)}
+.tacc .tcol:last-child .tlab{color:var(--cr)}
+.tacc .tr{display:flex;gap:6px;align-items:baseline;padding:3px 0;min-height:30px}
+.tacc .td{color:var(--muted);font-size:12px;display:inline-block;margin-inline-end:6px;font-weight:500}
+.tacc .tx{flex:1;min-width:0;line-height:1.5}
+.tacc .ta{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.tacc .tr.bal .tx,.tacc .tr.bal .ta{color:var(--accent);font-weight:700}
+.tacc .ttot{border-top:1px solid var(--ink);border-bottom:3px double var(--ink);text-align:end;font-weight:700;padding:3px 0;margin-top:4px;font-variant-numeric:tabular-nums}
+.tacc .tnote{padding:6px 10px;text-align:center;background:var(--surface2);font-weight:600;font-size:13.5px}
+
+/* quiz */
+.qcard{padding:18px;margin:14px 0}
+.qtop{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);margin-bottom:8px}
+.qq{font-size:17.5px;font-weight:600;margin:14px 0 12px;line-height:1.8}
+.opts{display:grid;gap:8px}
+.opts.tf{grid-template-columns:1fr 1fr}
+.opt{display:flex;gap:12px;align-items:center;text-align:start;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);cursor:pointer;font-size:15.5px;line-height:1.6;min-height:52px;transition:border-color .12s,background .12s}
+.opt:hover:not([disabled]){border-color:var(--brand2);background:var(--brand-soft)}
+.opt .let{flex:none;width:30px;height:30px;border-radius:9px;background:var(--surface2);display:grid;place-items:center;font-weight:700;color:var(--brand)}
+.opts.tf .opt{justify-content:center;font-weight:700;font-size:17px}
+.opt[disabled]{cursor:default}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right .let{background:var(--ok);color:var(--surface)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrong .let{background:var(--bad);color:var(--surface)}
+.fb{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--surface2)}
+.fb .h{font-weight:700;font-size:16px}
+.fb .h.ok{color:var(--ok)}
+.fb .h.bad{color:var(--bad)}
+.fb p{margin:6px 0}
+.fb .btn{margin-top:8px}
+.result{padding:24px 18px;text-align:center;margin:14px 0}
+.ring{--p:0;width:132px;height:132px;border-radius:50%;margin:4px auto 12px;background:conic-gradient(var(--brand2) calc(var(--p)*1%),var(--surface2) 0);display:grid;place-items:center}
+.ring b{width:104px;height:104px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-size:28px;font-variant-numeric:tabular-nums}
+.review{text-align:start;margin-top:18px}
+.review .it{border-top:1px solid var(--line);padding:12px 0}
+.review .it p{margin:3px 0}
+.bad-t{color:var(--bad)}
+.ok-t{color:var(--ok)}
+.setup{padding:18px;margin:14px 0}
+.setup h3{font-size:15px;margin:14px 0 8px;color:var(--muted);font-weight:600}
+.setup h3:first-child{margin-top:0}
+
+/* flashcards */
+.deck{margin:14px 0}
+.fc{perspective:1400px;cursor:pointer;display:block;width:100%;border:0;background:none;padding:0;text-align:center}
+.fc-in{display:grid;transition:transform .5s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;min-height:230px;border-radius:18px;padding:26px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.face.front{background:var(--surface)}
+.face.back{background:var(--brand);color:var(--on-brand);transform:rotateY(180deg);border-color:var(--brand)}
+.face .lbl{font-size:12.5px;font-weight:600;opacity:.75}
+.face .tx{font-size:clamp(18px,3.6vw,22px);font-weight:700;line-height:1.7}
+.face.back .tx{font-size:clamp(16px,3.2vw,19px);font-weight:600}
+.face .hintf{font-size:12.5px;color:var(--muted)}
+.deckbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0;flex-wrap:wrap}
+.deckctl{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.known-on{background:var(--ok-soft)!important;border-color:var(--ok)!important;color:var(--ok)!important}
+
+/* journal trainer */
+.jt{padding:18px;margin:14px 0}
+.jt .q{font-size:17.5px;font-weight:600;line-height:1.8;margin:10px 0 12px}
+.accs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin:10px 0}
+.acc{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);cursor:pointer;font-size:15px;font-weight:500;text-align:start;min-height:50px;line-height:1.5}
+.acc .st{font-size:12.5px;font-weight:700;border-radius:99px;padding:2px 10px;background:var(--surface2);color:var(--muted);white-space:nowrap}
+.acc.d{border-color:var(--dr);background:var(--dr-soft)}
+.acc.d .st{background:var(--dr);color:var(--surface)}
+.acc.c{border-color:var(--cr);background:var(--cr-soft)}
+.acc.c .st{background:var(--cr);color:var(--surface)}
+.acc[disabled]{cursor:default}
+.noent{border-style:dashed}
+.noent[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.legend{font-size:13.5px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px;vertical-align:middle}
+
+/* tacc trainer / inputs */
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:13.5px;color:var(--muted);font-weight:500}
+.inp{font:inherit;font-size:16px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);width:100%;min-height:44px;font-variant-numeric:tabular-nums}
+.inp:focus{outline:none;border-color:var(--brand2)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px 14px}
+
+/* equation */
+.eqbar{position:sticky;top:60px;z-index:15;background:var(--bg);padding:10px 0 8px}
+.eqbox{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:6px;padding:10px 12px;text-align:center}
+.eqbox .v{font-weight:700;font-size:clamp(15px,3.6vw,20px);font-variant-numeric:tabular-nums;transition:color .3s}
+.eqbox .k{font-size:12.5px;color:var(--muted)}
+.eqbox .op{font-size:22px;font-weight:700;color:var(--accent)}
+.eqbox .flash{color:var(--accent)}
+.step{padding:16px 18px;margin:10px 0}
+.step.past{opacity:.85;box-shadow:none}
+.step .d{font-size:13px;color:var(--muted)}
+.step .t{font-weight:600;margin:4px 0 10px;font-size:16px}
+.effs{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.deltas{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.deltas span{font-size:13.5px;padding:3px 10px;border-radius:99px;background:var(--surface2);font-variant-numeric:tabular-nums}
+
+/* calc */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:10px;align-items:start}
+.cgroup{padding:14px 16px;margin-bottom:12px}
+.cgroup h3{margin:0 0 10px;font-size:15.5px;color:var(--brand)}
+.cgroup .field{margin-bottom:8px}
+.stmt{padding:16px;position:sticky;top:76px}
+.stmt h3{margin:0 0 4px;font-size:16px;text-align:center}
+.stmt .sub{text-align:center;font-size:13px;margin-bottom:10px}
+.sl{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:14.5px;border-bottom:1px dashed var(--line)}
+.sl span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.sl.tot{font-weight:700;border-bottom:1px solid var(--line);background:var(--surface2);padding:7px 8px;border-radius:8px;margin:4px 0}
+.sl.big{background:var(--brand);color:var(--on-brand);border:0;padding:10px 10px;border-radius:10px;margin-top:8px;font-size:16px}
+.sl .rv{cursor:pointer;color:var(--brand2);text-decoration:underline dotted}
+.sl.ind{padding-inline-start:14px;color:var(--muted)}
+
+/* essays */
+.ess{padding:14px 16px;margin:10px 0}
+.ess .qh{display:flex;gap:8px;align-items:flex-start}
+.ess .qt{font-weight:600;font-size:16px;line-height:1.75;flex:1}
+.ess .ans{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.ess .ans p{margin:4px 0}
+.ess .ans ol{margin:4px 0;padding-inline-start:22px}
+.ess .ans .tw{margin:8px 0}
+.ess .tog{margin-top:8px}
+.search{position:relative;margin:10px 0}
+
+/* tips */
+.tip{display:flex;gap:12px;padding:14px 16px;margin:10px 0;align-items:flex-start}
+.tip .ti{width:36px;height:36px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none;font-weight:700}
+.tip h3{margin:0 0 2px;font-size:16px}
+.tip p{margin:0;color:var(--muted);font-size:14.5px}
+
+@media (max-width:720px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .calc{grid-template-columns:1fr}
+  .stmt{position:static;order:-1}
+  .lnav #doneBtn{order:-1;flex-basis:100%}
+  .brand small{display:none}
+}
+@media (max-width:420px){
+  .sec{padding:16px 14px 10px}
+  .qcard,.jt,.setup{padding:16px 14px}
+  .opts.tf{grid-template-columns:1fr 1fr}
+  .tacc{font-size:13px}
+  .tacc .tcol{padding:6px 7px 8px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div id="app">
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#/">
+        <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M12 7v12"/></svg></span>
+        <span><b>مبادئ المحاسبة</b><small>شرح · مراجعة · تدريب</small></span>
+      </a>
+      <span class="sp"></span>
+      <button class="ib" id="themeBtn" aria-label="تبديل الوضع الليلي"></button>
+      <button class="ib" id="menuBtn" aria-label="القائمة" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </header>
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <div class="scrim" data-close></div>
+    <nav class="panel" id="panel" aria-label="فهرس المقرر"></nav>
+  </div>
+  <main id="view"><div class="wrap loading">جارٍ تحميل المقرر…</div></main>
+  <footer class="foot"><div class="wrap"><span>إعداد ومراجعة: علي حريصي</span><span>مبادئ المحاسبة · المحاضرات 1–15</span></div></footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  const de = document.documentElement;
+  de.setAttribute('lang', 'ar'); de.setAttribute('dir', 'rtl');
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const fmt = n => Number(n).toLocaleString('en-US');
+  const LET = ['أ', 'ب', 'ج', 'د', 'هـ'];
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const sum = a => a.reduce((s, x) => s + x, 0);
+  const strip = s => String(s).replace(/<[^>]+>/g, '');
+  const ICON = {
+    quiz: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.6"/>',
+    journal: '<path d="M6 4h10a3 3 0 0 1 3 3v13H9a3 3 0 0 1-3-3z"/><path d="M6 17a3 3 0 0 1 3-3h10"/>',
+    tacc: '<path d="M4 6h16M12 6v14"/><path d="M6 10h3.5M14.5 10H18M6 13.5h3.5"/>',
+    eq: '<path d="M12 4v15M6 19h12M5 8h14"/><path d="M7 8l-3 6.5h6zM17 8l-3 6.5h6z"/>',
+    calc: '<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/>',
+    cards: '<rect x="4" y="7" width="12.5" height="13" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v10"/>',
+    essays: '<path d="M5 5h14M5 10h14M5 15h10M5 20h6"/>',
+    summary: '<path d="M9.5 6H20M9.5 12H20M9.5 18H20"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',
+    tips: '<path d="M9.5 18h5M10.5 21h3"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/>',
+    home: '<path d="M4 11l8-7 8 7v9h-5.5v-6h-5v6H4z"/>',
+    moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>',
+    close: '<path d="M6 6l12 12M18 6 6 18"/>',
+    next: '<path d="M14 6l-6 6 6 6"/>',
+    prev: '<path d="M10 6l6 6-6 6"/>',
+    flip: '<path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/>',
+    shuffle: '<path d="M4 7h3c4 0 6 10 10 10h3M4 17h3c1.6 0 2.8-1.5 3.9-3.4M13.1 9.4C14.2 8.5 15.4 7 17 7h3"/><path d="M18 5l2 2-2 2M18 15l2 2-2 2"/>',
+  };
+  const ico = (k, cls = 'ico') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
+  const TOOLS = [
+    ['quiz', 'الاختبار الشامل', 'أسئلة اختيار وصح وخطأ من كل المحاضرات مع تصحيح وتعليل فوري.'],
+    ['journal', 'مدرّب القيود', 'حدّد الطرف المدين والدائن لعمليات خدمية وتجارية.'],
+    ['tacc', 'مدرّب الترصيد', 'رصّد حسابات أستاذ عشوائية: مرحل ومنقول ومقفل.'],
+    ['eq', 'المعادلة خطوة بخطوة', 'تتبع أثر كل عملية على الأصول والخصوم وحقوق الملكية.'],
+    ['calc', 'حاسبة قائمة الدخل التجارية', 'من صافي المبيعات إلى صافي الدخل، بأمثلة الفالح وجدة.'],
+    ['cards', 'كل البطاقات', 'بطاقات حفظ للتعريفات والقواعد من المحاضرات كلها.'],
+    ['essays', 'بنك الأسئلة المقالية', 'عرّف، اذكر، قارن، علّل… مع الإجابات النموذجية.'],
+    ['summary', 'الملخص الشامل', 'أهم نقاط المقرر كاملاً في صفحة واحدة.'],
+    ['tips', 'نصائح الاختبار', 'أنماط الأسئلة المتكررة وفخاخها وكيف تتعامل معها.'],
+  ];
+  const LEC_TOOLS = { 4: ['eq'], 5: ['journal'], 6: ['journal'], 7: ['journal'], 8: ['tacc'], 9: ['tacc'], 13: ['journal'], 14: ['calc'], 15: ['calc'] };
+  const toolName = k => TOOLS.find(t => t[0] === k)[1];
+
+  // ── storage ──
+  const KEY = 'acc-principles-app-v1';
+  const S = { done: {}, best: {}, known: {}, last: null, jr: { ok: 0, n: 0 }, tr: { ok: 0, n: 0 }, theme: null };
+  try { const raw = localStorage.getItem(KEY); if (raw) Object.assign(S, JSON.parse(raw)); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+  // ── theme ──
+  const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  const isDark = () => de.getAttribute('data-theme') ? de.getAttribute('data-theme') === 'dark' : !!(mq && mq.matches);
+  const paintTheme = () => { const b = $('#themeBtn'); b.innerHTML = ico(isDark() ? 'sun' : 'moon'); b.setAttribute('aria-label', isDark() ? 'الوضع النهاري' : 'الوضع الليلي'); };
+  if (S.theme) de.setAttribute('data-theme', S.theme);
+  $('#themeBtn').onclick = () => { S.theme = isDark() ? 'light' : 'dark'; de.setAttribute('data-theme', S.theme); save(); paintTheme(); };
+  if (mq && mq.addEventListener) mq.addEventListener('change', paintTheme);
+  paintTheme();
+
+  // ── drawer ──
+  const drawer = $('#drawer');
+  const openDrawer = () => { buildPanel(); drawer.classList.add('open'); drawer.setAttribute('aria-hidden', 'false'); $('#menuBtn').setAttribute('aria-expanded', 'true'); const f = $('#panel a'); f && f.focus(); };
+  const closeDrawer = () => { drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); $('#menuBtn').setAttribute('aria-expanded', 'false'); };
+  $('#menuBtn').onclick = openDrawer;
+  drawer.addEventListener('click', e => { if (e.target.closest('[data-close]') || e.target.closest('a')) closeDrawer(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+
+  let C = null;
+  const lecBy = n => C.lectures.find(x => x.n === n);
+  const unitOf = n => C.units.find(u => u.lectures.includes(n));
+  const allCards = () => C.lectures.flatMap(L => L.cards.map((c, i) => ({ f: c[0], b: c[1], l: L.n, id: L.n + '-' + i })));
+  const allQuiz = () => C.lectures.flatMap(L => L.quiz.map(q => Object.assign({ l: L.n }, q)));
+
+  function buildPanel() {
+    const cur = location.hash;
+    let h = `<div class="phead"><a href="#/" style="padding:6px 8px">${ico('home')}<b>الرئيسية</b></a><button class="ib" data-close aria-label="إغلاق">${ico('close')}</button></div>`;
+    for (const u of C.units) {
+      h += `<h4>${u.name}</h4>`;
+      for (const n of u.lectures) { const L = lecBy(n); h += `<a href="#/lec/${n}" class="${S.done[n] ? 'ok' : ''} ${cur.startsWith('#/lec/' + n + '/') || cur === '#/lec/' + n ? 'cur' : ''}"><span class="n">${n}</span>${L.title}</a>`; }
+    }
+    h += `<h4>الأدوات والمراجعة</h4>` + TOOLS.map(t => `<a href="#/${t[0]}" class="${cur === '#/' + t[0] ? 'cur' : ''}">${ico(t[0])}${t[1]}</a>`).join('');
+    $('#panel').innerHTML = h;
+  }
+
+  // ── block renderers ──
+  const isNum = s => { s = strip(s ?? '').trim(); return !!s && /\d/.test(s) && /^[\d,().\s−-]+$/.test(s); };
+  function tableHTML(b) {
+    const nc = b.head.length;
+    const num = [...Array(nc)].map((_, j) => b.rows.some(r => isNum(r[j])) && b.rows.every(r => !strip(r[j] ?? '').trim() || isNum(r[j])));
+    const td = (c, j) => `<td class="${num[j] ? 'n' : ''}">${c ?? ''}</td>`;
+    return `<div class="tw">${b.cap ? `<div class="cap">${b.cap}</div>` : ''}<table><thead><tr>${b.head.map((h, j) => `<th class="${num[j] ? 'n' : ''}">${h}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map(td).join('')}</tr>`).join('')}</tbody>${b.foot ? `<tfoot><tr>${b.foot.map(td).join('')}</tr></tfoot>` : ''}</table></div>`;
+  }
+  function journalHTML(b, opt = {}) {
+    let body = '', td = 0, tc = 0;
+    for (const [date, lines, desc] of b.rows) {
+      const D = lines.filter(l => l[0] === 'd'), K = lines.filter(l => l[0] === 'c');
+      const trs = [];
+      if (D.length > 1) { trs.push(['', '', '<span class="jd">من مذكورين</span>']); D.forEach(l => trs.push([fmt(l[2]), '', `<span class="jd sub">حـ/ ${l[1]}</span>`])); }
+      else D.forEach(l => trs.push([fmt(l[2]), '', `<span class="jd">من حـ/ ${l[1]}</span>`]));
+      if (K.length > 1) { trs.push(['', '', '<span class="jc">إلى مذكورين</span>']); K.forEach(l => trs.push(['', fmt(l[2]), `<span class="jc sub">حـ/ ${l[1]}</span>`])); }
+      else K.forEach(l => trs.push(['', fmt(l[2]), `<span class="jc">إلى حـ/ ${l[1]}</span>`]));
+      td += sum(D.map(l => l[2])); tc += sum(K.map(l => l[2]));
+      const span = trs.length + (desc ? 1 : 0);
+      body += '<tbody class="ent">' + trs.map((r, i) => `<tr><td class="n dr">${r[0]}</td><td class="n cr">${r[1]}</td><td class="ds">${i === 0 && date ? `<span class="dtm">${date}</span>` : ''}${r[2]}</td>${i === 0 ? `<td class="dt" rowspan="${span}">${date || '—'}</td>` : ''}</tr>`).join('') + (desc ? `<tr class="ex"><td></td><td></td><td class="ds">(${desc})</td></tr>` : '') + '</tbody>';
+    }
+    const foot = b.rows.length > 1 ? `<tfoot><tr><td class="n">${fmt(td)}</td><td class="n">${fmt(tc)}</td><td>المجموع</td><td></td></tr></tfoot>` : '';
+    return `<div class="tw jr">${b.title ? `<div class="cap">${b.title}</div>` : ''}<table><thead><tr><th class="n">مدين</th><th class="n">دائن</th><th>البيان</th><th>التاريخ</th></tr></thead>${body}${foot}</table></div>`;
+  }
+  function taccHTML(b, opt = {}) {
+    const sd = sum(b.dr.map(r => r[2])), sc = sum(b.cr.map(r => r[2]));
+    const dr = b.dr.slice(), cr = b.cr.slice();
+    const bal = Math.abs(sd - sc), tot = Math.max(sd, sc), show = !opt.hide;
+    if (show && sd > sc) cr.push([b.end, 'رصيد مرحل', bal, 'bal']);
+    if (show && sc > sd) dr.push([b.end, 'رصيد مرحل', bal, 'bal']);
+    const n = Math.max(dr.length, cr.length);
+    const rows = arr => { let h = ''; for (let i = 0; i < n; i++) { const r = arr[i]; h += r ? `<div class="tr ${r[3] || ''}"><span class="tx"><span class="td">${r[0]}</span>${r[1]}</span><span class="ta">${fmt(r[2])}</span></div>` : '<div class="tr"></div>'; } return h; };
+    const brought = (side) => show && bal && ((side === 'd' && sd > sc) || (side === 'c' && sc > sd)) ? `<div class="tr bal"><span class="tx"><span class="td">${b.next}</span>رصيد منقول</span><span class="ta">${fmt(bal)}</span></div>` : '';
+    const totl = show ? `<div class="ttot">${fmt(tot)}</div>` : '';
+    return `<div class="tacc"><div class="th">حـ/ ${b.name}</div><div class="tg"><div class="tcol"><div class="tlab">مدين (منه)</div>${rows(dr)}${totl}${brought('d')}</div><div class="tcol"><div class="tlab">دائن (له)</div>${rows(cr)}${totl}${brought('c')}</div></div>${show && sd === sc ? '<div class="tnote">الجانبان متساويان ← الحساب مقفل (رصيده صفر)</div>' : ''}</div>`;
+  }
+  function block(b) {
+    if (b.k === 'html') return `<div class="rich">${b.v}</div>`;
+    if (b.k === 'table') return tableHTML(b);
+    if (b.k === 'journal') return journalHTML(b);
+    if (b.k === 'tacc') return taccHTML(b);
+    return '';
+  }
+  const blocks = list => list.map(block).join('');
+
+  // ── shared: quiz engine ──
+  const PRAISE = ['أحسنت!', 'إجابة صحيحة.', 'ممتاز!', 'صحيح تماماً.'];
+  const NUDGE = ['ليست هذه.', 'إجابة غير صحيحة.', 'قريبة، لكنها ليست الصحيحة.'];
+  function runQuiz(box, items, onFinish, again) {
+    let i = 0, score = 0;
+    const log = [];
+    const labelOf = (q, k) => q.tf ? (k === 0 ? 'صح' : 'خطأ') : `(${LET[k]}) ${q.o[k]}`;
+    function show() {
+      const q = items[i];
+      const opts = q.tf ? ['صح', 'خطأ'] : q.o;
+      box.innerHTML = `<div class="card qcard"><div class="qtop"><span>السؤال ${i + 1} من ${items.length}</span><span>${q.tf ? 'صح أم خطأ' : 'اختيار من متعدد'} · المحاضرة ${q.l}</span></div><div class="bar"><i style="width:${(i / items.length) * 100}%"></i></div>
+        <p class="qq">${q.q}</p><div class="opts ${q.tf ? 'tf' : ''}">${opts.map((t, k) => `<button class="opt" data-k="${k}">${q.tf ? '' : `<span class="let">${LET[k]}</span>`}<span>${t}</span></button>`).join('')}</div><div class="fb" hidden></div></div>`;
+      $$('.opt', box).forEach(b => b.onclick = () => answer(+b.dataset.k));
+    }
+    function answer(k) {
+      const q = items[i], right = q.tf ? (q.a ? 0 : 1) : q.a, ok = k === right;
+      if (ok) score++;
+      log.push({ q, k, right, ok });
+      $$('.opt', box).forEach(b => { b.disabled = true; const kk = +b.dataset.k; if (kk === right) b.classList.add('right'); if (kk === k && !ok) b.classList.add('wrong'); });
+      const fb = $('.fb', box); fb.hidden = false;
+      fb.innerHTML = `<div class="h ${ok ? 'ok' : 'bad'}">${ok ? pick(PRAISE) : pick(NUDGE)}</div>${ok ? '' : `<p>الإجابة الصحيحة: <b>${labelOf(q, right)}</b></p>`}${q.w ? `<p>${q.w}</p>` : ''}<button class="btn primary nx">${i + 1 < items.length ? 'السؤال التالي' : 'عرض النتيجة'}</button>`;
+      const nx = $('.nx', fb); nx.onclick = () => { i++; i < items.length ? show() : finish(); window.scrollTo({ top: box.getBoundingClientRect().top + window.scrollY - 130, behavior: 'smooth' }); }; nx.focus({ preventScroll: true });
+    }
+    function finish() {
+      const pct = Math.round((score / items.length) * 100);
+      onFinish && onFinish(pct);
+      const msg = pct >= 90 ? 'ممتاز، أنت جاهز لهذا الجزء.' : pct >= 75 ? 'جيد جداً، راجع الأخطاء أدناه.' : pct >= 50 ? 'تحتاج مراجعة بعض النقاط.' : 'ارجع للشرح ثم أعد المحاولة.';
+      const wrong = log.filter(x => !x.ok);
+      box.innerHTML = `<div class="card result"><div class="ring" style="--p:${pct}"><b>${pct}%</b></div><h2 style="margin:0 0 4px;font-size:20px">${score} من ${items.length}</h2><p class="sub">${msg}</p>
+        <div class="row" style="justify-content:center;margin-top:14px"><button class="btn primary re">أعد الاختبار</button>${again ? `<button class="btn ag">${again[0]}</button>` : ''}</div>
+        ${wrong.length ? `<div class="review"><h3 style="font-size:16px;margin:0 0 4px">راجع أخطاءك (${wrong.length})</h3>${wrong.map(x => `<div class="it"><p><b>${x.q.q}</b></p><p class="bad-t">إجابتك: ${labelOf(x.q, x.k)}</p><p class="ok-t">الصحيح: ${labelOf(x.q, x.right)}</p>${x.q.w ? `<p class="muted">${x.q.w}</p>` : ''}<p><a href="#/lec/${x.q.l}">راجع المحاضرة ${x.q.l}</a></p></div>`).join('')}</div>` : ''}</div>`;
+      $('.re', box).onclick = () => { i = 0; score = 0; log.length = 0; show(); };
+      if (again) $('.ag', box).onclick = again[1];
+    }
+    show();
+  }
+
+  // ── shared: flashcard deck ──
+  function deck(box, cards) {
+    let order = cards.slice(), i = 0, hideKnown = false;
+    const visible = () => hideKnown ? order.filter(c => !S.known[c.id]) : order;
+    function render() {
+      const v = visible();
+      const knownN = cards.filter(c => S.known[c.id]).length;
+      if (!v.length) { box.innerHTML = `<div class="card result"><h2 style="margin:0 0 6px;font-size:20px">حفظت كل البطاقات هنا</h2><p class="sub">${knownN} من ${cards.length} بطاقة محفوظة.</p><div class="row" style="justify-content:center;margin-top:12px"><button class="btn primary sh">أظهر الكل مجدداً</button></div></div>`; $('.sh', box).onclick = () => { hideKnown = false; i = 0; render(); }; return; }
+      if (i >= v.length) i = 0;
+      const c = v[i], kn = !!S.known[c.id];
+      box.innerHTML = `<div class="deck"><div class="deckbar"><span class="chip">${i + 1} / ${v.length}</span><span class="chip ok">محفوظة: ${knownN} من ${cards.length}</span></div>
+        <button class="fc" aria-label="اقلب البطاقة"><div class="fc-in"><div class="face front"><span class="lbl">المحاضرة ${c.l}</span><div class="tx">${c.f}</div><span class="hintf">اضغط لإظهار الإجابة</span></div><div class="face back"><span class="lbl">${c.f}</span><div class="tx">${c.b}</div></div></div></button>
+        <div class="deckctl"><button class="btn pv" aria-label="السابقة">${ico('prev')}السابقة</button><button class="btn kn ${kn ? 'known-on' : ''}">${kn ? '✓ محفوظة' : 'أعرفها'}</button><button class="btn primary nx" aria-label="التالية">التالية${ico('next')}</button></div>
+        <div class="deckctl"><button class="btn small sf">${ico('shuffle')}خلط</button><button class="btn small hk" aria-pressed="${hideKnown}">${hideKnown ? 'إظهار المحفوظة' : 'إخفاء المحفوظة'}</button></div></div>`;
+      const fc = $('.fc', box);
+      fc.onclick = () => fc.classList.toggle('flip');
+      $('.pv', box).onclick = () => { i = (i - 1 + v.length) % v.length; render(); };
+      $('.nx', box).onclick = () => { i = (i + 1) % v.length; render(); };
+      $('.kn', box).onclick = () => { if (S.known[c.id]) delete S.known[c.id]; else S.known[c.id] = 1; save(); if (hideKnown && S.known[c.id]) render(); else { const b = $('.kn', box); const k2 = !!S.known[c.id]; b.classList.toggle('known-on', k2); b.textContent = k2 ? '✓ محفوظة' : 'أعرفها'; $$('.chip.ok', box)[0].textContent = `محفوظة: ${cards.filter(x => S.known[x.id]).length} من ${cards.length}`; } };
+      $('.sf', box).onclick = () => { order = shuffle(order); i = 0; render(); };
+      $('.hk', box).onclick = () => { hideKnown = !hideKnown; i = 0; render(); };
+    }
+    box._keys = e => {
+      if (!box.isConnected) return;
+      if (e.target.closest('input,textarea,select')) return;
+      if (e.key === ' ' || e.key === 'Enter') { const fc = $('.fc', box); if (fc && document.activeElement === document.body) { e.preventDefault(); fc.click(); } }
+      if (e.key === 'ArrowLeft') { const b = $('.nx', box); b && b.click(); }
+      if (e.key === 'ArrowRight') { const b = $('.pv', box); b && b.click(); }
+    };
+    render();
+  }
+  let keyHandler = null;
+  document.addEventListener('keydown', e => keyHandler && keyHandler(e));
+
+  // ── views ──
+  const view = $('#view');
+  const page = (crumb, eyebrow, title, sub) => `<div class="pagehead">${crumb ? `<div class="crumb"><a href="#/">الرئيسية</a> › ${crumb}</div>` : ''}${eyebrow ? `<div class="eyebrow">${eyebrow}</div>` : ''}<h1>${title}</h1>${sub ? `<p class="sub">${sub}</p>` : ''}</div>`;
+
+  function home() {
+    const nd = Object.keys(S.done).length, bests = Object.values(S.best);
+    const avg = bests.length ? Math.round(sum(bests) / bests.length) : null;
+    const cards = allCards(), kn = cards.filter(c => S.known[c.id]).length;
+    const jacc = S.jr.n ? Math.round((S.jr.ok / S.jr.n) * 100) : null;
+    const last = S.last && lecBy(S.last);
+    const nq = allQuiz().length, ne = C.essays.reduce((a, s) => a + s.items.length, 0);
+    let h = `<div class="wrap"><section class="hero"><div class="eyebrow" style="color:var(--accent);font-weight:600">المقرر كاملاً · 15 محاضرة</div><h1>مبادئ المحاسبة</h1><p class="sub">شرح مبسّط وملخصات وبطاقات حفظ، و${nq} سؤال اختيار وصح وخطأ بتعليل، و${ne} سؤالاً مقالياً، ومدرّبات عملية للقيود والترصيد وقائمة الدخل.</p>
+      <div class="stats">
+        <div class="card stat"><b>${nd} / 15</b><span>محاضرات أنهيتها</span><div class="bar"><i style="width:${(nd / 15) * 100}%"></i></div></div>
+        <div class="card stat"><b>${avg === null ? '—' : avg + '%'}</b><span>متوسط اختبارات المحاضرات</span><div class="bar"><i style="width:${avg || 0}%"></i></div></div>
+        <div class="card stat"><b>${kn} / ${cards.length}</b><span>بطاقات محفوظة</span><div class="bar"><i style="width:${(kn / cards.length) * 100}%"></i></div></div>
+        <div class="card stat"><b>${jacc === null ? '—' : jacc + '%'}</b><span>دقتك في القيود${S.jr.n ? ` (${S.jr.n} عملية)` : ''}</span><div class="bar"><i style="width:${jacc || 0}%"></i></div></div>
+      </div>
+      ${last ? `<div class="card cont"><p><small>تابع من حيث توقفت</small><br><b>المحاضرة ${last.n}: ${last.title}</b></p><a class="btn" href="#/lec/${last.n}">متابعة</a></div>` : `<div class="card cont"><p><small>ابدأ من هنا</small><br><b>المحاضرة 1: ${lecBy(1).title}</b></p><a class="btn" href="#/lec/1">ابدأ المذاكرة</a></div>`}
+      </section>`;
+    for (const u of C.units) {
+      h += `<h2 class="section-title">${u.name}<small>المحاضرات ${u.lectures[0]}–${u.lectures[u.lectures.length - 1]}</small></h2><div class="lgrid">`;
+      for (const n of u.lectures) {
+        const L = lecBy(n), b = S.best[n];
+        h += `<a class="card lcard ${S.done[n] ? 'done' : ''}" href="#/lec/${n}"><span class="num">${n}</span><span><h3>${L.title}</h3><p>${L.short}</p><span class="row">${S.done[n] ? '<span class="chip ok">✓ أنهيتها</span>' : ''}${b !== undefined ? `<span class="chip gold">أفضل نتيجة ${b}%</span>` : ''}</span></span></a>`;
+      }
+      h += `</div>`;
+    }
+    h += `<h2 class="section-title">المراجعة والتدريب<small>أدوات للمقرر كله</small></h2><div class="tools">${TOOLS.map(t => `<a class="card tool" href="#/${t[0]}"><span class="ti">${ico(t[0])}</span><span><h3>${t[1]}</h3><p>${t[2]}</p></span></a>`).join('')}</div>
+      <div class="row" style="margin-top:22px"><button class="btn small" id="reset">مسح تقدمي</button></div></div>`;
+    view.innerHTML = h;
+    const r = $('#reset'); let armed = false;
+    r.onclick = () => { if (!armed) { armed = true; r.textContent = 'اضغط مرة أخرى للتأكيد'; setTimeout(() => { armed = false; r.textContent = 'مسح تقدمي'; }, 4000); return; } Object.assign(S, { done: {}, best: {}, known: {}, last: null, jr: { ok: 0, n: 0 }, tr: { ok: 0, n: 0 } }); save(); home(); };
+  }
+
+  function lecture(n, tab) {
+    const L = lecBy(n); if (!L) return home();
+    S.last = n; save();
+    const u = unitOf(n);
+    const tabs = [['explain', 'الشرح'], ...(L.examples ? [['examples', 'أمثلة محلولة']] : []), ['summary', 'الملخص'], ['cards', 'البطاقات'], ['quiz', 'اختبر نفسك']];
+    if (!tabs.some(t => t[0] === tab)) tab = 'explain';
+    const prev = lecBy(n - 1), next = lecBy(n + 1);
+    view.innerHTML = `<div class="wrap">${page(u.name, `المحاضرة ${n} من 15`, L.title, L.short)}
+      <nav class="tabs" aria-label="أقسام المحاضرة">${tabs.map(t => `<a class="tab" href="#/lec/${n}/${t[0]}" ${t[0] === tab ? 'aria-current="page"' : ''}>${t[1]}${t[0] === 'quiz' && S.best[n] !== undefined ? ` · ${S.best[n]}%` : ''}</a>`).join('')}</nav>
+      <div id="lc"></div>
+      <div class="lnav">${prev ? `<a class="btn" href="#/lec/${n - 1}">${ico('prev')}المحاضرة ${n - 1}</a>` : '<span></span>'}<button class="btn ${S.done[n] ? '' : 'primary'}" id="doneBtn">${S.done[n] ? '✓ أنهيتها (تراجع)' : 'علّمها كمنتهية'}</button>${next ? `<a class="btn" href="#/lec/${n + 1}">المحاضرة ${n + 1}${ico('next')}</a>` : '<span></span>'}</div></div>`;
+    $('#doneBtn').onclick = () => { if (S.done[n]) delete S.done[n]; else S.done[n] = 1; save(); lecture(n, tab); };
+    const lc = $('#lc');
+    const ctas = () => (LEC_TOOLS[n] || []).map(k => `<a class="card cta" href="#/${k}"><span class="ti">${ico(k)}</span><span><b>طبّق الآن: ${toolName(k)}</b><span>${TOOLS.find(t => t[0] === k)[2]}</span></span></a>`).join('');
+    if (tab === 'explain') {
+      lc.innerHTML = L.explain.map(s => `<section class="card sec"><h2>${s.h}</h2>${blocks(s.b)}</section>`).join('') + (LEC_TOOLS[n] ? `<div class="ctas">${ctas()}</div>` : '') +
+        `<div class="ctas">${L.examples ? `<a class="card cta" href="#/lec/${n}/examples"><span class="ti">${ico('journal')}</span><span><b>الأمثلة المحلولة</b><span>حاول الحل بنفسك ثم اكشف الإجابة.</span></span></a>` : ''}<a class="card cta" href="#/lec/${n}/quiz"><span class="ti">${ico('quiz')}</span><span><b>اختبر نفسك (${L.quiz.length} سؤالاً)</b><span>تصحيح فوري مع التعليل.</span></span></a></div>`;
+    } else if (tab === 'examples') {
+      lc.innerHTML = `<p class="hint" style="margin:12px 0 0">اقرأ المعطيات وحلّها في ورقة أولاً، ثم اكشف الحل وقارن.</p>` + L.examples.map((e, i) => `<section class="card sec"><h2>${e.title}</h2><div class="task"><b>المعطيات:</b> ${e.problem}</div><button class="btn primary small sol" data-i="${i}" aria-expanded="false">أظهر الحل</button><div class="solb" hidden>${blocks(e.b)}</div></section>`).join('') + (LEC_TOOLS[n] ? `<div class="ctas">${ctas()}</div>` : '');
+      $$('.sol', lc).forEach(b => b.onclick = () => { const s = b.nextElementSibling; s.hidden = !s.hidden; b.textContent = s.hidden ? 'أظهر الحل' : 'أخفِ الحل'; b.setAttribute('aria-expanded', String(!s.hidden)); });
+    } else if (tab === 'summary') {
+      lc.innerHTML = `<section class="card sec"><h2>أهم النقاط</h2><ul class="sumlist">${L.summary.map(p => `<li><span>${p}</span></li>`).join('')}</ul></section>
+        <section class="card sec"><h2>مصطلحات للحفظ</h2>${tableHTML({ head: ['المصطلح', 'المعنى'], rows: L.cards.map(c => [`<b>${c[0]}</b>`, c[1]]) })}</section>
+        <div class="ctas"><a class="card cta" href="#/lec/${n}/cards"><span class="ti">${ico('cards')}</span><span><b>احفظها بالبطاقات</b><span>${L.cards.length} بطاقة لهذه المحاضرة.</span></span></a><a class="card cta" href="#/lec/${n}/quiz"><span class="ti">${ico('quiz')}</span><span><b>اختبر نفسك</b><span>${L.quiz.length} سؤالاً.</span></span></a></div>`;
+    } else if (tab === 'cards') {
+      deck(lc, L.cards.map((c, i) => ({ f: c[0], b: c[1], l: n, id: n + '-' + i })));
+      keyHandler = lc._keys;
+    } else if (tab === 'quiz') {
+      runQuiz(lc, L.quiz.map(q => Object.assign({ l: n }, q)), pct => { S.best[n] = Math.max(S.best[n] ?? 0, pct); if (pct >= 80) S.done[n] = 1; save(); },
+        next ? ['المحاضرة التالية', () => { location.hash = `#/lec/${n + 1}`; }] : ['الاختبار الشامل', () => { location.hash = '#/quiz'; }]);
+    }
+  }
+
+  function quizSetup() {
+    const pool = allQuiz();
+    const st = { units: new Set(C.units.map(u => u.id)), type: 'mix', count: 20 };
+    view.innerHTML = `<div class="wrap">${page('الاختبار الشامل', '', 'الاختبار الشامل', `اختر النطاق ونوع الأسئلة. البنك فيه ${pool.length} سؤالاً من المحاضرات كلها.`)}<div id="qb"></div></div>`;
+    const qb = $('#qb');
+    function render() {
+      const n = filtered().length;
+      qb.innerHTML = `<div class="card setup"><h3>الوحدات</h3><div class="seg" id="su">${C.units.map(u => `<button data-u="${u.id}" aria-pressed="${st.units.has(u.id)}">${u.name}</button>`).join('')}</div>
+        <h3>نوع الأسئلة</h3><div class="seg" id="sty">${[['mix', 'مختلط'], ['mcq', 'اختيار من متعدد'], ['tf', 'صح وخطأ']].map(t => `<button data-t="${t[0]}" aria-pressed="${st.type === t[0]}">${t[1]}</button>`).join('')}</div>
+        <h3>عدد الأسئلة</h3><div class="seg" id="sc">${[10, 20, 30, 0].map(c => `<button data-c="${c}" aria-pressed="${st.count === c}">${c || 'الكل'}</button>`).join('')}</div>
+        <div class="row" style="margin-top:18px"><button class="btn primary" id="go" ${n ? '' : 'disabled'}>ابدأ الاختبار (${st.count && st.count < n ? st.count : n} سؤالاً)</button></div></div>`;
+      $$('#su button', qb).forEach(b => b.onclick = () => { const id = b.dataset.u; st.units.has(id) ? st.units.delete(id) : st.units.add(id); render(); });
+      $$('#sty button', qb).forEach(b => b.onclick = () => { st.type = b.dataset.t; render(); });
+      $$('#sc button', qb).forEach(b => b.onclick = () => { st.count = +b.dataset.c; render(); });
+      $('#go', qb).onclick = start;
+    }
+    function filtered() {
+      const lecs = new Set(C.units.filter(u => st.units.has(u.id)).flatMap(u => u.lectures));
+      return pool.filter(q => lecs.has(q.l) && (st.type === 'mix' || (st.type === 'tf') === !!q.tf));
+    }
+    function start() {
+      let items = shuffle(filtered()); if (st.count) items = items.slice(0, st.count);
+      runQuiz(qb, items, null, ['إعدادات جديدة', render]);
+    }
+    render();
+  }
+
+  function journalTrainer() {
+    const st = { f: 'all', order: [], i: 0, chips: {}, none: false, checked: false };
+    view.innerHTML = `<div class="wrap">${page('مدرّب القيود', 'تطبيق المحاضرات 5–7 و13', 'مدرّب القيود', 'اضغط على الحساب مرة ليصبح <b style="color:var(--dr)">مديناً</b>، ومرتين ليصبح <b style="color:var(--cr)">دائناً</b>، وثالثة لإلغائه. وإذا كانت العملية غير مالية اختر «لا قيد».')}
+      <div class="seg" id="jf">${[['all', 'كل العمليات'], ['svc', 'منشآت خدمية'], ['merch', 'منشآت تجارية']].map(t => `<button data-f="${t[0]}" aria-pressed="${t[0] === 'all'}">${t[1]}</button>`).join('')}</div><div id="jb"></div></div>`;
+    const jb = $('#jb');
+    function reorder() { st.order = shuffle(C.jt.filter(t => st.f === 'all' || (st.f === 'svc' ? t.l < 13 : t.l >= 13))); st.i = 0; }
+    $$('#jf button').forEach(b => b.onclick = () => { st.f = b.dataset.f; $$('#jf button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); reorder(); show(); });
+    function show() {
+      const t = st.order[st.i]; st.chips = {}; st.none = false; st.checked = false;
+      const ch = shuffle(t.ch);
+      jb.innerHTML = `<div class="card jt"><div class="qtop"><span>العملية ${st.i + 1} من ${st.order.length}</span><span>المحاضرة ${t.l} · نتيجتك ${S.jr.ok} من ${S.jr.n}</span></div>
+        <p class="q">${t.q}</p><div class="legend"><span><i style="background:var(--dr)"></i>مدين (من حـ/)</span><span><i style="background:var(--cr)"></i>دائن (إلى حـ/)</span></div>
+        <div class="accs">${ch.map(a => `<button class="acc" data-a="${a}"><span>${a}</span><span class="st">—</span></button>`).join('')}<button class="acc noent" aria-pressed="false"><span>لا قيد (عملية غير مالية)</span><span class="st">—</span></button></div>
+        <div class="row"><button class="btn primary" id="chk">تحقّق</button><button class="btn" id="skip">تخطَّ</button></div><div class="fb" hidden></div></div>`;
+      $$('.acc[data-a]', jb).forEach(b => b.onclick = () => {
+        if (st.checked) return;
+        const a = b.dataset.a, s = ((st.chips[a] || 0) + 1) % 3; st.chips[a] = s;
+        b.className = 'acc' + (s === 1 ? ' d' : s === 2 ? ' c' : ''); $('.st', b).textContent = s === 1 ? 'مدين' : s === 2 ? 'دائن' : '—';
+        if (s) { st.none = false; const ne = $('.noent', jb); ne.setAttribute('aria-pressed', 'false'); $('.st', ne).textContent = '—'; }
+      });
+      const ne = $('.noent', jb);
+      ne.onclick = () => { if (st.checked) return; st.none = !st.none; ne.setAttribute('aria-pressed', String(st.none)); $('.st', ne).textContent = st.none ? 'مختار' : '—'; if (st.none) { st.chips = {}; $$('.acc[data-a]', jb).forEach(b => { b.className = 'acc'; $('.st', b).textContent = '—'; }); } };
+      $('#chk', jb).onclick = check; $('#skip', jb).onclick = nextQ;
+    }
+    function check() {
+      const t = st.order[st.i];
+      const D = Object.keys(st.chips).filter(a => st.chips[a] === 1).sort(), K = Object.keys(st.chips).filter(a => st.chips[a] === 2).sort();
+      if (!st.none && !D.length && !K.length) { const fb = $('.fb', jb); fb.hidden = false; fb.innerHTML = '<p>اختر الحسابات أولاً، أو «لا قيد».</p>'; return; }
+      st.checked = true;
+      let ok;
+      if (t.none) ok = st.none;
+      else ok = !st.none && JSON.stringify(D) === JSON.stringify(t.dr.map(x => x[0]).sort()) && JSON.stringify(K) === JSON.stringify(t.cr.map(x => x[0]).sort());
+      S.jr.n++; if (ok) S.jr.ok++; save();
+      $$('.acc', jb).forEach(b => b.disabled = true);
+      const fb = $('.fb', jb); fb.hidden = false;
+      const entry = t.none ? '<p><b>لا قيد لهذه العملية.</b></p>' : journalHTML({ rows: [['', [...t.dr.map(x => ['d', x[0], x[1]]), ...t.cr.map(x => ['c', x[0], x[1]])], '']] });
+      fb.innerHTML = `<div class="h ${ok ? 'ok' : 'bad'}">${ok ? pick(PRAISE) : 'ليس تماماً، هذا هو القيد الصحيح:'}</div>${ok && !t.none ? '<p>القيد كاملاً بالمبالغ:</p>' : ''}${entry}${t.w ? `<p>${t.w}</p>` : ''}<button class="btn primary nx">العملية التالية</button>`;
+      $('.nx', fb).onclick = nextQ; $('.nx', fb).focus({ preventScroll: true });
+      $('.qtop span:last-child', jb).textContent = `المحاضرة ${t.l} · نتيجتك ${S.jr.ok} من ${S.jr.n}`;
+    }
+    function nextQ() { st.i++; if (st.i >= st.order.length) { st.order = shuffle(st.order); st.i = 0; } show(); }
+    reorder(); show();
+  }
+
+  const TA = [
+    { name: 'الصندوق', nat: 'd', d: ['إلى حـ/ إيراد الخدمات', 'إلى حـ/ البنك', 'إلى حـ/ المدينين', 'إلى حـ/ المبيعات'], c: ['من حـ/ مصروف الرواتب', 'من حـ/ الأثاث', 'من حـ/ مصروف الإيجار', 'من حـ/ البنك', 'من حـ/ المسحوبات'], open: 'إلى حـ/ رأس المال' },
+    { name: 'البنك', nat: 'd', d: ['إلى حـ/ إيراد الخدمات', 'إلى حـ/ المدينين', 'إلى حـ/ الصندوق', 'إلى حـ/ المبيعات'], c: ['من حـ/ السيارات', 'من حـ/ الأثاث', 'من حـ/ الدائنين', 'من حـ/ مصروف الرواتب', 'من حـ/ الصندوق'], open: 'إلى حـ/ رأس المال' },
+    { name: 'المدينون', nat: 'd', d: ['إلى حـ/ إيراد الخدمات', 'إلى حـ/ المبيعات'], c: ['من حـ/ الصندوق', 'من حـ/ البنك', 'من حـ/ مردودات المبيعات'] },
+    { name: 'الدائنون', nat: 'c', d: ['إلى حـ/ البنك', 'إلى حـ/ الصندوق', 'إلى حـ/ مردودات المشتريات'], c: ['من حـ/ المشتريات', 'من حـ/ الأثاث', 'من حـ/ السيارات', 'من حـ/ المباني'] },
+    { name: 'إيراد الخدمات', nat: 'c', d: [], c: ['من حـ/ الصندوق', 'من حـ/ البنك', 'من حـ/ المدينين'] },
+  ];
+  function split(total, n) {
+    const u = total / 500; n = Math.max(1, Math.min(n, u));
+    const cuts = new Set(); while (cuts.size < n - 1) cuts.add(1 + Math.floor(Math.random() * (u - 1)));
+    const pts = [0, ...[...cuts].sort((a, b) => a - b), u];
+    return pts.slice(1).map((x, k) => (x - pts[k]) * 500);
+  }
+  function genAccount() {
+    const a = pick(TA);
+    const big = a.nat === 'd' ? 'd' : 'c', small = big === 'd' ? 'c' : 'd';
+    const nBig = a[big].length ? rnd(2, 4) : 0, nSmall = a[small].length ? rnd(1, 3) : 0;
+    let bigAmts = [];
+    if (a.open) bigAmts.push(rnd(4, 30) * 5000);
+    while (bigAmts.length < Math.max(nBig, 1)) bigAmts.push(rnd(2, 80) * 500);
+    const bigTot = sum(bigAmts);
+    let smallAmts = [];
+    const r = Math.random();
+    if (nSmall) {
+      let target = r < 0.15 ? bigTot : Math.round((bigTot * (0.25 + Math.random() * 0.6)) / 500) * 500;
+      if (target < 500 * nSmall) target = 500 * nSmall;
+      smallAmts = split(target, nSmall);
+    }
+    const ents = [];
+    bigAmts.forEach((v, k) => ents.push({ s: big, v, t: k === 0 && a.open ? a.open : pick(a[big]) }));
+    smallAmts.forEach(v => ents.push({ s: small, v, t: pick(a[small]) }));
+    const ordered = [ents[0], ...shuffle(ents.slice(1))];
+    const days = shuffle([...Array(27)].map((_, i) => i + 2)).slice(0, ordered.length).sort((x, y) => x - y);
+    ordered.forEach((e, i) => e.d = (i === 0 ? 1 : days[i]) + '/3');
+    const acc = { name: a.name, dr: [], cr: [], end: '31/3', next: '1/4' };
+    ordered.forEach(e => (e.s === 'd' ? acc.dr : acc.cr).push([e.d, e.t, e.v]));
+    return acc;
+  }
+  function taccTrainer() {
+    let acc, kind = null;
+    view.innerHTML = `<div class="wrap">${page('مدرّب الترصيد', 'تطبيق المحاضرتين 8 و9', 'مدرّب الترصيد', 'اجمع الجانبين، ثم حدّد نوع الرصيد ومقداره. الأرقام تتغير في كل مرة.')}<div id="tb"></div></div>`;
+    const tb = $('#tb');
+    function show() {
+      acc = genAccount(); kind = null;
+      tb.innerHTML = `<div class="card jt"><div class="qtop"><span>رصّد الحساب التالي</span><span>نتيجتك ${S.tr.ok} من ${S.tr.n}</span></div>${taccHTML(acc, { hide: true })}
+        <div class="field" style="margin-top:10px"><label>نوع الرصيد</label><div class="seg" id="kd"><button data-k="d" aria-pressed="false">رصيد مدين</button><button data-k="c" aria-pressed="false">رصيد دائن</button><button data-k="z" aria-pressed="false">مقفل (صفر)</button></div></div>
+        <div class="field" style="margin-top:10px;max-width:280px"><label for="amt">مقدار الرصيد</label><input class="inp" id="amt" inputmode="numeric" autocomplete="off" placeholder="مثال: 45,000"></div>
+        <div class="row" style="margin-top:14px"><button class="btn primary" id="chk">تحقّق</button><button class="btn" id="new">حساب آخر</button></div><div class="fb" hidden></div></div>`;
+      $$('#kd button', tb).forEach(b => b.onclick = () => { kind = b.dataset.k; $$('#kd button', tb).forEach(x => x.setAttribute('aria-pressed', String(x === b))); const a = $('#amt', tb); a.disabled = kind === 'z'; if (kind === 'z') a.value = ''; });
+      $('#chk', tb).onclick = check; $('#new', tb).onclick = show;
+      $('#amt', tb).addEventListener('keydown', e => { if (e.key === 'Enter') check(); });
+    }
+    function check() {
+      const fb = $('.fb', tb);
+      const sd = sum(acc.dr.map(r => r[2])), sc = sum(acc.cr.map(r => r[2])), bal = Math.abs(sd - sc);
+      const right = sd > sc ? 'd' : sc > sd ? 'c' : 'z';
+      const raw = $('#amt', tb).value.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[,٬\s]/g, '');
+      if (!kind) { fb.hidden = false; fb.innerHTML = '<p>اختر نوع الرصيد أولاً.</p>'; return; }
+      if (kind !== 'z' && !/^\d+$/.test(raw)) { fb.hidden = false; fb.innerHTML = '<p>اكتب مقدار الرصيد بالأرقام.</p>'; return; }
+      const ok = kind === right && (kind === 'z' || +raw === bal);
+      S.tr.n++; if (ok) S.tr.ok++; save();
+      const side = right === 'd' ? 'الدائن' : 'المدين';
+      fb.hidden = false;
+      fb.innerHTML = `<div class="h ${ok ? 'ok' : 'bad'}">${ok ? pick(PRAISE) : 'راجع الخطوات:'}</div><p>مجموع المدين <b>${fmt(sd)}</b> ومجموع الدائن <b>${fmt(sc)}</b>.</p>
+        <p>${right === 'z' ? 'الجانبان متساويان، فالحساب <b>مقفل</b>.' : `الفرق <b>${fmt(bal)}</b> يُكتب «رصيد مرحل» في الجانب الأصغر (${side})، ثم يُنقل أول الفترة التالية «رصيد منقول» فيكون الرصيد <b>${right === 'd' ? 'مديناً' : 'دائناً'}</b>.`}</p>
+        ${taccHTML(acc)}<button class="btn primary nx">حساب آخر</button>`;
+      $('.nx', fb).onclick = show;
+      $('.qtop span:last-child', tb).textContent = `نتيجتك ${S.tr.ok} من ${S.tr.n}`;
+    }
+    show();
+  }
+
+  function eqStepper() {
+    const EFF = ['↑ أصل و ↑ خصوم', '↑ أصل و ↑ حقوق ملكية', '↓ أصل و ↓ خصوم', '↓ أصل و ↓ حقوق ملكية', '↑ أصل و ↓ أصل آخر (الإجمالي ثابت)'];
+    const STEPS = [
+      { d: '1/1', t: 'بدأ عصام نشاطه برأس مال 450,000 ريال أودعه البنك.', e: 1, a: 450000, l: 0, q: 450000, w: 'البنك (أصل) زاد، ورأس المال (حقوق ملكية) زاد.' },
+      { d: '1/2', t: 'اشترى سيارة بـ 20,000 ريال على الحساب من محلات الجميح.', e: 0, a: 20000, l: 20000, q: 0, w: 'السيارات (أصل) زادت، والدائنون (خصوم) زادوا.' },
+      { d: '1/13', t: 'سدد 10,000 ريال لمحلات الجميح بشيك.', e: 2, a: -10000, l: -10000, q: 0, w: 'البنك نقص والدائنون نقصوا.' },
+      { d: '1/17', t: 'اشترى أثاثاً بـ 5,000 ريال بشيك.', e: 4, a: 0, l: 0, q: 0, w: 'الأثاث +5,000 والبنك −5,000؛ جانب واحد فالإجمالي ثابت.' },
+      { d: '1/18', t: 'سحب 10,000 ريال من البنك وأودعها الصندوق.', e: 4, a: 0, l: 0, q: 0, w: 'الصندوق +10,000 والبنك −10,000.' },
+      { d: '1/20', t: 'تدريب إضافي: قدم خدمات بـ 8,000 ريال نقداً.', e: 1, a: 8000, l: 0, q: 8000, w: 'الإيراد يزيد حقوق الملكية (المعادلة الموسعة).' },
+      { d: '1/25', t: 'تدريب إضافي: دفع رواتب 3,000 ريال نقداً.', e: 3, a: -3000, l: 0, q: -3000, w: 'المصروف يُنقص حقوق الملكية، والصندوق نقص.' },
+    ];
+    let i = 0, score = 0; const tot = { a: 0, l: 0, q: 0 };
+    view.innerHTML = `<div class="wrap">${page('المعادلة خطوة بخطوة', 'تطبيق المحاضرة 4 · مثال منشأة عصام', 'معادلة المحاسبة خطوة بخطوة', 'لكل عملية اختر أثرها على المعادلة، وراقب التوازن بعدها.')}
+      <div class="eqbar"><div class="card eqbox"><div><div class="v" id="va">0</div><div class="k">الأصول</div></div><div class="op">=</div><div><div class="v" id="vl">0</div><div class="k">الخصوم</div></div><div class="op">+</div><div><div class="v" id="vq">0</div><div class="k">حقوق الملكية</div></div></div></div><div id="steps"></div></div>`;
+    const box = $('#steps');
+    const sgn = v => `<span dir="ltr">${v > 0 ? '+' + fmt(v) : v < 0 ? '−' + fmt(-v) : '0'}</span>`;
+    function paint(flash) { [['va', 'a'], ['vl', 'l'], ['vq', 'q']].forEach(([id, k]) => { const el = $('#' + id); el.textContent = fmt(tot[k]); if (flash && flash[k]) { el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 700); } }); }
+    function step() {
+      if (i >= STEPS.length) {
+        box.insertAdjacentHTML('beforeend', `<div class="card result"><h2 style="margin:0 0 6px;font-size:20px">المعادلة متوازنة ✓</h2><p class="sub">${fmt(tot.a)} = ${fmt(tot.l)} + ${fmt(tot.q)}</p><p>أصبت في ${score} من ${STEPS.length}. لا توجد عملية مالية تُخل بتوازن المعادلة.</p><button class="btn primary" id="again">ابدأ من جديد</button></div>`);
+        $('#again').onclick = eqStepper; return;
+      }
+      const s = STEPS[i];
+      box.insertAdjacentHTML('beforeend', `<div class="card step" id="st${i}"><div class="d">العملية ${i + 1} من ${STEPS.length} · ${s.d}</div><div class="t">${s.t}</div><div class="effs">${EFF.map((e, k) => `<button class="opt" data-k="${k}"><span>${e}</span></button>`).join('')}</div><div class="fb" hidden></div></div>`);
+      const el = $('#st' + i);
+      $$('.opt', el).forEach(b => b.onclick = () => {
+        const k = +b.dataset.k, ok = k === s.e; if (ok) score++;
+        $$('.opt', el).forEach(x => { x.disabled = true; if (+x.dataset.k === s.e) x.classList.add('right'); if (+x.dataset.k === k && !ok) x.classList.add('wrong'); });
+        tot.a += s.a; tot.l += s.l; tot.q += s.q; paint({ a: s.a, l: s.l, q: s.q });
+        const fb = $('.fb', el); fb.hidden = false;
+        fb.innerHTML = `<div class="h ${ok ? 'ok' : 'bad'}">${ok ? pick(PRAISE) : 'الأثر الصحيح: ' + EFF[s.e]}</div><p>${s.w}</p><div class="deltas"><span>الأصول ${sgn(s.a)}</span><span>الخصوم ${sgn(s.l)}</span><span>حقوق الملكية ${sgn(s.q)}</span></div>`;
+        el.classList.add('past'); i++; step();
+        const nx = $('#st' + i) || box.lastElementChild; setTimeout(() => nx.scrollIntoView({ behavior: 'smooth', block: 'center' }), 250);
+      });
+    }
+    paint(); step();
+  }
+
+  function calc() {
+    const F = [
+      ['المبيعات', [['s', 'إجمالي المبيعات'], ['sr', 'مردودات ومسموحات المبيعات'], ['sd', 'الخصم المسموح به']]],
+      ['المشتريات', [['p', 'المشتريات'], ['pe', 'مصروفات المشتريات (نقل، جمارك، عمولة شراء)'], ['pr', 'مردودات ومسموحات المشتريات'], ['pd', 'الخصم المكتسب']]],
+      ['البضاعة', [['b', 'بضاعة أول المدة'], ['ec', 'بضاعة آخر المدة – بالتكلفة'], ['em', 'بضاعة آخر المدة – بسعر السوق']]],
+      ['المصروفات والإيرادات الأخرى', [['xs', 'المصروفات البيعية'], ['xa', 'المصروفات الإدارية'], ['o', 'الإيرادات الأخرى']]],
+    ];
+    const P = {
+      falah: { name: 'الفالح 2019', s: 285000, sr: 35000, sd: 14000, p: 160000, pe: 4500, pr: 20000, pd: 15000, b: 25000, ec: 22000, em: 25000, xs: 11500, xa: 15000, o: 15000 },
+      jeddah: { name: 'جدة 2021', s: 220000, sr: 6000, sd: 4000, p: 60000, pe: 2500, pr: 5000, pd: 3000, b: 17000, ec: 20000, em: 25000, xs: 18000, xa: 25000, o: 24000 },
+      blank: { name: 'أرقامك', s: 0, sr: 0, sd: 0, p: 0, pe: 0, pr: 0, pd: 0, b: 0, ec: 0, em: 0, xs: 0, xa: 0, o: 0 },
+    };
+    let cur = 'falah', practice = false; const shown = new Set();
+    let V = Object.assign({}, P.falah);
+    view.innerHTML = `<div class="wrap">${page('حاسبة قائمة الدخل', 'تطبيق المحاضرتين 14 و15', 'حاسبة قائمة الدخل التجارية', 'غيّر أي رقم وتتحدث القائمة فوراً. في «وضع التدريب» تُخفى النتائج حتى تحسبها بنفسك ثم تكشفها.')}
+      <div class="row"><div class="seg" id="pre">${Object.entries(P).map(([k, p]) => `<button data-p="${k}" aria-pressed="${k === cur}">${p.name}</button>`).join('')}</div><div class="seg"><button id="prac" aria-pressed="false">وضع التدريب</button></div></div>
+      <div class="calc"><div id="fields"></div><div class="card stmt" id="stmt"></div></div></div>`;
+    const fields = $('#fields'), stmt = $('#stmt');
+    function drawFields() {
+      fields.innerHTML = F.map(([g, fs]) => `<div class="card cgroup"><h3>${g}</h3>${fs.map(([k, l]) => `<div class="field"><label for="f_${k}">${l}</label><input class="inp" id="f_${k}" data-k="${k}" inputmode="numeric" value="${V[k] ? fmt(V[k]) : ''}" placeholder="0"></div>`).join('')}</div>`).join('');
+      $$('input', fields).forEach(inp => inp.addEventListener('input', () => {
+        const raw = inp.value.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^\d]/g, '');
+        V[inp.dataset.k] = raw ? +raw : 0; drawStmt();
+      }));
+      $$('input', fields).forEach(inp => inp.addEventListener('blur', () => { inp.value = V[inp.dataset.k] ? fmt(V[inp.dataset.k]) : ''; }));
+    }
+    function drawStmt() {
+      const ns = V.s - V.sr - V.sd, np = V.p + V.pe - V.pr - V.pd, end = Math.min(V.ec || 0, V.em || V.ec || 0);
+      const cogs = V.b + np - end, gp = ns - cogs, ox = V.xs + V.xa, ni = gp - ox + V.o;
+      const R = (id, label, val, cls = '') => `<div class="sl ${cls}"><span>${label}</span><span>${practice && !shown.has(id) ? `<span class="rv" data-id="${id}" role="button" tabindex="0">أظهر</span>` : (val < 0 ? '(' + fmt(-val) + ')' : fmt(val))}</span></div>`;
+      const I = (label, val, neg) => `<div class="sl ind"><span>${label}</span><span>${neg && val ? '(' + fmt(val) + ')' : fmt(val)}</span></div>`;
+      stmt.innerHTML = `<h3>قائمة الدخل</h3><p class="sub">${cur === 'blank' ? 'أرقامك' : 'منشأة ' + P[cur].name}</p>
+        ${I('إجمالي المبيعات', V.s)}${I('− مردودات ومسموحات المبيعات', V.sr, 1)}${I('− الخصم المسموح به', V.sd, 1)}${R('ns', 'صافي المبيعات', ns, 'tot')}
+        ${I('بضاعة أول المدة', V.b)}${I('المشتريات', V.p)}${I('+ مصروفات المشتريات', V.pe)}${I('− مردودات ومسموحات المشتريات', V.pr, 1)}${I('− الخصم المكتسب', V.pd, 1)}${R('np', 'صافي المشتريات (تكلفة المشتريات)', np)}
+        ${I('− بضاعة آخر المدة (الأقل من التكلفة والسوق)', end, 1)}${R('cogs', 'تكلفة المبيعات', cogs, 'tot')}
+        ${R('gp', 'مجمل الربح', gp, 'tot')}
+        ${I('المصروفات البيعية', V.xs)}${I('المصروفات الإدارية', V.xa)}${R('ox', 'المصروفات التشغيلية', ox)}${I('+ الإيرادات الأخرى', V.o)}
+        ${R('ni', ni >= 0 ? 'صافي الدخل (ربح)' : 'صافي الخسارة', ni, 'big')}
+        ${V.ec && V.em && V.ec !== V.em ? `<p class="hint" style="margin:10px 0 0">بضاعة آخر المدة: التكلفة ${fmt(V.ec)} والسوق ${fmt(V.em)} ← نأخذ الأقل <b>${fmt(end)}</b> (الحيطة والحذر).</p>` : ''}`;
+      $$('.rv', stmt).forEach(r => { const f = () => { shown.add(r.dataset.id); drawStmt(); }; r.onclick = f; r.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }; });
+    }
+    $$('#pre button').forEach(b => b.onclick = () => { cur = b.dataset.p; V = Object.assign({}, P[cur]); shown.clear(); $$('#pre button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); drawFields(); drawStmt(); });
+    $('#prac').onclick = () => { practice = !practice; shown.clear(); $('#prac').setAttribute('aria-pressed', String(practice)); drawStmt(); };
+    drawFields(); drawStmt();
+  }
+
+  function cardsAll() {
+    const cards = allCards();
+    let sel = 0;
+    view.innerHTML = `<div class="wrap">${page('كل البطاقات', '', 'بطاقات الحفظ', `${cards.length} بطاقة للتعريفات والقواعد. اضغط البطاقة لقلبها، و«أعرفها» لما حفظته.`)}
+      <div class="field" style="max-width:360px"><label for="lf">المحاضرة</label><select class="inp" id="lf"><option value="0">كل المحاضرات</option>${C.lectures.map(L => `<option value="${L.n}">المحاضرة ${L.n}: ${L.title}</option>`).join('')}</select></div><div id="db"></div></div>`;
+    const db = $('#db');
+    const draw = () => { deck(db, sel ? cards.filter(c => c.l === sel) : shuffle(cards)); keyHandler = db._keys; };
+    $('#lf').onchange = e => { sel = +e.target.value; draw(); };
+    draw();
+  }
+
+  function essaysView() {
+    const types = [...new Set(C.essays.flatMap(s => s.items.map(i => i.t)))];
+    const st = { sec: -1, t: 'all', star: false, q: '', open: false };
+    view.innerHTML = `<div class="wrap">${page('بنك الأسئلة المقالية', '', 'بنك الأسئلة المقالية', 'غطِّ الإجابة واختبر نفسك، ثم اكشفها. الكلمات المكتوبة بخط عريض هي مفاتيح الإجابة. ★ = سؤال تكرر في المراجعات.')}
+      <div class="grid2"><div class="field"><label for="es">المحاضرات</label><select class="inp" id="es"><option value="-1">الكل</option>${C.essays.map((s, i) => `<option value="${i}">${s.title}</option>`).join('')}</select></div>
+      <div class="field"><label for="eq2">بحث</label><input class="inp" id="eq2" placeholder="مثال: الاستمرارية"></div></div>
+      <div class="seg" id="et" style="margin-top:10px"><button data-t="all" aria-pressed="true">كل الأنواع</button>${types.map(t => `<button data-t="${t}" aria-pressed="false">${t}</button>`).join('')}<button data-star="1" aria-pressed="false">★ فقط</button></div>
+      <div class="row" style="margin-top:10px"><button class="btn small" id="openAll">أظهر كل الإجابات</button><span class="muted" id="ecount"></span></div><div id="el"></div></div>`;
+    const el = $('#el');
+    const ansHTML = it => it.a.map(x => x.table ? tableHTML({ head: x.table[0], rows: x.table.slice(1) }) : x.li ? `<li>${x.li}</li>` : `<p>${x.p}</p>`).join('').replace(/(<li>[\s\S]*?<\/li>)+/g, m => `<ol>${m}</ol>`);
+    function draw() {
+      let n = 0, h = '';
+      C.essays.forEach((s, si) => {
+        if (st.sec >= 0 && st.sec !== si) return;
+        const items = s.items.filter(it => (st.t === 'all' || it.t === st.t) && (!st.star || it.star) && (!st.q || strip(it.q + JSON.stringify(it.a)).includes(st.q)));
+        if (!items.length) return;
+        h += `<h2 class="section-title">${s.title}<small>${items.length} سؤالاً</small></h2>`;
+        items.forEach(it => { n++; h += `<div class="card ess"><div class="qh"><span class="chip gold">${it.t}</span>${it.star ? '<span class="chip gold">★</span>' : ''}</div><div class="qt" style="margin-top:6px">${it.q}</div><button class="btn small tog" aria-expanded="${st.open}">${st.open ? 'أخفِ الإجابة' : 'أظهر الإجابة'}</button><div class="ans" ${st.open ? '' : 'hidden'}>${ansHTML(it)}</div></div>`; });
+      });
+      el.innerHTML = h || '<p class="muted" style="margin-top:20px">لا توجد أسئلة مطابقة.</p>';
+      $('#ecount').textContent = `${n} سؤالاً`;
+      $$('.tog', el).forEach(b => b.onclick = () => { const a = b.nextElementSibling; a.hidden = !a.hidden; b.textContent = a.hidden ? 'أظهر الإجابة' : 'أخفِ الإجابة'; b.setAttribute('aria-expanded', String(!a.hidden)); });
+    }
+    $('#es').onchange = e => { st.sec = +e.target.value; draw(); };
+    $('#eq2').oninput = e => { st.q = e.target.value.trim(); draw(); };
+    $$('#et button').forEach(b => b.onclick = () => {
+      if (b.dataset.star) { st.star = !st.star; b.setAttribute('aria-pressed', String(st.star)); }
+      else { st.t = b.dataset.t; $$('#et button[data-t]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); }
+      draw();
+    });
+    $('#openAll').onclick = () => { st.open = !st.open; $('#openAll').textContent = st.open ? 'أخفِ كل الإجابات' : 'أظهر كل الإجابات'; draw(); };
+    draw();
+  }
+
+  function summaryAll() {
+    let h = `<div class="wrap">${page('الملخص الشامل', '', 'الملخص الشامل للمقرر', 'أهم نقاط المحاضرات الخمس عشرة في صفحة واحدة للمراجعة السريعة.')}`;
+    for (const u of C.units) {
+      h += `<h2 class="section-title">${u.name}</h2>`;
+      for (const n of u.lectures) { const L = lecBy(n); h += `<section class="card sec"><h2><a href="#/lec/${n}" style="color:inherit;text-decoration:none">${n}. ${L.title}</a></h2><ul class="sumlist">${L.summary.map(p => `<li><span>${p}</span></li>`).join('')}</ul></section>`; }
+    }
+    view.innerHTML = h + '</div>';
+  }
+
+  function tips() {
+    const T = [
+      ['تعريف بلا اسم بين الخيارات', 'إذا قرأت تعريفاً ولم تجد اسمه الصحيح بين الخيارات فالإجابة غالباً «لا شيء مما سبق». مثال: تعريف المحاسبة المالية والخيارات (الحكومية، الإدارية، الضرائب).'],
+      ['الكلمات المطلقة فخ', 'عبارات مثل «فقط، الوحيد، تقتصر، نهائياً، دائماً، جميع» تجعل عبارة الصح والخطأ خاطئة في الغالب: «الإدارة هي المستفيد الوحيد» ← خطأ.'],
+      ['انتبه لإشارة المعادلة', 'الصيغ الصحيحة: الأصول = الخصوم + حقوق الملكية، أو حقوق الملكية = الأصول − الخصوم. نقل أي حد للطرف الآخر يغيّر إشارته، فـ «الأصول = حقوق الملكية − الالتزامات» خطأ.'],
+      ['(أ، ب) معاً', 'اقرأ كل الخيارات قبل الاختيار؛ في سؤال التقسيم القانوني للمنشآت اعتُمدت (أ، ب) معاً. وفي «جميع ما سبق» تأكد أن كل خيار صحيح منفرداً.'],
+      ['الخطأ المطبعي ليس فخاً', 'خطأ إملائي بسيط في خيار لا يعني أنه خاطئ؛ احكم على المعنى. ولا تختر «لا شيء مما سبق» لمجرد خطأ في الكتابة.'],
+      ['مفاتيح القيود', '«نقداً» = الصندوق · «بشيك» = البنك · شراء على الحساب = الدائنون · بيع أو خدمة على الحساب = المدينون · كمبيالة مستلمة = أوراق القبض · شراء بضاعة = المشتريات.'],
+      ['العمليات غير المالية', 'تعيين موظف، أو الاتفاق على صفقة لم تُنفذ، لا يُسجَّل لها قيد. وهذا يأتي كثيراً في الصح والخطأ وفي سؤال القيود.'],
+      ['قد يتحول الموضوعي إلى مقالي', 'أي سؤال اختيار أو صح وخطأ يمكن أن يأتي «عرّف» أو «علّل» أو «قارن»؛ لذلك احفظ التعريفات بكلماتها الأساسية من بنك الأسئلة المقالية.'],
+      ['سؤال اليومية والأستاذ', 'في التطبيق العملي: اكتب القيود بالترتيب الزمني، المدين أولاً «من حـ/» ثم الدائن «إلى حـ/»، وتحقق من تساوي الطرفين، ثم صوّر الحساب المطلوب ورصّده (مرحل داخل الحساب، منقول خارجه).'],
+      ['الأمثلة تتكرر بأرقام جديدة', 'أمثلة المقرر المحلولة (عصام، السلام، رنيم، نجران، الفالح، جدة…) هي أساس الأسئلة العملية، وقد تأتي بأرقام أو تواريخ مختلفة؛ افهم الطريقة لا الأرقام.'],
+      ['قائمة الدخل التجارية', 'اتبع التسلسل: صافي المبيعات ← صافي المشتريات ← تكلفة المبيعات ← مجمل الربح ← صافي الدخل. وبضاعة آخر المدة بالأقل من التكلفة أو السوق، ونقل المبيعات مصروف بيعي لا يدخل التكلفة.'],
+    ];
+    view.innerHTML = `<div class="wrap">${page('نصائح الاختبار', '', 'نصائح الاختبار وأنماط الأسئلة', 'خلاصة ما تكرر في الاختبارات والمراجعات السابقة.')}${T.map((t, i) => `<div class="card tip"><span class="ti">${i + 1}</span><span><h3>${t[0]}</h3><p>${t[1]}</p></span></div>`).join('')}
+      <div class="ctas"><a class="card cta" href="#/quiz"><span class="ti">${ico('quiz')}</span><span><b>جرّب الاختبار الشامل</b><span>طبّق هذه النصائح على أسئلة حقيقية.</span></span></a></div></div>`;
+  }
+
+  // ── router ──
+  function route() {
+    keyHandler = null; closeDrawer();
+    const [p, a, b] = location.hash.replace(/^#\/?/, '').split('/');
+    const R = { quiz: quizSetup, journal: journalTrainer, tacc: taccTrainer, eq: eqStepper, calc, cards: cardsAll, essays: essaysView, summary: summaryAll, tips };
+    if (p === 'lec') lecture(+a, b || 'explain');
+    else if (R[p]) R[p]();
+    else home();
+    window.scrollTo(0, 0);
+  }
+
+  fetch('course.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+    C = d; window.addEventListener('hashchange', route); route();
+  }).catch(() => { view.innerHTML = '<div class="wrap loading">تعذّر تحميل محتوى المقرر. أعد تحميل الصفحة.</div>'; });
+})();
+</script>
+
+</body></html>

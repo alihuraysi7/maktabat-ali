@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مكتبتي الدراسية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: هادئ واثق، مكتبة طالب جامعي جادّ
+   IDEA: رفّ كتب خشبي على جدار؛ كل مادة مجلّد بلون وعلامة، تسحبه فيُفتح
+   PICTURE: الرف بكتبه، بطاقة عدّ تنازلي فوق كل مجلّد، ومؤشر ساعات المذاكرة على كعبه
+   COLOUR and TYPE: جدار بترولي عميق، خشب جوز، كعوب: قرمزي/خردلي/كوبالت/عنابي — Reem Kufi + IBM Plex Sans Arabic
+   LAYOUT: عنوان وملخص الأسبوع، الرف، ثم درج المادة: تطبيقات، مؤقت، ورقة القوانين */
+:root{color-scheme:light dark;
+--bg:light-dark(#1d4e5f,#0e2830);--bg2:light-dark(#174250,#0a1f26);
+--ink:#f2f5f4;--soft:light-dark(#c3d8dd,#9fb8bf);--card:light-dark(#f7f4ee,#14343e);--cink:light-dark(#1b2a2f,#eef3f2);--cmut:light-dark(#56676c,#a8bec4);
+--tile:light-dark(#fff,#183c47);--line:light-dark(#e2ddd2,#24505c);--chip:light-dark(#efece5,#24505c);
+--wood:#8a5532;--wood2:#5e3720;--gold:#ffe08a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg2)}
+body{margin:0;background:radial-gradient(130% 900px at 50% 0%,var(--bg) 0%,var(--bg2) 100%) no-repeat var(--bg2);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button{font:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:clamp(22px,4vw,48px) max(5vw,16px) 110px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px 24px;margin-bottom:clamp(52px,6vw,66px)}
+h1{font:700 clamp(32px,5vw,48px)/1.05 "Reem Kufi",sans-serif;margin:0;text-wrap:balance}
+.hi{color:var(--soft);margin:6px 0 0;font-size:17px}
+.meta{color:var(--soft);font-size:14px;display:grid;gap:4px}
+.meta b{color:var(--ink);font-weight:600}
+.btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:600;background:rgba(255,255,255,.12);color:var(--ink);border:1px solid rgba(255,255,255,.22);justify-self:start}
+.btn:hover{background:rgba(255,255,255,.2)}.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* الرف */
+.shelf{position:relative;padding:0 clamp(10px,3vw,34px)}
+.books{display:flex;align-items:flex-end;justify-content:center;gap:clamp(7px,1.6vw,16px);height:clamp(250px,34vw,330px)}
+.book{all:unset;cursor:pointer;position:relative;width:clamp(60px,10vw,96px);border-radius:5px 5px 2px 2px;display:flex;flex-direction:column;align-items:center;padding:12px 0 14px;color:#fff;
+background:linear-gradient(90deg,rgba(0,0,0,.28) 0,rgba(255,255,255,.14) 9%,rgba(255,255,255,0) 22%,rgba(0,0,0,0) 78%,rgba(0,0,0,.3) 100%),var(--c);
+box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 10px 18px -8px rgba(0,0,0,.6);transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .3s}
+.book .sym{font:700 clamp(17px,2.4vw,24px)/1 "IBM Plex Sans Arabic",serif;font-style:italic;direction:ltr;height:30px;display:grid;place-items:center;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+.book .band1,.book .band2{align-self:stretch;height:4px;background:rgba(255,255,255,.45);margin:8px 0}
+.book .nm{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.book .nm span{writing-mode:vertical-rl;font:700 clamp(15px,1.9vw,19px)/1.5 "IBM Plex Sans Arabic",sans-serif;white-space:nowrap;text-shadow:0 1px 1px rgba(0,0,0,.3)}
+.book .n{font-size:12px;opacity:.85;font-weight:600;height:16px}
+.meter{position:absolute;inset-inline-end:7px;top:58px;bottom:44px;width:4px;border-radius:4px;background:rgba(0,0,0,.22);overflow:hidden}
+.meter i{position:absolute;inset-inline:0;bottom:0;background:var(--gold);border-radius:4px;transition:height .6s}
+.book:hover{transform:translateY(-8px)}
+.book:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.book[aria-pressed=true]{transform:translateY(-20px);filter:brightness(1.08)}
+.due{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:rgba(255,255,255,.16);color:#fff;font-size:12px;font-weight:600;padding:2px 9px;border-radius:20px;white-space:nowrap;border:1px solid rgba(255,255,255,.25)}
+.due.near{background:var(--gold);color:#2a2205;border-color:var(--gold);box-shadow:0 0 0 4px rgba(255,224,138,.22)}
+.due.today{background:#ff6b5a;border-color:#ff6b5a}
+.ghost{all:unset;cursor:pointer;width:clamp(50px,8vw,74px);height:58%;border:2px dashed rgba(255,255,255,.35);border-radius:5px;display:grid;place-items:center;color:var(--soft);font-size:28px;transition:.3s;transform:rotate(-7deg);transform-origin:bottom left}
+.ghost:hover,.ghost:focus-visible{border-color:var(--gold);color:var(--gold)}
+.plank{height:22px;border-radius:3px;background:linear-gradient(180deg,#a8703f 0,var(--wood) 35%,var(--wood2) 100%);box-shadow:0 18px 26px -12px rgba(0,0,0,.65)}
+.brk{position:absolute;bottom:-26px;width:16px;height:30px;background:var(--wood2);clip-path:polygon(0 0,100% 0,100% 100%)}
+.brk.r{right:clamp(30px,8vw,90px)}.brk.l{left:clamp(30px,8vw,90px);transform:scaleX(-1)}
+.hint{text-align:center;color:var(--soft);font-size:14px;margin:38px 0 0}
+/* الدرج */
+.drawer{margin-top:26px;background:var(--card);color:var(--cink);border-radius:18px;padding:clamp(18px,3.4vw,34px);box-shadow:0 24px 50px -20px rgba(0,0,0,.55);border-top:8px solid var(--c,#ccc);animation:up .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.dh{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:flex-start;justify-content:space-between}
+.dh h2{font:700 clamp(24px,3.4vw,32px)/1.15 "Reem Kufi",sans-serif;margin:0}
+.dh p{margin:4px 0 0;color:var(--cmut);max-width:62ch}
+.exam{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;padding:6px 12px;border-radius:12px;background:var(--chip);color:var(--cink);white-space:nowrap}
+.exam button{all:unset;cursor:pointer;color:var(--c);text-decoration:underline;text-underline-offset:3px}
+h3.sec{font-size:15px;color:var(--cmut);font-weight:600;margin:26px 0 10px}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}
+.app{display:flex;gap:14px;align-items:flex-start;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:14px;padding:16px;transition:transform .2s,border-color .2s,box-shadow .2s;background:var(--tile)}
+.app:hover{transform:translateY(-3px);border-color:var(--c);box-shadow:0 10px 22px -14px rgba(0,0,0,.5)}
+.app:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.ic{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--c);color:#fff}
+.ic svg{width:24px;height:24px}
+.app h4{margin:0;font-size:17px;font-weight:600;line-height:1.35}
+.kind{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:20px;background:var(--chip);color:var(--cmut);margin-inline-start:6px;vertical-align:2px}
+.app p{margin:4px 0 0;font-size:14px;color:var(--cmut)}
+.last{display:block;margin-top:6px;font-size:13px;color:var(--cmut)}
+.go{margin-inline-start:auto;align-self:center;opacity:.5;font-size:20px}
+/* المؤقت */
+.study{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px}
+.tcard,.wcard{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--tile)}
+.clock{display:flex;align-items:center;gap:18px}
+.ring{flex:none;width:116px;height:116px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:700 26px/1 "IBM Plex Sans Arabic";direction:ltr;font-variant-numeric:tabular-nums}
+.durs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chipb{all:unset;cursor:pointer;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);font-size:14px;display:inline-flex;align-items:center}
+.chipb[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.act{display:flex;flex-wrap:wrap;gap:8px}
+.pb{all:unset;cursor:pointer;min-height:44px;padding:0 18px;border-radius:12px;font-weight:600;display:inline-flex;align-items:center;background:var(--c);color:#fff}
+.pb.alt{background:var(--chip);color:var(--cink)}
+.pb:focus-visible,.chipb:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.tnote{font-size:13px;color:var(--cmut);margin:8px 0 0}
+.wbig{font:700 30px/1.1 "IBM Plex Sans Arabic";margin:2px 0 4px}
+.wbar{height:10px;border-radius:10px;background:var(--chip);overflow:hidden;margin:10px 0 6px}
+.wbar i{display:block;height:100%;background:var(--c);border-radius:10px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;height:70px;margin-top:12px}
+.days div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:11px;color:var(--cmut)}
+.days i{width:100%;max-width:22px;border-radius:4px 4px 0 0;background:var(--c);min-height:2px;opacity:.85}
+.days .today i{outline:2px solid var(--cink);outline-offset:1px}
+/* ورقة القوانين */
+details.sheet{margin-top:22px;border-radius:14px;border:1px solid var(--line);background:var(--tile)}
+details.sheet>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:16px 18px;font-weight:700;font-size:17px;min-height:44px}
+details.sheet>summary::-webkit-details-marker{display:none}
+details.sheet>summary::after{content:"＋";margin-inline-start:auto;color:var(--c);font-size:20px}
+details.sheet[open]>summary::after{content:"−"}
+details.sheet>summary:focus-visible{outline:3px solid var(--c);outline-offset:-3px;border-radius:14px}
+.grp{padding:4px 18px 16px}
+.grp h5{margin:10px 0 8px;font-size:14px;color:var(--c);font-weight:700}
+.fl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px}
+.fi{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 14px;padding:10px 12px;border-radius:10px;background:var(--chip)}
+.fi b{font-weight:600;font-size:14px}
+.fx{direction:ltr;unicode-bidi:isolate;font-size:16px;font-weight:500;text-align:left}
+.fx.ar{direction:rtl;text-align:right;font-size:15px}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px;font-size:.92em;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+.fr>span:last-child{padding:0 3px}
+.src{font-size:13px;color:var(--cmut);padding:0 18px 16px;margin:0}
+/* الشريط العائم والنافذة */
+.pill{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:8px 10px 8px 8px;border-radius:999px;background:#0c1d22;color:#fff;box-shadow:0 14px 30px -10px rgba(0,0,0,.7);z-index:20;max-width:calc(100% - 24px)}
+.pill .dot{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none;margin-inline-start:8px}
+.pill b{direction:ltr;font-variant-numeric:tabular-nums;font-size:17px}
+.pill span{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill button{all:unset;cursor:pointer;min-width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.12)}
+.pill button:focus-visible{outline:2px solid var(--gold)}
+.ov{position:fixed;inset:0;background:rgba(5,15,18,.6);display:grid;place-items:center;padding:16px;z-index:30}
+.dlg{background:var(--card);color:var(--cink);border-radius:18px;padding:22px;width:min(520px,100%);max-height:90vh;overflow:auto}
+.dlg h2{font:700 24px/1.2 "Reem Kufi";margin:0 0 4px}
+.dlg p{margin:0 0 14px;color:var(--cmut);font-size:14px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.row label{font-weight:600;display:flex;align-items:center;gap:8px}
+.row label i{width:12px;height:12px;border-radius:3px;background:var(--c);flex:none}
+.row input{font:inherit;font-size:16px;min-height:42px;padding:0 8px;border:1px solid var(--line);border-radius:10px;background:var(--tile);color:var(--cink)}
+.row input[type=number]{width:72px}
+.hd{font-size:12px;color:var(--cmut);display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;padding-bottom:4px}
+.hd span:nth-child(3){width:72px}
+.note{margin:22px 0 0;font-size:14px;color:var(--soft);text-align:center}
+footer{margin-top:40px;text-align:center;color:var(--soft);font-size:13px}
+@media(max-width:720px){.study{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.books{gap:7px}.go{display:none}.brk{display:none}.ring{width:96px;height:96px}.ring b{font-size:22px}.row{grid-template-columns:minmax(0,1fr) auto}.row input[type=date]{grid-column:1/-1;order:3}.hd{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>مكتبتي الدراسية</h1>
+      <p class="hi" id="hi">أهلاً يا علي، اختر مجلّداً من الرف.</p>
+    </div>
+    <div class="meta" id="meta"></div>
+  </header>
+
+  <section class="shelf" aria-label="رف المواد">
+    <div class="books" id="books" role="group"></div>
+    <div class="plank"></div>
+    <span class="brk r"></span><span class="brk l"></span>
+  </section>
+
+  <div id="drawer"></div>
+  <p class="hint" id="hint">اسحب أي مجلّد لتظهر لك تطبيقاته ومؤقّت المذاكرة وورقة القوانين.</p>
+
+  <footer>إعداد ومراجعة: علي حريصي</footer>
+</div>
+<div id="pill"></div>
+<div id="modal"></div>
+
+<script>
+{
+const U='';
+const IC={
+ ref:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6M9 11h6"/></svg>',
+ quiz:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 9 2 2 4-4M8 16h8"/></svg>',
+ app:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>'
+};
+/* المواعيد الثابتة: إن أُرسلت لي أضعها هنا بصيغة 'YYYY-MM-DD' فتظهر على كل جهاز */
+const SUBJ=[
+ {id:'quant',name:'الأساليب الكمية',full:'الأساليب الكمية في الإدارة',sym:'max',c:'#c8432b',h:96,exam:'',
+  about:'نماذج القرار والاحتمالات وضبط الجودة والبرمجة الخطية والنقل.',
+  apps:[
+   {t:'مرجع الأساليب الكمية',k:'مرجع',i:'ref',u:'quant/',d:'المرجع الشامل للمقرر: الشرح والقوانين والأمثلة.'},
+   {t:'اختبار الأساليب الكمية',k:'اختبار',i:'quiz',u:'quant-quiz/',d:'اختبار من ٣٠ درجة تتغير أسئلته وأرقامه في كل محاولة، مع تصحيح فوري.'}],
+  sheet:[
+   ['المحاضرة ٢ · الاحتمالات',[
+    ['الحدث المكمل',"P(A′) = 1 − P(A)"],
+    ['الجمع (غير متنافيين)',"P(A ∪ B) = P(A) + P(B) − P(A ∩ B)"],
+    ['الجمع (متنافيان)',"P(A ∪ B) = P(A) + P(B)"],
+    ['الضرب (مستقلان)',"P(A ∩ B) = P(A) × P(B)"],
+    ['الضرب (غير مستقلين)',"P(A ∩ B) = P(A) × P(B | A)"],
+    ['الاحتمال الشرطي',"P(A | B) = [P(A ∩ B)|P(B)]"]]],
+   ['المحاضرة ٣ · ضبط الجودة',[
+    ['الوسط',"x̄ = [Σx|n]"],
+    ['تباين العينة',"s² = [Σ(x − x̄)²|n]"],
+    ['الانحراف المعياري',"s = √s²"],
+    ['التقدير غير المنحاز',"σ̄ = s × √(n ÷ (n − 1))"],
+    ['درجات الحرية',"df = n − 1"],
+    ['حدّا الضبط UCL و LCL',"x̄ ± t × σ̄"],
+    ['الحكم','*العملية مضبوطة إذا وقعت كل القراءات بين الحدّين']]],
+   ['المحاضرة ٤ · نماذج القرار',[
+    ['القيمة المتوقعة (مخاطرة)',"E(Ai) = Σ Ri × Pi"],
+    ['الاختيار','*الأرباح: الأكبر · التكاليف: الأصغر'],
+    ['الندم (أرباح)','*أكبر قيمة في العمود − الخلية'],
+    ['الندم (تكاليف)','*الخلية − أقل قيمة في العمود'],
+    ['التفاؤل',"MaxMax / MinMin"],
+    ['التشاؤم (Wald)',"MaxMin / MinMax"],
+    ['الواقعية (Laplace)',"Pi = [1|n] ثم المتوسط"],
+    ['الندم (Savage)','*MinMax على مصفوفة الندم']]],
+   ['المحاضرة ٥ · البرمجة الخطية والنقل',[
+    ['عناصر النموذج','*متغيرات القرار Xj · دالة الهدف Z · القيود · عدم السلبية'],
+    ['عدم السلبية',"xj ≥ 0"],
+    ['الحل البياني','*نحسب Z عند كل رأس من رؤوس منطقة الحل'],
+    ['المسألة المتوازنة','*مجموع الطاقات = مجموع الاحتياجات'],
+    ['الركن الشمالي الغربي','*نبدأ من X1Y1 ونخصص الأقل بين الطاقة والاحتياج'],
+    ['أدنى تكلفة','*نبدأ بأرخص خلية متاحة'],
+    ['اختبار الأمثلية','*تكاليف الفرصة المضاعة للخلايا الفارغة ≥ 0'],
+    ['التكلفة الكلية',"Σ (الكمية × تكلفة الوحدة)"]]]
+  ]},
+ {id:'stats',name:'مبادئ الإحصاء',full:'مبادئ الإحصاء',sym:'σ',c:'#c98a14',h:86,exam:'',
+  about:'مقاييس النزعة المركزية والتشتت وتنظيم البيانات والاحتمالات.',
+  apps:[
+   {t:'رفيق مبادئ الإحصاء',k:'مرجع',i:'ref',u:'stats/',d:'رفيق المذاكرة: شرح وملخصات وأدوات حساب.'},
+   {t:'اختبار مبادئ الإحصاء',k:'اختبار',i:'quiz',u:'stats-quiz/',d:'أسئلة تدريبية بتصحيح فوري.'}],
+  sheet:[
+   ['عرض وتنظيم البيانات',[
+    ['التكرار النسبي',"p = [f|Σf]"],
+    ['طول الفئة',"h = R ÷ k"],
+    ['زاوية القطاع',"p × 360°"]]],
+   ['المقاييس الوصفية',[
+    ['الوسط الحسابي',"x̄ = [Σx|n]"],
+    ['المتوسط المرجح',"x̄w = [Σwx|Σw]"],
+    ['موقع الوسيط',"[n + 1|2]"],
+    ['المدى','*أكبر قيمة − أصغر قيمة'],
+    ['تباين العينة',"S² = [Σx² − (Σx)²/n|n − 1]"],
+    ['الانحراف المعياري',"S = √S²"],
+    ['معامل الاختلاف',"CV = [S|x̄] × 100%"],
+    ['الالتواء I',"[x̄ − D|S]"],
+    ['الالتواء II',"[3(x̄ − m)|S]"]]],
+   ['قياس العلاقات',[
+    ['معامل سبيرمان',"rs = 1 − [6 Σd²|n (n² − 1)]"],
+    ['الفرق بين الرتبتين','*d = رتبة x − رتبة y'],
+    ['التحقق',"Σd = 0"]]],
+   ['الاحتمالات والتوزيع الطبيعي',[
+    ['الاحتمال',"[حالات الحدث|الحالات الكلية]"],
+    ['الجمع للمانعين',"P(A) + P(B)"],
+    ['الضرب للمستقلين',"P(A) × P(B)"],
+    ['ذو الحدين','*المتوسط np ، التباين npq'],
+    ['التحويل القياسي',"Z = [X − μ|σ]"]]],
+   ['السكان والأرقام القياسية',[
+    ['معدل المواليد الخام','*المواليد ÷ السكان × 1000'],
+    ['الخصوبة العام','*المواليد ÷ نساء 15–50 × 1000'],
+    ['التوالد','*المواليد ÷ المتزوجات × 1000'],
+    ['الوفيات الخام','*الوفيات ÷ السكان × 1000'],
+    ['لاسبير',"ΣP₁Q₀ ÷ ΣP₀Q₀ × 100"],
+    ['باشي',"ΣP₁Q₁ ÷ ΣP₀Q₁ × 100"]]],
+   ['الاستدلال واختبار الفروض',[
+    ['إحصائية z',"z = [x̄ − μ₀|s / √n]"],
+    ['الحرجة 5% (طرفين)',"±1.96"],
+    ['الحرجة 1% (طرفين)',"±2.58"]]]
+  ]},
+ {id:'math',name:'أساسيات الرياضيات',full:'أساسيات الرياضيات (١٠١)',sym:'ƒ(x)',c:'#2c5bc4',h:100,exam:'',
+  about:'الأعداد والنسبة المئوية والمصفوفات والمعادلات والاشتقاق ومقدمة الإحصاء.',
+  apps:[
+   {t:'دليل الرياضيات العامة ١٠١',k:'مرجع',i:'ref',u:'math/',d:'كل محاضرة في ملف: شرح وملخص وبطاقات واختبارات وحاسبات بالخطوات.'},
+   {t:'تدريب أساسيات الرياضيات',k:'اختبار',i:'quiz',u:'math-quiz/',d:'يولّد ٣٠ سؤالاً جديداً في كل مرة، بأنماط الكويز ودرس النسبة المئوية.'}],
+  sheet:[
+   ['المحاضرة ١ · الأعداد النسبية',[
+    ['ضرب الكسور',"[a|b] × [c|d] = [a × c|b × d]"],
+    ['قسمة الكسور',"[a|b] ÷ [c|d] = [a|b] × [d|c]"],
+    ['جمع وطرح الكسور',"[a|b] ± [c|d] = [ad ± cb|bd]"],
+    ['الأس الصفري',"a⁰ = 1 , a ≠ 0"],
+    ['التوزيع',"a(b + c) = ab + ac"]]],
+   ['المحاضرة ٢ · النسبة المئوية',[
+    ['النسبة',"a% = [a|100]"],
+    ['السعر الجديد','*السعر ± (p ÷ 100) × السعر'],
+    ['نسبة التغيّر','*الفرق ÷ السعر الأصلي × 100'],
+    ['السعر الأصلي','*قيمة التخفيض ÷ (النسبة ÷ 100)']]],
+   ['المحاضرة ٣ · المصفوفات والمحددات',[
+    ['محدد 2×2',"|a b ; c d| = ad − bc"],
+    ['المعكوس',"A⁻¹ = [1||A|] × (d −b ; −c a)"],
+    ['شرط الضرب',"A(m×n) · B(n×k) = C(m×k)"],
+    ['تنبيه','*الضرب غير إبدالي: AB ≠ BA غالباً']]],
+   ['المحاضرة ٤ · المعادلات',[
+    ['القانون العام',"x = [−b ± √Δ|2a]"],
+    ['المميز',"Δ = b² − 4ac"],
+    ['عدد الحلول','*Δ > 0 حلان · Δ = 0 حل · Δ < 0 لا حل حقيقي'],
+    ['المصفوفية',"X = A⁻¹B , |A| ≠ 0"],
+    ['كرايمر',"x = [Dx|D] , y = [Dy|D]"],
+    ['حالات D = 0','*محدد مجهول ≠ 0: مستحيل · كلها 0: لا نهائي']]],
+   ['المحاضرة ٥ · الاشتقاق',[
+    ['الأساسية',"c′ = 0 , (xᵏ)′ = k xᵏ⁻¹"],
+    ['الضرب',"(fg)′ = f′g + fg′"],
+    ['القسمة',"(f/g)′ = [f′g − fg′|g²]"],
+    ['القوة',"(fᵏ)′ = k f′ fᵏ⁻¹"],
+    ['الجذر',"(√f)′ = [f′|2√f]"],
+    ['الأسية واللوغاريتم',"(eᶠ)′ = f′eᶠ , (ln f)′ = [f′|f]"],
+    ['الربح',"P = R − C , P′ = R′ − C′"],
+    ['أقصى ربح / أدنى تكلفة',"P′ = 0 , P″ < 0 · C′ = 0 , C″ > 0"]]],
+   ['المحاضرة ٦ · مقدمة في الإحصاء',[
+    ['زاوية القطاع',"[التكرار|المجموع] × 360°"],
+    ['الوسط',"x̄ = [Σx|n] , μ = [Σx|N]"],
+    ['التباين',"S² = [Σ(x − x̄)²|n]"],
+    ['الانحراف المعياري',"S = √S²"],
+    ['التغاير',"Sxy = [Σ(x − x̄)(y − ȳ)|n]"]]]
+  ]},
+ {id:'acc',name:'مبادئ المحاسبة',full:'مبادئ المحاسبة (٣١٠١)',sym:'⚖',c:'#8a2742',h:90,exam:'',
+  about:'المعادلة المحاسبية والقيود والترحيل والترصيد والقوائم المالية.',
+  apps:[
+   {t:'مبادئ المحاسبة التفاعلي',k:'تطبيق شامل',i:'app',u:'acc/',d:'المحاضرات ١–١٥: شرح وملخصات وبطاقات واختبارات ومدرّبات للقيود والترصيد وقائمة الدخل.'}],
+  sheet:[
+   ['معادلة المحاسبة',[
+    ['الأساسية','*الأصول = الخصوم + حقوق الملكية'],
+    ['الموسّعة','*الأصول + المصروفات = الخصوم + حقوق الملكية + الإيرادات'],
+    ['حقوق الملكية','*الأصول − الخصوم'],
+    ['أثر العملية','*جانبان: طردي · جانب واحد: عكسي']]],
+   ['القيد المزدوج',[
+    ['تزيد مدين','*الأصول · المصروفات · المسحوبات'],
+    ['تزيد دائن','*الخصوم · حقوق الملكية · الإيرادات'],
+    ['القاعدة','*المدين = الآخذ · الدائن = المعطي']]],
+   ['الأستاذ والترصيد',[
+    ['الأستاذ','*يمين مدين «منه» · يسار دائن «له»'],
+    ['البيان','*اسم الطرف الآخر في القيد'],
+    ['الرصيد','*مدين أكبر: رصيد مدين · دائن أكبر: رصيد دائن'],
+    ['ميزان المراجعة','*مجموع المدين = مجموع الدائن']]],
+   ['القوائم المالية',[
+    ['صافي الدخل','*الإيرادات − المصروفات'],
+    ['حقوق الملكية آخر المدة','*رأس المال + صافي الدخل − المسحوبات'],
+    ['لا تدخل قائمة الدخل','*المسحوبات · الأصول · الخصوم']]],
+   ['المنشآت التجارية',[
+    ['الترتيب','*صافي المبيعات ← تكلفة المبيعات ← مجمل الربح ← صافي الدخل'],
+    ['المردودات','*مردودات المشتريات دائن · مردودات المبيعات مدين'],
+    ['النقل','*نقل المشتريات يضاف للتكلفة · نقل المبيعات مصروف بيعي'],
+    ['الخصم','*التجاري لا يُسجَّل · النقدي: مكتسب (مشتري) / مسموح به (بائع)'],
+    ['بضاعة آخر المدة','*بالتكلفة أو السوق أيهما أقل']]]
+  ]}
+];
+const store={get(k){try{return JSON.parse(localStorage.getItem('mk_'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('mk_'+k,JSON.stringify(v))}catch(e){}}};
+const ar=n=>Number(n).toLocaleString('ar-SA');
+const $=id=>document.getElementById(id);
+const byId=id=>SUBJ.find(s=>s.id===id);
+const DAY=864e5;
+
+/* الإعدادات: مواعيد وأهداف */
+function cfg(){return store.get('cfg')||{}}
+function examOf(s){const c=cfg()[s.id];return (c&&c.exam)||s.exam||''}
+function goalOf(s){const c=cfg()[s.id];return (c&&c.goal)||4}
+function dayStart(d){const x=new Date(d);x.setHours(0,0,0,0);return x.getTime()}
+function daysLeft(s){const e=examOf(s);if(!e)return null;const [y,m,d]=e.split('-').map(Number);return Math.round((new Date(y,m-1,d).getTime()-dayStart(Date.now()))/DAY)}
+function daysTxt(n){if(n===0)return'اليوم';if(n===1)return'غداً';if(n===2)return'بعد يومين';if(n<=10)return'بعد '+ar(n)+' أيام';return'بعد '+ar(n)+' يوماً'}
+function shortDays(n){if(n===0)return'اليوم';if(n===1)return'غداً';if(n===2)return'يومان';return ar(n)+(n<=10?' أيام':' يوماً')}
+function fmtDate(e){const [y,m,d]=e.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('ar-SA-u-ca-gregory-nu-arab',{weekday:'long',day:'numeric',month:'long'})}
+function nearest(){let b=null;SUBJ.forEach(s=>{const n=daysLeft(s);if(n!==null&&n>=0&&(!b||n<b.n))b={s,n}});return b}
+
+/* سجل المذاكرة */
+function log(){return store.get('log')||[]}
+function weekStart(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-d.getDay());return d.getTime()}
+function weekMin(id){const w=weekStart();return log().filter(x=>x.s===id&&x.t>=w).reduce((a,x)=>a+x.m,0)+(T&&T.s===id?elapsed()/6e4:0)}
+function dayMins(id){const w=weekStart(),out=[0,0,0,0,0,0,0];log().forEach(x=>{if(x.s===id&&x.t>=w){const i=Math.floor((dayStart(x.t)-w)/DAY);if(i>=0&&i<7)out[i]+=x.m}});return out}
+function hm(min){min=Math.round(min);const h=Math.floor(min/60),m=min%60;if(!h)return ar(m)+' د';return ar(h)+' س'+(m?' '+ar(m)+' د':'')}
+
+/* صيغ */
+function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fx(t){if(t[0]==='*')return '<span class="fx ar">'+esc(t.slice(1))+'</span>';
+ return '<span class="fx">'+esc(t).replace(/\[([^\[\]|]+)\|([^\[\]]+)\]/g,'<span class="fr"><span>$1</span><span>$2</span></span>')+'</span>'}
+
+/* الرف */
+function drawShelf(){
+ const nr=nearest(),open=store.get('last');
+ $('books').innerHTML=SUBJ.map(s=>{const n=daysLeft(s);const p=Math.min(1,weekMin(s.id)/(goalOf(s)*60));
+  const due=n!==null&&n>=0?`<span class="due${nr&&nr.s===s?' near':''}${n===0?' today':''}">${shortDays(n)}</span>`:'';
+  return `<button class="book" id="b-${s.id}" data-id="${s.id}" aria-pressed="${cur===s.id}" aria-label="${s.full}" style="--c:${s.c};height:${s.h}%">${due}
+  <span class="sym">${s.sym}</span><span class="band1"></span><span class="nm"><span>${s.name}</span></span><span class="band2"></span><span class="n">${ar(s.apps.length)}</span>
+  <span class="meter" title="مذاكرة الأسبوع"><i style="height:${Math.round(p*100)}%"></i></span></button>`}).join('')
+  +'<button class="ghost" id="add" aria-label="إضافة مادة جديدة">+</button>';
+}
+function drawMeta(){
+ const now=new Date();let hij='';try{hij=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now)}catch(e){}
+ const nr=nearest();const tot=SUBJ.reduce((a,s)=>a+weekMin(s.id),0);
+ $('meta').innerHTML=(hij?'<span>'+hij+'</span>':'')
+  +'<span>'+(nr?'أقرب اختبار: <b>'+nr.s.name+'</b> '+daysTxt(nr.n):'لم تحدد مواعيد الاختبارات بعد')+'</span>'
+  +'<span>مذاكرة هذا الأسبوع: <b>'+(tot?hm(tot):'لا شيء بعد')+'</b></span>'
+  +'<button class="btn" id="setBtn">مواعيد الاختبارات والأهداف</button>';
+}
+const hr=new Date().getHours();
+$('hi').textContent=(hr<12?'صباح الخير':'مساء الخير')+' يا علي، اختر مجلّداً من الرف.';
+
+/* المؤقت */
+let T=store.get('timer'),actx=null,cur=null,durSel=store.get('dur')||25;
+function elapsed(){if(!T)return 0;return T.acc+(T.paused?0:Date.now()-T.start)}
+function saveT(){store.set('timer',T)}
+function startT(id){
+ try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}
+ if(T&&T.s!==id)stopT(true);
+ if(T&&T.s===id){if(T.paused){T.paused=false;T.start=Date.now();saveT()}}
+ else{T={s:id,d:durSel*6e4,start:Date.now(),acc:0,paused:false};saveT()}
+ refresh();
+}
+function pauseT(){if(!T||T.paused)return;T.acc=elapsed();T.paused=true;saveT();refresh()}
+function stopT(silent,done){if(!T)return;const m=Math.min(elapsed(),T.d)/6e4;if(m>=1){const L=log();L.push({s:T.s,m:Math.round(m*10)/10,t:Date.now()});store.set('log',L.slice(-600))}
+ const sid=T.s;T=null;store.set('timer',null);if(done)ding(sid);if(!silent)refresh()}
+function ding(sid){try{if(!actx)return;[0,.35,.7].forEach(o=>{const g=actx.createGain(),os=actx.createOscillator();os.frequency.value=880;os.connect(g);g.connect(actx.destination);const t=actx.currentTime+o;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.3);os.start(t);os.stop(t+.32)})}catch(e){}
+ const s=byId(sid);showDone(s)}
+function showDone(s){$('modal').innerHTML=`<div class="ov" id="ov"><div class="dlg" role="dialog" aria-modal="true" style="--c:${s.c}"><h2>أحسنت يا علي</h2><p>انتهت جلسة ${s.name}. سجّلتها في مذاكرة هذا الأسبوع.</p><div class="act"><button class="pb" style="background:${s.c}" data-close>تمام</button></div></div></div>`}
+function mmss(ms){ms=Math.max(0,ms);const s=Math.ceil(ms/1000),m=Math.floor(s/60);return String(m).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function tick(){
+ if(T&&elapsed()>=T.d){stopT(false,true);return}
+ const r=T?T.d-elapsed():durSel*6e4;
+ const cl=$('clk');if(cl){const s=byId(cur);const mine=T&&T.s===cur;cl.textContent=mmss(mine?r:durSel*6e4);
+  const arc=$('arc');if(arc){const f=mine?1-r/T.d:0;arc.style.strokeDashoffset=String(301.6*(1-f))}}
+ drawPill();
+}
+function drawPill(){
+ if(!T){$('pill').innerHTML='';return}
+ const s=byId(T.s);
+ $('pill').innerHTML=`<div class="pill" style="--c:${s.c}"><span class="dot"></span><span>${s.name}</span><b>${mmss(T.d-elapsed())}</b>
+ <button data-t="${T.paused?'go':'pause'}" aria-label="${T.paused?'استئناف':'إيقاف مؤقت'}">${T.paused?'▶':'❚❚'}</button><button data-t="stop" aria-label="إنهاء الجلسة">■</button><button data-t="openS" aria-label="فتح المادة">↖</button></div>`;
+}
+
+/* الدرج */
+function fmtSeen(ts){if(!ts)return'لم تفتحه من هنا بعد';const d=(Date.now()-ts)/6e4;
+ if(d<1)return'فُتح للتو';if(d<60)return'آخر فتح قبل '+ar(Math.round(d))+' دقيقة';if(d<1440)return'آخر فتح قبل '+ar(Math.round(d/60))+' ساعة';
+ const days=Math.round(d/1440);return days===1?'آخر فتح أمس':'آخر فتح قبل '+ar(days)+' أيام'}
+const DN=['أحد','إثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
+function drawDrawer(){
+ const s=byId(cur);
+ if(cur==='new'){$('drawer').innerHTML=`<div class="drawer" style="--c:var(--gold)"><div class="dh"><div><h2>مكان لمادة جديدة</h2>
+  <p>الرف جاهز لأي مادة تضيفها. أرسل لي اسم المادة وروابط تطبيقاتها، وأضيف لها مجلّداً بلونها ورمزها وورقة قوانينها، وتبقى بقية المواد كما هي.</p></div></div></div>`;$('hint').hidden=true;return}
+ if(!s){$('drawer').innerHTML='';$('hint').hidden=false;return}
+ const seen=store.get('seen')||{},n=daysLeft(s),e=examOf(s);
+ const examHtml=e?`<span class="exam">الاختبار: ${fmtDate(e)} · ${n>=0?daysTxt(n):'انتهى'} <button data-set>تعديل</button></span>`:`<span class="exam"><button data-set>حدّد موعد الاختبار</button></span>`;
+ const wm=weekMin(s.id),goal=goalOf(s),dm=dayMins(s.id),mx=Math.max(30,...dm),today=new Date().getDay();
+ const mine=T&&T.s===s.id,running=mine&&!T.paused;
+ $('drawer').innerHTML=`<div class="drawer" style="--c:${s.c}">
+ <div class="dh"><div><h2>${s.full}</h2><p>${s.about}</p></div>${examHtml}</div>
+ <h3 class="sec">التطبيقات</h3>
+ <div class="apps">${s.apps.map(a=>`<a class="app" href="${U+a.u}" data-u="${a.u}">
+  <span class="ic">${IC[a.i]}</span><span><h4>${a.t}<span class="kind">${a.k}</span></h4><p>${a.d}</p><span class="last">${fmtSeen(seen[a.u])}</span></span><span class="go">←</span></a>`).join('')}</div>
+ <h3 class="sec">جلسة مذاكرة</h3>
+ <div class="study">
+  <div class="tcard"><div class="clock">
+   <div class="ring"><svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="48" fill="none" stroke="var(--chip)" stroke-width="9"/><circle id="arc" cx="55" cy="55" r="48" fill="none" stroke="${s.c}" stroke-width="9" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="301.6"/></svg><b id="clk">--:--</b></div>
+   <div>
+    <div class="durs">${[25,45,60].map(d=>`<button class="chipb" data-dur="${d}" aria-pressed="${durSel===d}" ${mine?'disabled':''}>${ar(d)} د</button>`).join('')}</div>
+    <div class="act">${running?`<button class="pb alt" data-t="pause">إيقاف مؤقت</button>`:`<button class="pb" data-t="go">${mine?'استئناف':'ابدأ'}</button>`}${mine?`<button class="pb alt" data-t="stop">إنهاء</button>`:''}</div>
+   </div></div>
+   <p class="tnote">${T&&!mine?'عندك جلسة شغالة في '+byId(T.s).name+'، تنتهي تلقائياً إذا بدأت هنا.':'الجلسة تستمر حتى لو انتقلت لتطبيق المادة ورجعت، وتُحسب عند انتهائها أو عند الضغط على إنهاء.'}</p></div>
+  <div class="wcard"><div style="color:var(--cmut);font-size:14px">هذا الأسبوع</div>
+   <div class="wbig">${wm?hm(wm):'٠ د'}</div><div style="font-size:14px;color:var(--cmut)">من هدف ${ar(goal)} ساعات</div>
+   <div class="wbar"><i style="width:${Math.min(100,Math.round(wm/(goal*60)*100))}%"></i></div>
+   <div class="days">${dm.map((m,i)=>`<div class="${i===today?'today':''}"><i style="height:${Math.round(m/mx*100)}%"></i>${DN[i]}</div>`).join('')}</div></div>
+ </div>
+ <details class="sheet"><summary>ورقة القوانين السريعة</summary>
+  ${s.sheet.map(g=>`<div class="grp"><h5>${g[0]}</h5><div class="fl">${g[1].map(f=>`<div class="fi"><b>${f[0]}</b>${fx(f[1])}</div>`).join('')}</div></div>`).join('')}
+  <p class="src">مأخوذة من تطبيقات المادة نفسها، بنفس رموز مقررك.</p></details>
+ </div>`;
+ $('hint').hidden=true;tick();
+}
+function refresh(){drawShelf();drawMeta();if(cur)drawDrawer();drawPill()}
+function open(id){
+ cur=id||null;store.set('last',cur==='new'?null:cur);
+ if(cur&&cur!=='new'){if(location.hash!=='#'+cur)history.replaceState(null,'','#'+cur)}else if(location.hash)history.replaceState(null,'',location.pathname);
+ drawShelf();drawDrawer();
+}
+
+/* نافذة الإعدادات */
+function openSet(){
+ const c=cfg();
+ $('modal').innerHTML=`<div class="ov" id="ov"><form class="dlg" id="setF" role="dialog" aria-modal="true" aria-labelledby="sth">
+ <h2 id="sth">مواعيد الاختبارات والأهداف</h2><p>الموعد يظهر عدّاداً فوق المجلّد، والهدف يملأ مؤشر الكعب على مدار الأسبوع.</p>
+ <div class="hd"><span>المادة</span><span>تاريخ الاختبار</span><span>ساعات/أسبوع</span></div>
+ ${SUBJ.map(s=>`<div class="row" style="--c:${s.c}"><label for="d-${s.id}"><i></i>${s.name}</label>
+  <input type="date" id="d-${s.id}" value="${examOf(s)}"><input type="number" id="g-${s.id}" min="1" max="40" value="${goalOf(s)}" aria-label="هدف ${s.name} بالساعات"></div>`).join('')}
+ <div class="act" style="margin-top:16px"><button class="pb" style="background:#1d4e5f" type="submit">حفظ</button><button class="pb alt" type="button" data-close>إلغاء</button></div></form></div>`;
+ $('setF').addEventListener('submit',e=>{e.preventDefault();const n={};SUBJ.forEach(s=>{n[s.id]={exam:$('d-'+s.id).value,goal:Math.max(1,Math.min(40,+$('g-'+s.id).value||4))}});store.set('cfg',n);$('modal').innerHTML='';refresh()});
+ const f=$('d-'+SUBJ[0].id);if(f)f.focus();
+}
+
+/* الأحداث */
+$('books').addEventListener('click',e=>{if(e.target.closest('#add')){open('new');return}const b=e.target.closest('.book');if(b)open(cur===b.dataset.id?null:b.dataset.id)});
+$('books').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;const all=[...$('books').querySelectorAll('button')];const i=all.indexOf(document.activeElement);if(i<0)return;all[(i+(e.key==='ArrowLeft'?1:-1)+all.length)%all.length].focus();e.preventDefault()});
+$('meta').addEventListener('click',e=>{if(e.target.closest('#setBtn'))openSet()});
+$('drawer').addEventListener('click',e=>{
+ const a=e.target.closest('.app');if(a){const seen=store.get('seen')||{};seen[a.dataset.u]=Date.now();store.set('seen',seen);const l=a.querySelector('.last');if(l)l.textContent=fmtSeen(Date.now());return}
+ if(e.target.closest('[data-set]')){openSet();return}
+ const d=e.target.closest('[data-dur]');if(d&&!d.disabled){durSel=+d.dataset.dur;store.set('dur',durSel);drawDrawer();return}
+ const t=e.target.closest('[data-t]');if(!t)return;
+ if(t.dataset.t==='go')startT(cur);else if(t.dataset.t==='pause')pauseT();else if(t.dataset.t==='stop')stopT();
+});
+$('pill').addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(!t||!T)return;const k=t.dataset.t;
+ if(k==='go')startT(T.s);else if(k==='pause')pauseT();else if(k==='stop')stopT();else if(k==='openS'){open(T.s);$('drawer').scrollIntoView({behavior:'smooth'})}});
+$('modal').addEventListener('click',e=>{if(e.target.id==='ov'||e.target.closest('[data-close]'))$('modal').innerHTML=''});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('modal').innerHTML)$('modal').innerHTML=''});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(byId(h))open(h)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+
+/* البداية */
+drawMeta();
+const h0=location.hash.slice(1),l0=store.get('last');
+if(byId(h0))open(h0);else if(byId(l0))open(l0);else drawShelf();
+drawPill();setInterval(tick,1000);
+}
+</script>
+</body>
+</html>

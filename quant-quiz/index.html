@@ -1,0 +1,366 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>اختبار الأساليب الكمية</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: one column exam paper, sticky progress bar, sections as stacked sheets; results panel appears on submit */
+:root{
+  --bg:#f4f6f8; --surface:#ffffff; --ink:#18212b; --muted:#5d6b7a; --line:#dbe2e9;
+  --accent:#0f766e; --accent-soft:#e3f3f1; --accent-ink:#ffffff;
+  --navy:#16325c;
+  --good:#15803d; --good-soft:#e4f5ea; --bad:#b42318; --bad-soft:#fdeceb; --warn:#a15c07; --warn-soft:#fdf3e1;
+  --font:'Cairo','Segoe UI',Tahoma,system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1720; --surface:#17212c; --ink:#e8eef4; --muted:#9aa9b8; --line:#2a3745;
+    --accent:#2dd4bf; --accent-soft:#12312f; --accent-ink:#06211e; --navy:#9db8e6;
+    --good:#4ade80; --good-soft:#12301d; --bad:#f87171; --bad-soft:#3a1816; --warn:#fbbf24; --warn-soft:#352709;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1720; --surface:#17212c; --ink:#e8eef4; --muted:#9aa9b8; --line:#2a3745;
+  --accent:#2dd4bf; --accent-soft:#12312f; --accent-ink:#06211e; --navy:#9db8e6;
+  --good:#4ade80; --good-soft:#12301d; --bad:#f87171; --bad-soft:#3a1816; --warn:#fbbf24; --warn-soft:#352709;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);direction:rtl;font-size:16px;line-height:1.7;
+  padding-block:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:820px;margin:0 auto;padding-bottom:64px}
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:var(--font);font-variant-numeric:tabular-nums}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:20}
+header.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:15;background:var(--surface);border-bottom:1px solid var(--line);
+  margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:8px max(16px,env(safe-area-inset-left,0px));}
+.bar-in{max-width:820px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.bar h1{font-size:1rem;margin:0;font-weight:800;color:var(--navy);flex:1;min-width:140px}
+.pill{font-variant-numeric:tabular-nums;font-weight:700;font-size:.9rem;background:var(--accent-soft);color:var(--accent);padding:2px 12px;border-radius:999px}
+.prog{flex-basis:100%;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.prog>i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.intro{padding:22px 0 6px}
+.intro h2{font-size:1.6rem;margin:0 0 4px;font-weight:800;text-wrap:balance}
+.intro p{margin:0;color:var(--muted)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.meta span{font-size:.85rem;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:2px 10px}
+section.sec{margin-top:26px}
+section.sec>h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:1.15rem;margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid var(--navy);color:var(--navy);font-weight:800}
+section.sec>h3 small{font-weight:600;color:var(--muted);font-size:.85rem}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0}
+.q .qt{font-weight:600;margin-bottom:8px}
+.q .qn{display:inline-block;min-width:1.9em;color:var(--accent);font-weight:800}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:560px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer;background:var(--bg);min-width:0;text-align:right;font:inherit;color:inherit;width:100%}
+.opt:hover{border-color:var(--accent)}
+.opt .l{font-weight:800;color:var(--muted);flex:none}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt:focus-visible,.inp:focus-visible,select:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.tf{display:flex;gap:8px}
+.tf .opt{justify-content:center;font-weight:700}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.fb{margin-top:10px;padding:8px 12px;border-radius:8px;font-size:.92rem}
+.fb.ok{background:var(--good-soft);color:var(--good)}
+.fb.no{background:var(--bad-soft);color:var(--bad)}
+.fb b{font-weight:800}
+.tbl-wrap{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+th{background:var(--accent-soft);color:var(--ink);font-weight:700}
+td.rh{font-weight:700;text-align:right;background:var(--bg)}
+.inp{width:4.6em;max-width:100%;font:inherit;text-align:center;padding:4px 6px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);direction:ltr}
+.inp.right{border-color:var(--good);background:var(--good-soft)}
+.inp.wrong{border-color:var(--bad);background:var(--bad-soft)}
+select{font:inherit;padding:5px 10px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.part{margin:14px 0 4px;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hint{color:var(--muted);font-size:.88rem}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.btn{font:inherit;font-weight:800;border:0;border-radius:10px;padding:10px 22px;cursor:pointer;background:var(--accent);color:var(--accent-ink)}
+.btn.alt{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:default}
+#result{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+#result h3{margin:0 0 4px;font-size:1.3rem}
+.big{font-size:2.6rem;font-weight:800;color:var(--accent);line-height:1.1;font-variant-numeric:tabular-nums}
+.big small{font-size:1.1rem;color:var(--muted);font-weight:600}
+.bars{display:grid;gap:10px;margin-top:14px}
+.bars .b{display:grid;grid-template-columns:minmax(120px,1.1fr) 3fr auto;gap:10px;align-items:center;font-size:.92rem}
+.bars .t{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.bars .t i{display:block;height:100%;background:var(--accent)}
+@media (max-width:520px){.bars .b{grid-template-columns:1fr auto}.bars .t{grid-column:1/-1;order:3}}
+.note{border:1px solid var(--line);background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:8px 12px;font-size:.9rem;margin-top:10px}
+@media (prefers-reduced-motion:reduce){.prog>i{transition:none}}
+</style>
+
+<div id="app" lang="ar" dir="rtl">
+<header class="bar"><div class="bar-in">
+  <h1>اختبار الأساليب الكمية</h1>
+  <span class="pill" id="setlbl">المحاولة 1</span>
+  <span class="pill" id="answered">أجبت 0 من 0</span>
+  <span class="pill" id="timer">40:00</span>
+  <div class="prog"><i id="prog"></i></div>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <h2>اختبار تجريبي من 30 درجة</h2>
+    <p>على الشيت 4 والشيت 5. أجب عن الأسئلة ثم اضغط «إنهاء وتصحيح» لترى النتيجة والتعليل.</p>
+    <div class="meta"><span>8 صح / خطأ</span><span>10 اختيار من متعدد</span><span>مسألة ندم (7)</span><span>مسألة نقل (5)</span><span>الزمن 40 دقيقة</span></div>
+  </div>
+  <div id="sections"></div>
+  <div class="actions">
+    <button class="btn" id="submit" type="button">إنهاء وتصحيح</button>
+    <button class="btn alt" id="reset" type="button">إعادة نفس الأسئلة</button>
+    <button class="btn alt" id="next" type="button">أسئلة جديدة</button>
+  </div>
+  <div id="result" hidden></div>
+</main>
+</div>
+
+<script>
+(function(){
+var M=function(s){return '<span class="m">'+s+'</span>'};
+var DT=function(rows){return '<div class="tbl-wrap"><table><thead><tr><th>البديل</th><th>حالة 1</th><th>حالة 2</th><th>حالة 3</th></tr></thead><tbody>'+rows.map(function(r,i){return '<tr><td class="rh">'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>'}).join('')+'</tbody></table></div>'};
+var SETS=[
+{ /* المجموعة 1 */
+ tf:[
+ ['في حالة اتخاذ القرار في ظل التأكد التام تكون نتائج كل بديل معروفة مسبقاً.',true,'في التأكد تعرف نتائج كل بديل.'],
+ ['يمكن استخدام الطريقة البيانية لحل نموذج برمجة خطية يحتوي على أي عدد من المتغيرات.',false,'الطريقة البيانية لمتغيرين فقط، والسمبلكس لأي عدد.'],
+ ['في مسألة تعظيم الأرباح تكون علامة قيود الموارد المتاحة أقل من أو تساوي.',true,'قيود الموارد في التعظيم '+M('≤')+'.'],
+ ['معيار التشاؤم (Wald) في حالة التكاليف هو '+M('MaxMin')+'.',false,'في التكاليف التشاؤم هو '+M('MinMax')+': أكبر تكلفة لكل بديل ثم الأقل.'],
+ ['في مصفوفة الندم لحالة الأرباح، يُحسب الندم بطرح قيمة الخلية من أكبر قيمة في عمودها.',true,'الندم = أكبر قيمة في العمود − الخلية.'],
+ ['تأخذ طريقة الركن الشمالي الغربي تكلفة نقل الوحدة في الاعتبار عند اختيار الخلية التالية.',false,'هذه الطريقة لا تنظر للتكاليف، بل تتحرك بحسب العرض والطلب المتبقيين.'],
+ ['يفترض معيار الواقعية (Laplace) أن احتمالات حالات الطبيعة متساوية.',true,M('Pi = 1/n')+'.'],
+ ['يكون حل نموذج النقل أمثل إذا كانت تكاليف الفرصة المضاعة للخلايا الفارغة موجبة أو تساوي الصفر.',true,'إذا لم تخفض أي خلية فارغة التكلفة فالحل أمثل.']],
+ mc:[
+ {q:'في أي حالة تعرف احتمالات حدوث حالات الطبيعة؟',o:['التأكد التام','المخاطرة','عدم التأكد','لا شيء مما سبق'],a:1,e:'في المخاطرة تُعرف الاحتمالات فتُستخدم القيمة المتوقعة.'},
+ {q:'جدول تكاليف: للبديل A1 التكلفة 100 و200 باحتمال 0.4 و0.6، وللبديل A2 التكلفة 150 و150. أي بديل تختار بالقيمة المتوقعة وما قيمته المتوقعة؟',o:['A1 وقيمته 160','A2 وقيمته 150','A1 وقيمته 140','A2 وقيمته 160'],a:1,e:'E(A1) = 0.4×100 + 0.6×200 = 160 ، E(A2) = 150. في التكاليف نختار الأقل، فهو A2.'},
+ {pre:'استخدم الجدول التالي (أرباح بدون احتمالات) للأسئلة من 3 إلى 6:'+DT([['B1',12,5,3],['B2',9,8,6],['B3',15,4,1]]),q:'حسب معيار التشاؤم (Wald) أي بديل تختار؟',o:['B1','B2','B3','لا يمكن تحديده'],a:1,e:'أسوأ قيمة لكل بديل: 3 و6 و1، وأفضلها 6 وهي B2.'},
+ {q:'حسب معيار التفاؤل (MaxMax) أي بديل تختار؟',o:['B1','B2','B3','لا يمكن تحديده'],a:2,e:'أكبر قيمة لكل بديل: 12 و9 و15، وأكبرها 15 وهي B3.'},
+ {q:'ما القيمة المتوقعة للبديل B3 بمعيار الواقعية (Laplace)؟',o:['6.67','20','5','7.67'],a:0,e:'(15 + 4 + 1) / 3 = 6.67.'},
+ {q:'حسب معيار الندم (Savage) أي بديل تختار؟',o:['B1','B2','B3','لا يمكن تحديده'],a:0,e:'أكبر القيم في الأعمدة: 15 و8 و6. أكبر ندم: B1 = 3 ، B2 = 6 ، B3 = 5. أقل «أكبر ندم» هو 3 للبديل B1.'},
+ {q:'ماذا يمثل المربع في شجرة القرار؟',o:['حالة الطبيعة','نقطة اتخاذ القرار','التكلفة','الاحتمال'],a:1,e:'المربع نقطة القرار والدائرة حالات الطبيعة.'},
+ {q:'مسألة تعظيم للربح: كل وحدة من X تحتاج 3 ساعات وكل وحدة من Y تحتاج ساعتين، والمتاح 90 ساعة. أي قيد صحيح؟',o:['3x1 + 2x2 ≤ 90','3x1 + 2x2 ≥ 90','2x1 + 3x2 ≤ 90','3x1 − 2x2 ≤ 90'],a:0,e:'المورد في قيد ≤ ومعامل X هو 3 ومعامل Y هو 2. بقية الخيارات عكست العلامة أو بدلت المعاملات أو غيرت إشارة معامل.',ltr:true},
+ {q:'مسألة تدنئة تكلفة وجبة تحقق حداً أدنى 60 وحدة بروتين، وكل كلغ من X يعطي 4 وحدات وكل كلغ من Y يعطي 5. أي قيد صحيح؟',o:['4x1 + 5x2 ≤ 60','4x1 + 5x2 ≥ 60','5x1 + 4x2 ≥ 60','4x1 + 5x2 ≥ 6'],a:1,e:'الحد الأدنى في التدنئة يعني ≥ والمعاملات 4 و5 بالترتيب. الخيار الأخير بدّل الرقم 60 إلى 6.',ltr:true},
+ {q:'في طريقة الركن الشمالي الغربي، من أين نبدأ وماذا نخصص؟',o:['من أرخص خلية، أقصى كمية','من الخلية الأولى (X1Y1)، الأقل بين العرض والطلب','من الخلية الأخيرة، الأكبر بين العرض والطلب','من أغلى خلية، الأقل بين العرض والطلب'],a:1,e:'نبدأ من الركن (X1Y1) ونخصص الأقل بين العرض والطلب دون النظر للتكاليف.'}],
+ p1:{states:['رواج','استقرار','ركود'],prob:[0.3,0.5,0.2],names:['A1 مشروع تجاري','A2 مطعم','A3 خدمات'],data:[[30,20,10],[50,15,5],[25,25,20]],intro:'يريد مستثمر الاختيار بين ثلاثة مشاريع، والجدول يوضح الأرباح المتوقعة (بآلاف الريالات) حسب حالة السوق:'},
+ p2:{costs:[[4,6,8],[5,3,7],[9,2,4]],sup:[40,30,50],dem:[30,60,30],intro:'تنتج شركة منتجاً واحداً في ثلاثة مصانع وتوزعه على ثلاث مدن. الأرقام داخل الجدول هي تكلفة نقل الوحدة:'}
+},
+{ /* المجموعة 2 */
+ tf:[
+ ['في حالة عدم التأكد لا تُعرف احتمالات حالات الطبيعة.',true,'لذلك نعتمد على معايير مثل التفاؤل والتشاؤم والواقعية والندم.'],
+ ['تصلح مصفوفة الندم مع الأرباح فقط ولا تُستخدم مع التكاليف.',false,'تُستخدم مع التكاليف أيضاً، والندم فيها = الخلية − أقل قيمة في العمود.'],
+ ['في مسألة تدنئة التكاليف تكون علامة القيود غالباً أكبر من أو تساوي.',true,'الحد الأدنى المطلوب يعني '+M('≥')+'.'],
+ ['يعني معيار التفاؤل (MaxMax) اختيار أفضل نتيجة ممكنة لكل بديل ثم اختيار أفضلها.',true,'في الأرباح: أكبر قيمة لكل بديل ثم الأكبر.'],
+ ['تُحل شجرة القرار من اليسار إلى اليمين.',false,'الحل تراجعي: من اليمين إلى اليسار.'],
+ ['طريقة السمبلكس مقصورة على المسائل ذات المتغيرين.',false,'السمبلكس تصلح لأي عدد من المتغيرات، والمقصورة على متغيرين هي الطريقة البيانية.'],
+ ['شرط عدم السلبية يعني أن متغيرات القرار أكبر من أو تساوي الصفر.',true,M('xj ≥ 0')+'.'],
+ ['من شروط نموذج النقل أن تكون تكلفة نقل الوحدة غير ثابتة.',false,'يشترط ثبات تكلفة نقل الوحدة للحفاظ على الصفة الخطية.']],
+ mc:[
+ {q:'في أي حالة يصعب تقدير احتمال حالات الطبيعة لعدم وجود تجارب سابقة؟',o:['التأكد التام','المخاطرة','عدم التأكد','كل الحالات'],a:2,e:'هذا تعريف حالة عدم التأكد.'},
+ {q:'جدول أرباح: للبديل A1 الربح 60 و20 باحتمال 0.3 و0.7، وللبديل A2 الربح 40 و30. أي بديل تختار بالقيمة المتوقعة وما قيمته؟',o:['A1 وقيمته 32','A2 وقيمته 33','A1 وقيمته 40','A2 وقيمته 35'],a:1,e:'E(A1) = 0.3×60 + 0.7×20 = 32 ، E(A2) = 0.3×40 + 0.7×30 = 33. في الأرباح نختار الأكبر، فهو A2.'},
+ {pre:'استخدم الجدول التالي (أرباح بدون احتمالات) للأسئلة من 3 إلى 6:'+DT([['D1',8,14,6],['D2',10,10,7],['D3',4,18,2]]),q:'حسب معيار التشاؤم (Wald) أي بديل تختار؟',o:['D1','D2','D3','لا يمكن تحديده'],a:1,e:'أسوأ قيمة لكل بديل: 6 و7 و2، وأفضلها 7 وهي D2.'},
+ {q:'حسب معيار التفاؤل (MaxMax) أي بديل تختار؟',o:['D1','D2','D3','لا يمكن تحديده'],a:2,e:'أكبر قيمة لكل بديل: 14 و10 و18، وأكبرها 18 وهي D3.'},
+ {q:'ما القيمة المتوقعة للبديل D1 بمعيار الواقعية (Laplace)؟',o:['9.33','28','8','10.5'],a:0,e:'(8 + 14 + 6) / 3 = 9.33.'},
+ {q:'حسب معيار الندم (Savage) أي بديل تختار؟',o:['D1','D2','D3','لا يمكن تحديده'],a:0,e:'أكبر القيم في الأعمدة: 10 و18 و7. أكبر ندم: D1 = 4 ، D2 = 8 ، D3 = 6. أقل «أكبر ندم» هو 4 للبديل D1.'},
+ {q:'ماذا تمثل الدائرة في شجرة القرار؟',o:['نقطة اتخاذ القرار','حالات الطبيعة','القيمة المتوقعة النهائية','البديل المرفوض'],a:1,e:'الدائرة حالات الطبيعة والمربع نقطة القرار.'},
+ {q:'مسألة تعظيم للربح: كل وحدة من X تحتاج 4 كلغ من المواد الخام وكل وحدة من Y تحتاج 5 كلغ، والمتاح 200 كلغ. أي قيد صحيح؟',o:['4x1 + 5x2 ≤ 200','4x1 + 5x2 ≥ 200','5x1 + 4x2 ≤ 200','4x1 + 5x2 ≤ 20'],a:0,e:'المورد المتاح في قيد ≤ بمعاملات 4 و5 والحد 200. بقية الخيارات عكست العلامة أو بدلت المعاملات أو غيرت الحد.',ltr:true},
+ {q:'مسألة تدنئة: تحتاج الوجبة حداً أدنى 90 وحدة فيتامين، وكل كلغ من X يعطي 3 وحدات وكل كلغ من Y يعطي 6 وحدات. أي قيد صحيح؟',o:['3x1 + 6x2 ≤ 90','3x1 + 6x2 ≥ 90','6x1 + 3x2 ≥ 90','3x1 − 6x2 ≥ 90'],a:1,e:'الحد الأدنى في التدنئة يعني ≥ والمعاملات 3 و6 بالترتيب.',ltr:true},
+ {q:'في طريقة الركن الشمالي الغربي، إذا استنفد المصنع طاقته بعد التخصيص، فأين نتحرك؟',o:['أفقياً إلى العمود التالي','رأسياً إلى الصف (المصنع) التالي','نتوقف فوراً','إلى أرخص خلية متبقية'],a:1,e:'إذا استنفد الصف طاقته نتحرك رأسياً للأسفل، وإذا استوفى العمود حاجته نتحرك أفقياً.'}],
+ p1:{states:['نمو','استقرار','تراجع'],prob:[0.4,0.4,0.2],names:['A1 عقار','A2 مشروع تقني','A3 سندات'],data:[[80,50,20],[120,40,0],[60,55,35]],intro:'تفكر شركة في ثلاثة خيارات للاستثمار، والجدول يوضح الأرباح المتوقعة (بآلاف الريالات) حسب حالة الاقتصاد:'},
+ p2:{costs:[[7,5,9],[6,4,3],[8,2,5]],sup:[50,40,30],dem:[20,50,50],intro:'توزع شركة منتجها من ثلاثة مستودعات إلى ثلاثة فروع. الأرقام داخل الجدول هي تكلفة نقل الوحدة:'}
+}];
+var TIME=40*60,cur=0,GEN,D,REG,EREG,BEST,ALLOC,COST,MAXS;
+var S,tick=null;
+var $=function(id){return document.getElementById(id)};
+var L='أبجد';
+
+var attempt=0;
+function R(n){return Math.floor(Math.random()*n)}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=R(i+1),t=a[i];a[i]=a[j];a[j]=t}return a}
+function genTable(){
+  for(var k=0;k<500;k++){
+    var d=[0,1,2].map(function(){return [0,1,2].map(function(){return 2+R(19)})});
+    var wald=d.map(function(r){return Math.min.apply(null,r)}),mm=d.map(function(r){return Math.max.apply(null,r)});
+    var lap=d.map(function(r){return Math.round((r[0]+r[1]+r[2])/3*100)/100});
+    var mx=[0,1,2].map(function(c){return Math.max(d[0][c],d[1][c],d[2][c])});
+    var sv=d.map(function(r){return Math.max.apply(null,r.map(function(v,c){return mx[c]-v}))});
+    var u=function(a,f){var m=f.apply(null,a),n=0,i=-1;a.forEach(function(v,j){if(v===m){n++;i=j}});return n===1?i:-1};
+    var iw=u(wald,Math.max),im=u(mm,Math.max),is=u(sv,Math.min);
+    if(iw<0||im<0||is<0)continue;
+    var t=R(3),ok=Math.round((d[t][0]+d[t][1]+d[t][2])/3*100)/100;
+    var f2=function(x){return (Math.round(x*100)/100).toString()};
+    var opts=[f2(ok),f2(d[t][0]+d[t][1]+d[t][2]),f2(Math.round((d[t][0]+d[t][1]+d[t][2])/2*100)/100),f2(Math.round(((d[t][0]+d[t][1]+d[t][2]+1)/3)*100)/100)];
+    if(new Set(opts).size<4)continue;
+    var pos=R(4),o=opts.slice(1);o.splice(pos,0,opts[0]);
+    var nm=['B1','B2','B3'],ex=function(){return 'لا يمكن تحديده'};
+    var al=['B1','B2','B3','لا يمكن تحديده'];
+    var rows=d.map(function(r,i){return [nm[i]].concat(r)});
+    var rg=d.map(function(r){return r.map(function(v,c){return mx[c]-v})});
+    return [
+     {pre:'استخدم الجدول التالي (أرباح بدون احتمالات) للأسئلة من 3 إلى 6:'+DT(rows),q:'حسب معيار التشاؤم (Wald) أي بديل تختار؟',o:al,a:iw,e:'أسوأ قيمة لكل بديل: '+wald.join(' و')+'، وأفضلها '+wald[iw]+' وهي '+nm[iw]+'.'},
+     {q:'حسب معيار التفاؤل (MaxMax) أي بديل تختار؟',o:al,a:im,e:'أكبر قيمة لكل بديل: '+mm.join(' و')+'، وأكبرها '+mm[im]+' وهي '+nm[im]+'.'},
+     {q:'ما القيمة المتوقعة للبديل '+nm[t]+' بمعيار الواقعية (Laplace)؟',o:o,a:pos,e:'('+d[t].join(' + ')+') / 3 = '+ok+'.'},
+     {q:'حسب معيار الندم (Savage) أي بديل تختار؟',o:al,a:is,e:'أكبر القيم في الأعمدة: '+mx.join(' و')+'. أكبر ندم: '+sv.map(function(v,i){return nm[i]+' = '+v}).join(' ، ')+'. أقل «أكبر ندم» هو '+sv[is]+' للبديل '+nm[is]+'.'}];
+  }
+}
+function genP1(){
+  var base=SETS[R(2)].p1,probs=[[.3,.5,.2],[.4,.4,.2],[.2,.5,.3],[.25,.5,.25],[.5,.3,.2],[.3,.3,.4]];
+  for(var k=0;k<500;k++){
+    var d=[0,1,2].map(function(){return [0,1,2].map(function(){return 5*R(25)})});
+    var pr=probs[R(probs.length)];
+    var mx=[0,1,2].map(function(c){return Math.max(d[0][c],d[1][c],d[2][c])});
+    var rg=d.map(function(r){return r.map(function(v,c){return mx[c]-v})});
+    var e=rg.map(function(r){return Math.round(r.reduce(function(a,v,c){return a+v*pr[c]},0)*100)/100});
+    var m=Math.min.apply(null,e);if(e.filter(function(v){return v===m}).length!==1)continue;
+    var distinctCols=[0,1,2].every(function(c){return new Set([d[0][c],d[1][c],d[2][c]]).size===3});
+    if(!distinctCols)continue;
+    return {states:base.states,prob:pr,names:base.names,data:d,intro:base.intro};
+  }
+  return base;
+}
+function genP2(){
+  var base=SETS[R(2)].p2;
+  for(var k=0;k<500;k++){
+    var tot=100+10*R(7),cut=function(){var a=10*(1+R(Math.floor(tot/10)-2)),b=10*(1+R(Math.floor(tot/10)-2));if(a+b>=tot)return null;return [a,b,tot-a-b]};
+    var sup=cut(),dem=cut();if(!sup||!dem)continue;
+    if(sup.some(function(v){return v<10})||dem.some(function(v){return v<10}))continue;
+    var costs=[0,1,2].map(function(){return [0,1,2].map(function(){return 2+R(8)})});
+    return {costs:costs,sup:sup,dem:dem,intro:base.intro};
+  }
+  return base;
+}
+function genSet(){
+  var tf=shuf(SETS[0].tf.concat(SETS[1].tf)).slice(0,8);
+  var idx=[0,1,6,7,8,9],pool=[];
+  SETS.forEach(function(S){idx.forEach(function(i){pool.push(S.mc[i])})});
+  pool=shuf(pool);
+  var seen={},uniq=[];pool.forEach(function(m){var key=m.q;if(!seen[key]){seen[key]=1;uniq.push(m)}});
+  var pick=uniq.slice(0,6),grp=genTable();
+  return {tf:tf,mc:pick.slice(0,2).concat(grp,pick.slice(2)),p1:genP1(),p2:genP2()};
+}
+function prep(){
+  D=GEN;var p=D.p1,mx=[0,1,2].map(function(c){return Math.max(p.data[0][c],p.data[1][c],p.data[2][c])});
+  MAXS=mx;
+  REG=p.data.map(function(r){return r.map(function(v,c){return mx[c]-v})});
+  EREG=REG.map(function(r){return Math.round(r.reduce(function(a,v,c){return a+v*p.prob[c]},0)*100)/100});
+  BEST=EREG.indexOf(Math.min.apply(null,EREG));
+  var q=D.p2,sup=q.sup.slice(),dem=q.dem.slice();ALLOC=[[0,0,0],[0,0,0],[0,0,0]];var i=0,j=0;
+  while(i<3&&j<3){var x=Math.min(sup[i],dem[j]);ALLOC[i][j]=x;sup[i]-=x;dem[j]-=x;if(sup[i]===0&&i<2)i++;else if(dem[j]===0)j++;else break}
+  COST=0;for(i=0;i<3;i++)for(j=0;j<3;j++)COST+=ALLOC[i][j]*q.costs[i][j];
+}
+function fresh(){return {tf:[],mc:[],reg:[[],[],[]],ereg:[],dec:'',bal:'',al:[[],[],[]],cost:'',done:false,started:false,left:TIME}}
+
+function build(){
+  var p=D.p1,q=D.p2,st=p.states.map(function(s,i){return s+' ('+p.prob[i]+')'});
+  var h='<section class="sec"><h3>السؤال الأول: صح أم خطأ <small>8 درجات</small></h3>';
+  D.tf.forEach(function(t,i){h+='<div class="q" id="tf'+i+'"><div class="qt"><span class="qn">'+(i+1)+')</span>'+t[0]+'</div><div class="tf"><button type="button" class="opt" data-k="tf" data-i="'+i+'" data-v="1">صح</button><button type="button" class="opt" data-k="tf" data-i="'+i+'" data-v="0">خطأ</button></div><div class="fb" hidden></div></div>'});
+  h+='</section><section class="sec"><h3>السؤال الثاني: اختيار من متعدد <small>10 درجات</small></h3>';
+  D.mc.forEach(function(m,i){
+    h+=(m.pre?'<div class="part">'+m.pre+'</div>':'')+'<div class="q" id="mc'+i+'"><div class="qt"><span class="qn">'+(i+1)+')</span>'+m.q+'</div><div class="opts">';
+    m.o.forEach(function(o,j){h+='<button type="button" class="opt" data-k="mc" data-i="'+i+'" data-v="'+j+'"><span class="l">'+L[j]+')</span><span>'+(m.ltr?M(o):o)+'</span></button>'});
+    h+='</div><div class="fb" hidden></div></div>';
+  });
+  var hd='<thead><tr><th>البديل</th>'+st.map(function(s){return '<th>'+s+'</th>'}).join('')+'</tr></thead>';
+  h+='</section><section class="sec"><h3>السؤال الثالث: مصفوفة الندم <small>7 درجات</small></h3><div class="q" id="p1"><div class="qt">'+p.intro+'</div>';
+  h+='<div class="tbl-wrap"><table>'+hd+'<tbody>'+p.names.map(function(n,r){return '<tr><td class="rh">'+n+'</td>'+p.data[r].map(function(v){return '<td>'+v+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>';
+  h+='<div class="part">1) أكمل مصفوفة الندم (3 درجات)</div><div class="tbl-wrap"><table>'+hd+'<tbody>';
+  p.names.forEach(function(n,r){h+='<tr><td class="rh">A'+(r+1)+'</td>'+[0,1,2].map(function(c){return '<td><input class="inp" inputmode="decimal" data-k="reg" data-r="'+r+'" data-c="'+c+'" aria-label="ندم A'+(r+1)+' '+p.states[c]+'"></td>'}).join('')+'</tr>'});
+  h+='</tbody></table></div><div class="part">2) احسب الندم المتوقع لكل بديل (3 درجات)</div><div class="row">';
+  [0,1,2].forEach(function(r){h+='<label>A'+(r+1)+' = <input class="inp" inputmode="decimal" data-k="ereg" data-r="'+r+'"></label>'});
+  h+='</div><div class="part">3) البديل المختار (درجة)</div><select id="dec" data-k="dec"><option value="">اختر…</option><option value="0">A1</option><option value="1">A2</option><option value="2">A3</option></select><div class="fb" hidden></div></div></section>';
+  h+='<section class="sec"><h3>السؤال الرابع: نموذج النقل <small>5 درجات</small></h3><div class="q" id="p2"><div class="qt">'+q.intro+'</div>';
+  h+='<div class="tbl-wrap"><table><thead><tr><th>المصدر</th><th>Y1</th><th>Y2</th><th>Y3</th><th>الطاقة</th></tr></thead><tbody>'+q.costs.map(function(r,i){return '<tr><td class="rh">X'+(i+1)+'</td>'+r.map(function(v){return '<td>'+v+'</td>'}).join('')+'<td>'+q.sup[i]+'</td></tr>'}).join('')+'<tr><td class="rh">الاحتياجات</td><td>'+q.dem[0]+'</td><td>'+q.dem[1]+'</td><td>'+q.dem[2]+'</td><td></td></tr></tbody></table></div>';
+  h+='<div class="part">1) هل المسألة متوازنة؟ (درجة)</div><select id="bal" data-k="bal"><option value="">اختر…</option><option value="y">نعم، متوازنة</option><option value="n">لا، غير متوازنة</option></select>';
+  h+='<div class="part">2) الحل المبدئي بطريقة الركن الشمالي الغربي (درجتان)</div><p class="hint" style="margin:0">اكتب الكمية في كل خلية، واترك الخلية الفارغة أو اكتب 0.</p><div class="tbl-wrap"><table><thead><tr><th>المصدر</th><th>Y1</th><th>Y2</th><th>Y3</th></tr></thead><tbody>';
+  [0,1,2].forEach(function(r){h+='<tr><td class="rh">X'+(r+1)+'</td>'+[0,1,2].map(function(c){return '<td><input class="inp" inputmode="numeric" data-k="al" data-r="'+r+'" data-c="'+c+'" aria-label="كمية X'+(r+1)+' Y'+(c+1)+'"></td>'}).join('')+'</tr>'});
+  h+='</tbody></table></div><div class="part">3) التكلفة الكلية للنقل (درجتان)</div><input class="inp" style="width:7em" inputmode="numeric" data-k="cost"><div class="fb" hidden></div></div></section>';
+  $('sections').innerHTML=h;$('setlbl').textContent='المحاولة '+attempt;
+}
+function num(v){if(v==null)return NaN;v=String(v).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).replace('٫','.').replace(',','.').trim();return v===''?NaN:parseFloat(v)}
+function counts(){
+  var n=0,t=42,r,c;
+  D.tf.forEach(function(_,i){if(S.tf[i]!=null)n++});
+  D.mc.forEach(function(_,i){if(S.mc[i]!=null)n++});
+  for(r=0;r<3;r++)for(c=0;c<3;c++){if(!isNaN(num(S.reg[r][c])))n++;if(S.al[r][c]!==undefined&&S.al[r][c]!=='')n++}
+  for(r=0;r<3;r++)if(!isNaN(num(S.ereg[r])))n++;
+  if(S.dec!=='')n++;if(S.bal)n++;if(!isNaN(num(S.cost)))n++;
+  return [n,t];
+}
+function refresh(){var c=counts();$('answered').textContent='أجبت '+c[0]+' من '+c[1];$('prog').style.width=(100*c[0]/c[1])+'%'}
+function fmt(s){var m=Math.floor(s/60),x=s%60;return (m<10?'0':'')+m+':'+(x<10?'0':'')+x}
+function start(){if(S.started)return;S.started=true;tick=setInterval(function(){S.left--;$('timer').textContent=fmt(Math.max(0,S.left));if(S.left<=0){clearInterval(tick);grade()}},1000)}
+function onInput(e){
+  if(S.done)return;
+  var t=e.target.closest('[data-k]');if(!t)return;
+  var k=t.getAttribute('data-k');start();
+  if(k==='tf'||k==='mc'){
+    var i=+t.getAttribute('data-i');S[k][i]=+t.getAttribute('data-v');
+    t.parentNode.querySelectorAll('.opt').forEach(function(o){o.classList.toggle('sel',o===t)});
+  }else if(k==='reg'||k==='al'){S[k][+t.getAttribute('data-r')][+t.getAttribute('data-c')]=t.value}
+  else if(k==='ereg'){S.ereg[+t.getAttribute('data-r')]=t.value}
+  else{S[k]=t.value}
+  refresh();
+}
+function frac(x){return Math.round(x*10)/10}
+function setFb(box,ok,html){box.hidden=false;box.className='fb '+(ok?'ok':'no');box.innerHTML=html}
+function grade(){
+  if(S.done)return;S.done=true;clearInterval(tick);
+  var sc={tf:0,mc:0,p1:0,p2:0},p=D.p1,q=D.p2;
+  D.tf.forEach(function(t,i){
+    var box=document.querySelector('#tf'+i+' .fb'),ok=S.tf[i]!=null&&((S.tf[i]===1)===t[1]);
+    if(ok)sc.tf++;
+    document.querySelectorAll('#tf'+i+' .opt').forEach(function(o){var v=o.getAttribute('data-v')==='1';o.classList.remove('sel');if(v===t[1])o.classList.add('right');else if(S.tf[i]!=null&&(S.tf[i]===1)===v)o.classList.add('wrong')});
+    setFb(box,ok,'<b>'+(ok?'إجابة صحيحة.':(S.tf[i]==null?'لم تجب. ':'إجابة خاطئة. ')+'الصحيح: '+(t[1]?'صح':'خطأ')+'.')+'</b> '+t[2]);
+  });
+  D.mc.forEach(function(m,i){
+    var box=document.querySelector('#mc'+i+' .fb'),ok=S.mc[i]===m.a;if(ok)sc.mc++;
+    document.querySelectorAll('#mc'+i+' .opt').forEach(function(o){var v=+o.getAttribute('data-v');o.classList.remove('sel');if(v===m.a)o.classList.add('right');else if(S.mc[i]===v)o.classList.add('wrong')});
+    setFb(box,ok,'<b>'+(ok?'إجابة صحيحة.':(S.mc[i]==null?'لم تجب. ':'إجابة خاطئة. ')+'الصحيح: '+L[m.a]+'.')+'</b> '+m.e);
+  });
+  var good=0,r,c;
+  document.querySelectorAll('[data-k="reg"]').forEach(function(el){r=+el.dataset.r;c=+el.dataset.c;var ok=Math.abs(num(S.reg[r][c])-REG[r][c])<0.01;if(ok)good++;el.classList.add(ok?'right':'wrong');el.disabled=true;if(!ok)el.title='الصحيح: '+REG[r][c]});
+  var okE=0;
+  document.querySelectorAll('[data-k="ereg"]').forEach(function(el){r=+el.dataset.r;var ok=Math.abs(num(S.ereg[r])-EREG[r])<0.01;if(ok)okE++;el.classList.add(ok?'right':'wrong');el.disabled=true;if(!ok)el.title='الصحيح: '+EREG[r]});
+  var decOk=S.dec!==''&&+S.dec===BEST;$('dec').disabled=true;
+  sc.p1=good/9*3+okE+(decOk?1:0);
+  var mat=REG.map(function(row,i){return M('A'+(i+1)+' = ('+row.join(', ')+')')}).join(' و');
+  var ex=EREG.map(function(v,i){return M('E(A'+(i+1)+') = '+REG[i].map(function(x,j){return p.prob[j]+'('+x+')'}).join(' + ')+' = '+v)}).join(' ، ');
+  setFb(document.querySelector('#p1 .fb'),sc.p1>=6.99,'<b>درجتك في هذا السؤال '+frac(sc.p1)+' من 7.</b> أكبر قيم الأعمدة: '+MAXS.join(' و')+'. مصفوفة الندم: '+mat+'. الندم المتوقع: '+ex+'. يُختار <b>A'+(BEST+1)+'</b> لأنه الأقل ندماً.'+(good<9||okE<3?' <span class="hint">(مرّر على الخلية الحمراء لترى القيمة الصحيحة)</span>':''));
+  var balOk=S.bal==='y';$('bal').disabled=true;
+  var gAl=0,own=0;
+  document.querySelectorAll('[data-k="al"]').forEach(function(el){r=+el.dataset.r;c=+el.dataset.c;var v=S.al[r][c],val=(v===''||v===undefined)?0:num(v),ok=val===ALLOC[r][c];if(ok)gAl++;if(!isNaN(val))own+=val*q.costs[r][c];el.classList.add(ok?'right':'wrong');el.disabled=true;if(!ok)el.title='الصحيح: '+ALLOC[r][c]});
+  var cv=num(S.cost),cMark=0;
+  if(cv===COST)cMark=2;else if(!isNaN(cv)&&cv===own&&own>0)cMark=1;
+  var ci=document.querySelector('[data-k="cost"]');ci.classList.add(cv===COST?'right':'wrong');ci.disabled=true;
+  sc.p2=(balOk?1:0)+gAl/9*2+cMark;
+  var cells=[],terms=[],tot=[];
+  for(r=0;r<3;r++)for(c=0;c<3;c++)if(ALLOC[r][c]>0){cells.push('X'+(r+1)+'Y'+(c+1)+' = '+ALLOC[r][c]);terms.push('('+q.costs[r][c]+'×'+ALLOC[r][c]+')');}
+  setFb(document.querySelector('#p2 .fb'),sc.p2>=4.99,'<b>درجتك في هذا السؤال '+frac(sc.p2)+' من 5.</b> المسألة متوازنة: '+M(q.sup.join(' + ')+' = '+q.sup.reduce(function(a,b){return a+b})+' = '+q.dem.join(' + '))+'. التخصيص: '+cells.join('، ')+'. التكلفة: '+M(terms.join(' + ')+' = '+COST)+'.'+(cMark===1?' <span class="hint">أعطيتك درجة على التكلفة لأنها تطابق تخصيصك أنت.</span>':''));
+  var total=sc.tf+sc.mc+sc.p1+sc.p2;showResult(sc,total);$('submit').disabled=true;
+}
+function showResult(sc,total){
+  var rows=[['صح / خطأ',sc.tf,8],['اختيار من متعدد',sc.mc,10],['مصفوفة الندم',sc.p1,7],['نموذج النقل',sc.p2,5]];
+  var pct=total/30,msg=pct>=0.9?'ممتاز، أنت جاهز.':pct>=0.75?'مستواك جيد. راجع الأخطاء وستكون جاهزاً.':pct>=0.5?'تحتاج مراجعة. ابدأ بالأقسام الأقل درجة.':'راجع الشرح قبل أن تعيد المحاولة.';
+  var weak=rows.slice().sort(function(a,b){return a[1]/a[2]-b[1]/b[2]})[0];
+  var h='<h3>نتيجتك</h3><div class="big">'+frac(total)+' <small>من 30</small></div><p style="margin:4px 0 0">'+msg+'</p><div class="bars">';
+  rows.forEach(function(r){h+='<div class="b"><span>'+r[0]+'</span><span class="t"><i style="width:'+(100*r[1]/r[2])+'%"></i></span><b class="m">'+frac(r[1])+' / '+r[2]+'</b></div>'});
+  h+='</div>';
+  if(weak[1]<weak[2])h+='<div class="note">أضعف قسم عندك: '+weak[0]+'. انزل للأسئلة لتقرأ التعليل تحت كل إجابة.</div>';
+  h+='<div class="actions"><button class="btn" id="next2" type="button">جرّب أسئلة جديدة</button></div>';
+  var r=$('result');r.innerHTML=h;r.hidden=false;r.scrollIntoView({behavior:'smooth',block:'start'});
+  $('next2').addEventListener('click',nextSet);
+}
+function load(regen){clearInterval(tick);if(regen||!GEN){GEN=genSet();attempt++}prep();S=fresh();$('timer').textContent=fmt(TIME);$('result').hidden=true;$('submit').disabled=false;build();refresh();window.scrollTo({top:0,behavior:'smooth'})}
+function nextSet(){load(true)}
+document.addEventListener('click',function(e){if(e.target.closest('.opt'))onInput(e)});
+document.addEventListener('input',function(e){if(e.target.matches('input,select'))onInput(e)});
+document.addEventListener('change',function(e){if(e.target.matches('select'))onInput(e)});
+$('submit').addEventListener('click',grade);
+$('reset').addEventListener('click',function(){load(false)});
+$('next').addEventListener('click',nextSet);
+load(true);
+})();
+</script>
+
+</body></html>
