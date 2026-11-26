@@ -145,6 +145,126 @@ details.sheet>summary:focus-visible{outline:3px solid var(--c);outline-offset:-3
 .hd span:nth-child(3){width:72px}
 .note{margin:22px 0 0;font-size:14px;color:var(--soft);text-align:center}
 footer{margin-top:40px;text-align:center;color:var(--soft);font-size:13px}
+/* مهام اليوم */
+#today{margin-top:30px}
+.tday{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:16px clamp(14px,3vw,22px)}
+.tday.empty{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.tday h2{margin:0;font:700 22px/1.2 "Reem Kufi",sans-serif}
+.tday p{margin:6px 0 0;color:var(--soft);font-size:15px;max-width:60ch}
+.tdh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px;margin-bottom:12px}
+.tdh span{color:var(--soft);font-size:14px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
+.tcard2{background:var(--card);color:var(--cink);border-radius:14px;padding:12px 14px;border-top:5px solid var(--c)}
+.th{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+.th b{font-size:16px}.th span{color:var(--cmut);font-size:13px}.th .lnk{margin-inline-start:auto}
+.trow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.trow:first-of-type{border-top:0}
+.tt{display:flex;gap:8px;align-items:center}
+.ck{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:12px;color:#fff}
+.trow.done .ck{background:#2e9e6b;border-color:#2e9e6b}.trow.done .tt{color:var(--cmut)}
+.lnk{all:unset;cursor:pointer;color:var(--c,#1d4e5f);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.lnk:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.rates{display:inline-flex;gap:4px;flex:none}
+.rt{all:unset;cursor:pointer;font-size:13px;font-weight:600;min-height:34px;padding:0 11px;border-radius:999px;border:1px solid var(--line);display:inline-flex;align-items:center;color:var(--cmut)}
+.rates.sm .rt{min-height:32px;padding:0 9px;font-size:12.5px}
+.rt:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.rt.r1[aria-pressed=true]{background:#d9534f;border-color:#d9534f;color:#fff}
+.rt.r2[aria-pressed=true]{background:#e0a22b;border-color:#e0a22b;color:#2a1d00}
+.rt.r3[aria-pressed=true]{background:#2e9e6b;border-color:#2e9e6b;color:#fff}
+/* التبويبات */
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:18px -4px 0;padding:2px 4px 4px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{all:unset;cursor:pointer;flex:none;min-height:40px;padding:0 14px;border-radius:999px;font-size:14.5px;font-weight:600;background:var(--chip);color:var(--cink);display:inline-flex;align-items:center;gap:6px}
+.tabs button[aria-selected=true]{background:var(--c);color:#fff}
+.tabs button:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.cnt{font-style:normal;font-size:12px;background:rgba(0,0,0,.14);padding:0 7px;border-radius:999px}
+.tabb{margin-top:16px}
+.mini{font-size:13px;font-weight:400;margin-inline-start:8px}
+/* النطاق والإتقان */
+.mast{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--tile)}
+.mbig{font:700 34px/1 "IBM Plex Sans Arabic";grid-row:span 2;display:grid;gap:4px;text-align:center}
+.mbig small{font-size:12px;font-weight:500;color:var(--cmut)}
+.mbar{display:flex;height:12px;border-radius:8px;overflow:hidden;background:var(--chip)}
+.mbar i{display:block}
+.mleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--cmut)}
+.mleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:4px;vertical-align:-1px}
+.k0{background:var(--chip)}.k1{background:#d9534f}.k2{background:#e0a22b}.k3{background:#2e9e6b}
+.scope{display:grid;gap:2px}
+.srow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.srow label{display:flex;align-items:center;gap:10px;font-size:15px;cursor:pointer;min-height:40px}
+.srow input{width:20px;height:20px;accent-color:var(--c);flex:none}
+.srow.off label span{color:var(--cmut);text-decoration:line-through}
+.out{font-size:12.5px;color:var(--cmut)}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.tl li b{font-weight:600;color:var(--cmut)}
+.tl li.now b{color:var(--c)}
+.tl li div{display:flex;flex-wrap:wrap;gap:6px}
+.tp{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;background:var(--chip);color:var(--cink)}
+.tp.k1{background:#f6d3d2;color:#7a1f1c}.tp.k2{background:#f7e3b8;color:#5c3d00}.tp.k3{background:#cfeedd;color:#14532d}
+.tp.rv{background:var(--c);color:#fff}.tp.ex{background:#1b2a2f;color:#fff}
+.sheetin .grp{padding:4px 0 12px}.grp.dim{opacity:.55}
+/* دفتر الأخطاء */
+details.addm{border:1px dashed var(--c);border-radius:14px;padding:4px 14px}
+details.addm summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:24px}
+#mistF{display:grid;gap:10px;padding-bottom:12px}
+#mistF label{display:grid;gap:4px;font-size:14px;font-weight:600}
+#mistF select,#mistF textarea{font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--tile);color:var(--cink)}
+#mistF .pb{justify-self:start}
+.mcard{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--tile);margin-bottom:10px}
+.mcard.arch{opacity:.65}
+.mh{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--cmut);margin-bottom:8px}
+.mq{font-size:15.5px;line-height:1.7}
+.ans{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0;font-size:14px}
+.ans .bad{color:#c0392b}.ans .good{color:#1e8455;font-weight:600}
+.why{margin:6px 0 8px;font-size:14px;color:var(--cmut);line-height:1.7}
+.mcard .act .pb{min-height:38px;padding:0 14px;font-size:14px}
+/* الاختبار التجريبي */
+.mockc{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--tile)}
+.mockc p{margin:0 0 10px;font-size:15px;line-height:1.7}
+.resume{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--chip);border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:14.5px}
+.hist{display:grid;gap:8px}
+.hist div{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto auto;gap:10px;align-items:center;font-size:14px}
+.hb{height:9px;border-radius:6px;background:var(--chip);overflow:hidden}.hb i{display:block;height:100%;background:var(--c)}
+.hist small{color:var(--cmut);direction:ltr;font-size:12px}
+.exam-ov{position:fixed;inset:0;z-index:40;background:var(--bg2);overflow-y:auto;padding:max(12px,env(safe-area-inset-top)) 12px 24px}
+.exw{max-width:760px;margin:0 auto;background:var(--card);color:var(--cink);border-radius:18px;padding:16px clamp(14px,3vw,24px) 20px}
+.exh{display:flex;align-items:center;gap:12px}
+.exh>div{flex:1;display:grid;gap:2px}.exh>div b{font-size:16px}.exh>div span{font-size:13px;color:var(--cmut)}
+.exclk{font:700 22px/1 "IBM Plex Sans Arabic";direction:ltr;font-variant-numeric:tabular-nums;color:var(--c)}
+.exclk.low{color:#c0392b}
+.xbtn{all:unset;cursor:pointer;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--chip);font-size:16px}
+.exp{height:6px;border-radius:4px;background:var(--chip);margin:12px 0 16px;overflow:hidden}.exp i{display:block;height:100%;background:var(--c)}
+.qq{font-size:17px;line-height:1.8;margin:8px 0 14px;font-weight:500}
+.opts{display:grid;gap:8px}
+.opt{all:unset;cursor:pointer;display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:30px;font-size:16px;background:var(--tile)}
+.opt i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--chip);font-style:normal;font-weight:700;font-size:14px}
+.opt[aria-pressed=true]{border-color:var(--c);box-shadow:0 0 0 2px var(--c) inset}
+.opt[aria-pressed=true] i{background:var(--c);color:#fff}
+.opt:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.exn{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.exn .pb:last-child{margin-inline-start:auto}
+.pb.fl{background:#f7e3b8;color:#5c3d00}
+.pb:disabled{opacity:.45;cursor:default}
+.exg{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.exg button{all:unset;cursor:pointer;width:36px;height:36px;border-radius:9px;display:grid;place-items:center;font-size:13px;font-weight:600;background:var(--chip)}
+.exg button.an{background:var(--c);color:#fff}.exg button.fl{box-shadow:0 0 0 2px #e0a22b inset}.exg button.at{outline:2px solid var(--cink);outline-offset:1px}
+.exf{margin-top:16px;display:flex;justify-content:center}
+.conf{margin-top:14px;border-radius:12px;background:var(--chip);padding:12px 14px}.conf p{margin:0 0 10px}
+.score{text-align:center;padding:18px 0 6px}.score b{display:block;font:700 56px/1 "IBM Plex Sans Arabic";color:var(--c)}.score span{color:var(--cmut)}
+.res .hist div{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) auto auto}
+/* تنسيق رموز الأسئلة */
+.qz .m{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap;font-variant-numeric:tabular-nums}
+.qz .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.86em;margin:0 2px;line-height:1.15}
+.qz .fr>span:first-child{border-bottom:1.2px solid currentColor;padding:0 3px}.qz .fr>span:last-child{padding:0 3px}
+.qz .mx{display:inline-flex;align-items:stretch;vertical-align:middle;margin:2px 3px}
+.qz .mx::before,.qz .mx::after{content:"";width:5px;border-top:1.4px solid currentColor;border-bottom:1.4px solid currentColor}
+.qz .mxm::before{border-left:1.4px solid currentColor}.qz .mxm::after{border-right:1.4px solid currentColor}
+.qz .mxd::before,.qz .mxd::after{width:0;border:0;border-left:1.4px solid currentColor;margin:0 2px}
+.qz .mg{display:inline-grid;gap:1px 12px;padding:2px 5px;text-align:center;align-items:center}.qz .mc{min-width:1em}
+.qz .sq{white-space:nowrap}.qz .rad{border-top:1.2px solid currentColor;padding:0 2px}
+.qz .ctx{margin-top:10px;overflow-x:auto;font-size:15px}.qz .ltr{direction:ltr;unicode-bidi:isolate}
+.qz table{border-collapse:collapse;margin:6px 0}.qz td,.qz th{border:1px solid var(--line);padding:4px 10px;text-align:center}
+@media(max-width:600px){.tl li{grid-template-columns:1fr;gap:4px}.hist div{grid-template-columns:minmax(0,1fr) 70px auto}.hist small{display:none}.mast{grid-template-columns:1fr}.mbig{grid-row:auto}}
 @media(max-width:720px){.study{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.books{gap:7px}.go{display:none}.brk{display:none}.ring{width:96px;height:96px}.ring b{font-size:22px}.row{grid-template-columns:minmax(0,1fr) auto}.row input[type=date]{grid-column:1/-1;order:3}.hd{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -166,6 +286,7 @@ footer{margin-top:40px;text-align:center;color:var(--soft);font-size:13px}
     <span class="brk r"></span><span class="brk l"></span>
   </section>
 
+  <section id="today" aria-label="مهام اليوم"></section>
   <div id="drawer"></div>
   <p class="hint" id="hint">اسحب أي مجلّد لتظهر لك تطبيقاته ومؤقّت المذاكرة وورقة القوانين.</p>
 
@@ -348,6 +469,19 @@ const $=id=>document.getElementById(id);
 const byId=id=>SUBJ.find(s=>s.id===id);
 const DAY=864e5;
 
+/* مواضيع كل مادة (محاضرات أو وحدات) */
+const TOP={
+ quant:['مدخل إلى الأساليب الكمية','مبادئ الاحتمالات','ضبط الجودة','نماذج القرار','البرمجة الخطية والنقل'],
+ stats:['المفاهيم الأساسية','عرض وتنظيم البيانات','المقاييس الوصفية','قياس العلاقات','الاحتمالات والتوزيع الطبيعي','السكان والأرقام القياسية','الاستدلال واختبار الفروض'],
+ math:['الأعداد النسبية والحقيقية','النسبة المئوية','المصفوفات والمحددات','المعادلات','الاشتقاق والتحليل الحدّي','مقدمة في الإحصاء'],
+ acc:['مدخل إلى المحاسبة','الفروض والمبادئ','المصطلحات وأنواع المنشآت','معادلة المحاسبة','تحليل العمليات والقيد المزدوج','النظام المحاسبي واليومية','تطبيقات اليومية','الأستاذ والترحيل','الترصيد وميزان المراجعة','قائمة الدخل','قائمة المركز المالي','تطبيق شامل: نجران','المنشآت التجارية','قائمة الدخل التجارية','تطبيق شامل: جدة']
+};
+const UNIT={quant:'المحاضرة',stats:'الوحدة',math:'المحاضرة',acc:'المحاضرة'};
+/* كل مجموعة في ورقة القوانين تتبع أي موضوع */
+const SHEETTOP={quant:[[1],[2],[3],[4]],stats:[[1],[2],[3],[4],[5],[6]],math:[[0],[1],[2],[3],[4],[5]],acc:[[3],[4],[7,8],[9,10],[12,13]]};
+/* نطاق مثبّت لمادة أُعلنت مواضيعها: ضع أرقام المواضيع (من 0) */
+const SCOPE0={};
+
 /* الإعدادات: مواعيد وأهداف */
 function cfg(){return store.get('cfg')||{}}
 function examOf(s){const c=cfg()[s.id];return (c&&c.exam)||s.exam||''}
@@ -357,6 +491,7 @@ function daysLeft(s){const e=examOf(s);if(!e)return null;const [y,m,d]=e.split('
 function daysTxt(n){if(n===0)return'اليوم';if(n===1)return'غداً';if(n===2)return'بعد يومين';if(n<=10)return'بعد '+ar(n)+' أيام';return'بعد '+ar(n)+' يوماً'}
 function shortDays(n){if(n===0)return'اليوم';if(n===1)return'غداً';if(n===2)return'يومان';return ar(n)+(n<=10?' أيام':' يوماً')}
 function fmtDate(e){const [y,m,d]=e.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('ar-SA-u-ca-gregory-nu-arab',{weekday:'long',day:'numeric',month:'long'})}
+function dayLabel(ts){return new Date(ts).toLocaleDateString('ar-SA-u-ca-gregory-nu-arab',{weekday:'long',day:'numeric',month:'numeric'})}
 function nearest(){let b=null;SUBJ.forEach(s=>{const n=daysLeft(s);if(n!==null&&n>=0&&(!b||n<b.n))b={s,n}});return b}
 
 /* سجل المذاكرة */
@@ -366,18 +501,70 @@ function weekMin(id){const w=weekStart();return log().filter(x=>x.s===id&&x.t>=w
 function dayMins(id){const w=weekStart(),out=[0,0,0,0,0,0,0];log().forEach(x=>{if(x.s===id&&x.t>=w){const i=Math.floor((dayStart(x.t)-w)/DAY);if(i>=0&&i<7)out[i]+=x.m}});return out}
 function hm(min){min=Math.round(min);const h=Math.floor(min/60),m=min%60;if(!h)return ar(m)+' د';return ar(h)+' س'+(m?' '+ar(m)+' د':'')}
 
+/* النطاق والإتقان */
+function scopeOf(id){const sc=(store.get('scope')||{})[id];const n=TOP[id].length;
+ if(Array.isArray(sc)&&sc.length===n)return sc;
+ if(SCOPE0[id])return TOP[id].map((_,i)=>SCOPE0[id].includes(i));
+ return TOP[id].map(()=>true)}
+function setScope(id,arr){const a=store.get('scope')||{};a[id]=arr;store.set('scope',a)}
+function inScope(id){return scopeOf(id).map((v,i)=>v?i:-1).filter(i=>i>=0)}
+function mastOf(id){return (store.get('mast')||{})[id]||{}}
+function rate(id,t,r){const a=store.get('mast')||{};a[id]=a[id]||{};const cur_=a[id][t];
+ if(cur_&&cur_.r===r&&cur_.ts>=dayStart(Date.now()))delete a[id][t];else a[id][t]={r,ts:Date.now()};store.set('mast',a)}
+const RL=['','ضعيف','متوسط','متقن'];
+function mastPct(id){const sc=inScope(id);if(!sc.length)return 0;const m=mastOf(id);
+ return Math.round(sc.reduce((a,t)=>a+(m[t]?[0,0,.5,1][m[t].r]:0),0)/sc.length*100)}
+function mastCounts(id){const m=mastOf(id),c=[0,0,0,0];inScope(id).forEach(t=>c[m[t]?m[t].r:0]++);return c}
+
+/* خطة المراجعة: لم يُقيَّم أولاً بترتيب المقرر، ثم الضعيف، ثم المتوسط */
+function remaining(id){const m=mastOf(id),sc=inScope(id);
+ const r0=sc.filter(t=>!m[t]),r1=sc.filter(t=>m[t]&&m[t].r===1),r2=sc.filter(t=>m[t]&&m[t].r===2);return r0.concat(r1,r2)}
+function spread(R,sd,from){const out=[],per=Math.max(1,Math.ceil(R.length/Math.max(1,sd)));
+ for(let i=0;i<sd;i++){const tp=R.slice(i*per,(i+1)*per);out.push({ts:from+i*DAY,kind:tp.length?'study':'free',tp})}return out}
+function basePlan(s){const n=daysLeft(s);if(n===null||n<0)return null;
+ const today=dayStart(Date.now());let days=[];
+ if(n>=2)days=spread(remaining(s.id),n-1,today);
+ if(n>=1)days.push({ts:today+(n-1)*DAY,kind:'review',tp:[]});
+ days.push({ts:today+n*DAY,kind:'exam',tp:[]});
+ return {n,days}}
+/* الخطة المعروضة: مهام اليوم مثبّتة، والباقي يتوزع على الأيام التالية */
+function planFor(s){const b=basePlan(s);if(!b)return null;const t=todayOf(s);
+ if(b.n<2||!t)return b;const today=dayStart(Date.now());
+ const rest=remaining(s.id).filter(i=>!t.tp.includes(i));
+ const days=[{ts:today,kind:t.kind,tp:t.tp}].concat(b.n>2?spread(rest,b.n-2,today+DAY):[]);
+ if(b.n===2&&rest.length)days[0]={ts:today,kind:'study',tp:t.tp.concat(rest.filter(i=>!t.tp.includes(i)))};
+ days.push({ts:today+(b.n-1)*DAY,kind:'review',tp:[]},{ts:today+b.n*DAY,kind:'exam',tp:[]});
+ return {n:b.n,days}}
+/* مهام اليوم تُثبَّت طوال اليوم حتى لا تتبدل أثناء التقييم */
+function todayOf(s){const p=basePlan(s);if(!p)return null;const d0=dayStart(Date.now());
+ const key=examOf(s)+'|'+scopeOf(s.id).map(v=>v?1:0).join('');
+ const all=store.get('today')||{};let t=all[s.id];
+ if(!t||t.d!==d0||t.k!==key){t={d:d0,k:key,kind:p.days[0].kind,tp:p.days[0].tp};all[s.id]=t;store.set('today',all)}
+ return {n:p.n,kind:t.kind,tp:t.tp}}
+function doneToday(id,t){const m=mastOf(id)[t];return !!(m&&m.ts>=dayStart(Date.now()))}
+
+/* دفتر الأخطاء والاختبارات التجريبية */
+function mistOf(id){return (store.get('mist')||{})[id]||[]}
+function setMist(id,arr){const a=store.get('mist')||{};a[id]=arr.slice(-300);store.set('mist',a)}
+function mocksOf(id){return (store.get('mocks')||{})[id]||[]}
+const BANK={};
+function bank(id){if(BANK[id])return Promise.resolve(BANK[id]);
+ return fetch('bank/'+id+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>(BANK[id]=j))}
+
 /* صيغ */
 function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function fx(t){if(t[0]==='*')return '<span class="fx ar">'+esc(t.slice(1))+'</span>';
  return '<span class="fx">'+esc(t).replace(/\[([^\[\]|]+)\|([^\[\]]+)\]/g,'<span class="fr"><span>$1</span><span>$2</span></span>')+'</span>'}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 
 /* الرف */
 function drawShelf(){
- const nr=nearest(),open=store.get('last');
+ const nr=nearest();
  $('books').innerHTML=SUBJ.map(s=>{const n=daysLeft(s);const p=Math.min(1,weekMin(s.id)/(goalOf(s)*60));
   const due=n!==null&&n>=0?`<span class="due${nr&&nr.s===s?' near':''}${n===0?' today':''}">${shortDays(n)}</span>`:'';
+  const anyR=Object.keys(mastOf(s.id)).length;
   return `<button class="book" id="b-${s.id}" data-id="${s.id}" aria-pressed="${cur===s.id}" aria-label="${s.full}" style="--c:${s.c};height:${s.h}%">${due}
-  <span class="sym">${s.sym}</span><span class="band1"></span><span class="nm"><span>${s.name}</span></span><span class="band2"></span><span class="n">${ar(s.apps.length)}</span>
+  <span class="sym">${s.sym}</span><span class="band1"></span><span class="nm"><span>${s.name}</span></span><span class="band2"></span><span class="n" title="${anyR?'نسبة الإتقان':'عدد التطبيقات'}">${anyR?ar(mastPct(s.id))+'٪':ar(s.apps.length)}</span>
   <span class="meter" title="مذاكرة الأسبوع"><i style="height:${Math.round(p*100)}%"></i></span></button>`}).join('')
   +'<button class="ghost" id="add" aria-label="إضافة مادة جديدة">+</button>';
 }
@@ -392,8 +579,25 @@ function drawMeta(){
 const hr=new Date().getHours();
 $('hi').textContent=(hr<12?'صباح الخير':'مساء الخير')+' يا علي، اختر مجلّداً من الرف.';
 
+/* مهام اليوم */
+function rateChips(id,t,small){const m=mastOf(id)[t],r=m?m.r:0;
+ return `<span class="rates${small?' sm':''}" role="group" aria-label="تقييم ${esc(TOP[id][t])}">${[1,2,3].map(k=>`<button class="rt r${k}" data-rate="${id}:${t}:${k}" aria-pressed="${r===k}">${RL[k]}</button>`).join('')}</span>`}
+function drawToday(){
+ const list=SUBJ.map(s=>({s,t:todayOf(s)})).filter(x=>x.t).sort((a,b)=>a.t.n-b.t.n);
+ if(!list.length){$('today').innerHTML=`<div class="tday empty"><div><h2>خطة المراجعة اليومية</h2><p>حدّد مواعيد اختباراتك، فتوزَّع مواضيع كل مادة على الأيام الباقية وتظهر مهامك هنا كل يوم.</p></div><button class="pb" style="background:#1d4e5f" data-setall>حدّد المواعيد</button></div>`;return}
+ let tot=0,done=0;
+ const cards=list.map(({s,t})=>{let body='';
+  if(t.kind==='study'){body=t.tp.map(i=>{const d=doneToday(s.id,i);tot++;if(d)done++;
+    return `<div class="trow${d?' done':''}"><span class="tt"><i class="ck" aria-hidden="true">${d?'✓':''}</i>${UNIT[s.id]} ${ar(i+1)}: ${TOP[s.id][i]}</span>${rateChips(s.id,i,1)}</div>`}).join('')}
+  else if(t.kind==='free')body=`<div class="trow"><span class="tt">كل مواضيع النطاق متقنة. خذ اختباراً تجريبياً وراجع أخطاءك.</span></div>`;
+  else if(t.kind==='review')body=`<div class="trow"><span class="tt">يوم المراجعة الشاملة: ورقة القوانين، ثم دفتر الأخطاء، ثم اختبار تجريبي.</span></div>`;
+  else body=`<div class="trow"><span class="tt">اليوم الاختبار. راجع ورقة القوانين بهدوء، بالتوفيق يا علي.</span></div>`;
+  return `<div class="tcard2" style="--c:${s.c}"><div class="th"><b>${s.name}</b><span>${t.n===0?'الاختبار اليوم':'الاختبار '+daysTxt(t.n)}</span><button class="lnk" data-go="${s.id}">الخطة</button></div>${body}</div>`}).join('');
+ $('today').innerHTML=`<div class="tday"><div class="tdh"><h2>مهام اليوم</h2>${tot?`<span>${ar(done)} من ${ar(tot)} · قيّم الموضوع بعد مذاكرته</span>`:''}</div><div class="tgrid">${cards}</div></div>`;
+}
+
 /* المؤقت */
-let T=store.get('timer'),actx=null,cur=null,durSel=store.get('dur')||25;
+let T=store.get('timer'),actx=null,cur=null,durSel=store.get('dur')||25,tab='apps',showAllSheet=false,showArch=false,mockN=30;
 function elapsed(){if(!T)return 0;return T.acc+(T.paused?0:Date.now()-T.start)}
 function saveT(){store.set('timer',T)}
 function startT(id){
@@ -406,16 +610,16 @@ function startT(id){
 function pauseT(){if(!T||T.paused)return;T.acc=elapsed();T.paused=true;saveT();refresh()}
 function stopT(silent,done){if(!T)return;const m=Math.min(elapsed(),T.d)/6e4;if(m>=1){const L=log();L.push({s:T.s,m:Math.round(m*10)/10,t:Date.now()});store.set('log',L.slice(-600))}
  const sid=T.s;T=null;store.set('timer',null);if(done)ding(sid);if(!silent)refresh()}
-function ding(sid){try{if(!actx)return;[0,.35,.7].forEach(o=>{const g=actx.createGain(),os=actx.createOscillator();os.frequency.value=880;os.connect(g);g.connect(actx.destination);const t=actx.currentTime+o;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.3);os.start(t);os.stop(t+.32)})}catch(e){}
- const s=byId(sid);showDone(s)}
-function showDone(s){$('modal').innerHTML=`<div class="ov" id="ov"><div class="dlg" role="dialog" aria-modal="true" style="--c:${s.c}"><h2>أحسنت يا علي</h2><p>انتهت جلسة ${s.name}. سجّلتها في مذاكرة هذا الأسبوع.</p><div class="act"><button class="pb" style="background:${s.c}" data-close>تمام</button></div></div></div>`}
+function beep(){try{if(!actx)return;[0,.35,.7].forEach(o=>{const g=actx.createGain(),os=actx.createOscillator();os.frequency.value=880;os.connect(g);g.connect(actx.destination);const t=actx.currentTime+o;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.3);os.start(t);os.stop(t+.32)})}catch(e){}}
+function ding(sid){beep();const s=byId(sid);showDone(s)}
+function showDone(s){$('modal').innerHTML=`<div class="ov" id="ov"><div class="dlg" role="dialog" aria-modal="true" style="--c:${s.c}"><h2>أحسنت يا علي</h2><p>انتهت جلسة ${s.name}. سجّلتها في مذاكرة هذا الأسبوع، ولا تنسَ تقييم الموضوع اللي ذاكرته.</p><div class="act"><button class="pb" style="background:${s.c}" data-close>تمام</button></div></div></div>`}
 function mmss(ms){ms=Math.max(0,ms);const s=Math.ceil(ms/1000),m=Math.floor(s/60);return String(m).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
 function tick(){
  if(T&&elapsed()>=T.d){stopT(false,true);return}
  const r=T?T.d-elapsed():durSel*6e4;
- const cl=$('clk');if(cl){const s=byId(cur);const mine=T&&T.s===cur;cl.textContent=mmss(mine?r:durSel*6e4);
+ const cl=$('clk');if(cl){const mine=T&&T.s===cur;cl.textContent=mmss(mine?r:durSel*6e4);
   const arc=$('arc');if(arc){const f=mine?1-r/T.d:0;arc.style.strokeDashoffset=String(301.6*(1-f))}}
- drawPill();
+ drawPill();examTick();
 }
 function drawPill(){
  if(!T){$('pill').innerHTML='';return}
@@ -429,19 +633,12 @@ function fmtSeen(ts){if(!ts)return'لم تفتحه من هنا بعد';const d=(
  if(d<1)return'فُتح للتو';if(d<60)return'آخر فتح قبل '+ar(Math.round(d))+' دقيقة';if(d<1440)return'آخر فتح قبل '+ar(Math.round(d/60))+' ساعة';
  const days=Math.round(d/1440);return days===1?'آخر فتح أمس':'آخر فتح قبل '+ar(days)+' أيام'}
 const DN=['أحد','إثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
-function drawDrawer(){
- const s=byId(cur);
- if(cur==='new'){$('drawer').innerHTML=`<div class="drawer" style="--c:var(--gold)"><div class="dh"><div><h2>مكان لمادة جديدة</h2>
-  <p>الرف جاهز لأي مادة تضيفها. أرسل لي اسم المادة وروابط تطبيقاتها، وأضيف لها مجلّداً بلونها ورمزها وورقة قوانينها، وتبقى بقية المواد كما هي.</p></div></div></div>`;$('hint').hidden=true;return}
- if(!s){$('drawer').innerHTML='';$('hint').hidden=false;return}
- const seen=store.get('seen')||{},n=daysLeft(s),e=examOf(s);
- const examHtml=e?`<span class="exam">الاختبار: ${fmtDate(e)} · ${n>=0?daysTxt(n):'انتهى'} <button data-set>تعديل</button></span>`:`<span class="exam"><button data-set>حدّد موعد الاختبار</button></span>`;
+const TABS=[['apps','التطبيقات'],['plan','النطاق والخطة'],['sheet','القوانين'],['mist','أخطائي'],['mock','اختبار تجريبي']];
+function tabApps(s){
+ const seen=store.get('seen')||{};
  const wm=weekMin(s.id),goal=goalOf(s),dm=dayMins(s.id),mx=Math.max(30,...dm),today=new Date().getDay();
  const mine=T&&T.s===s.id,running=mine&&!T.paused;
- $('drawer').innerHTML=`<div class="drawer" style="--c:${s.c}">
- <div class="dh"><div><h2>${s.full}</h2><p>${s.about}</p></div>${examHtml}</div>
- <h3 class="sec">التطبيقات</h3>
- <div class="apps">${s.apps.map(a=>`<a class="app" href="${U+a.u}" data-u="${a.u}">
+ return `<div class="apps">${s.apps.map(a=>`<a class="app" href="${U+a.u}" data-u="${a.u}">
   <span class="ic">${IC[a.i]}</span><span><h4>${a.t}<span class="kind">${a.k}</span></h4><p>${a.d}</p><span class="last">${fmtSeen(seen[a.u])}</span></span><span class="go">←</span></a>`).join('')}</div>
  <h3 class="sec">جلسة مذاكرة</h3>
  <div class="study">
@@ -456,25 +653,154 @@ function drawDrawer(){
    <div class="wbig">${wm?hm(wm):'٠ د'}</div><div style="font-size:14px;color:var(--cmut)">من هدف ${ar(goal)} ساعات</div>
    <div class="wbar"><i style="width:${Math.min(100,Math.round(wm/(goal*60)*100))}%"></i></div>
    <div class="days">${dm.map((m,i)=>`<div class="${i===today?'today':''}"><i style="height:${Math.round(m/mx*100)}%"></i>${DN[i]}</div>`).join('')}</div></div>
- </div>
- <details class="sheet"><summary>ورقة القوانين السريعة</summary>
-  ${s.sheet.map(g=>`<div class="grp"><h5>${g[0]}</h5><div class="fl">${g[1].map(f=>`<div class="fi"><b>${f[0]}</b>${fx(f[1])}</div>`).join('')}</div></div>`).join('')}
-  <p class="src">مأخوذة من تطبيقات المادة نفسها، بنفس رموز مقررك.</p></details>
+ </div>`}
+function tabPlan(s){
+ const sc=scopeOf(s.id),m=mastOf(s.id),pct=mastPct(s.id),c=mastCounts(s.id),p=planFor(s);
+ const rows=TOP[s.id].map((t,i)=>`<div class="srow${sc[i]?'':' off'}"><label><input type="checkbox" data-scope="${i}" ${sc[i]?'checked':''}><span>${UNIT[s.id]} ${ar(i+1)}: ${t}</span></label>${sc[i]?rateChips(s.id,i):'<span class="out">خارج الاختبار</span>'}</div>`).join('');
+ let plan='';
+ if(!p)plan=`<p class="tnote">حدّد موعد اختبار ${s.name} لتظهر خطتك يوماً بيوم. <button class="lnk" data-set>حدّد الموعد</button></p>`;
+ else plan=`<ol class="tl">${p.days.map((d,k)=>{const lab=k===0?'اليوم':dayLabel(d.ts);
+   const what=d.kind==='study'?d.tp.map(i=>`<span class="tp ${m[i]?'k'+m[i].r:''}">${TOP[s.id][i]}</span>`).join(''):d.kind==='free'?'<span class="tp">مراجعة حرة واختبار تجريبي</span>':d.kind==='review'?'<span class="tp rv">مراجعة شاملة: القوانين، الأخطاء، اختبار تجريبي</span>':'<span class="tp ex">يوم الاختبار</span>';
+   return `<li class="${k===0?'now':''}"><b>${lab}</b><div>${what}</div></li>`}).join('')}</ol>
+  <p class="tnote">الخطة تتجدد تلقائياً: الموضوع المتقن يخرج منها، والضعيف يرجع لك، وإذا فاتك يوم تتوزع المواضيع الباقية على ما تبقّى.</p>`;
+ return `<div class="mast"><div class="mbig">${ar(pct)}٪<small>إتقان النطاق</small></div><div class="mbar">${[3,2,1,0].map(k=>c[k]?`<i class="k${k}" style="flex:${c[k]}" title="${k?RL[k]:'لم يُقيَّم'}"></i>`:'').join('')}</div>
+  <div class="mleg">${[3,2,1,0].map(k=>`<span><i class="k${k}"></i>${k?RL[k]:'لم يُقيَّم'} ${ar(c[k])}</span>`).join('')}</div></div>
+ <h3 class="sec">نطاق الاختبار <span class="mini"><button class="lnk" data-scopeall="1">الكل</button> · <button class="lnk" data-scopeall="0">لا شيء</button></span></h3>
+ <p class="tnote">إذا حُدّدت مواضيع معينة للاختبار علّم عليها فقط، فتتبعها الخطة وورقة القوانين والاختبار التجريبي. وبعد مذاكرة أي موضوع قيّم نفسك فيه.</p>
+ <div class="scope">${rows}</div>
+ <h3 class="sec">الخطة يوماً بيوم</h3>${plan}`}
+function tabSheet(s){
+ const sc=scopeOf(s.id),map=SHEETTOP[s.id]||[];
+ const groups=s.sheet.map((g,k)=>({g,on:!map[k]||map[k].some(t=>sc[t])}));
+ const hidden=groups.filter(x=>!x.on).length;
+ return `<div class="sheetin">${groups.filter(x=>x.on||showAllSheet).map(({g,on})=>`<div class="grp${on?'':' dim'}"><h5>${g[0]}${on?'':' · خارج النطاق'}</h5><div class="fl">${g[1].map(f=>`<div class="fi"><b>${f[0]}</b>${fx(f[1])}</div>`).join('')}</div></div>`).join('')||'<p class="tnote">لا توجد قوانين ضمن النطاق المحدد.</p>'}
+  ${hidden?`<p class="tnote">${ar(hidden)} مجموعة خارج نطاق الاختبار. <button class="lnk" data-sheetall>${showAllSheet?'إخفاؤها':'عرضها'}</button></p>`:''}
+  <p class="src">مأخوذة من تطبيقات المادة نفسها، بنفس رموز مقررك.</p></div>`}
+function mistCard(s,x,k){
+ const B=BANK[s.id];let body='';
+ if(x.k==='auto'){const q=B&&B.q[x.qi];
+  body=q?`<div class="qz mq">${q.q}</div><div class="ans"><span class="bad">إجابتك: ${x.pick>=0?q.o[x.pick]:'لم تُجب'}</span><span class="good">الصحيح: ${q.o[q.a]}</span></div>${q.e?`<p class="why">${q.e}</p>`:''}`:'<p class="tnote">جارٍ تحميل السؤال…</p>'}
+ else body=`<div class="mq">${esc(x.q)}</div>${x.note?`<p class="why">${esc(x.note)}</p>`:''}`;
+ return `<div class="mcard${x.done?' arch':''}"><div class="mh"><span class="tp">${x.t>=0?TOP[s.id][x.t]:'عام'}</span><span>${x.k==='auto'?'من اختبار تجريبي · ':''}${new Date(x.ts).toLocaleDateString('ar-SA-u-ca-gregory-nu-arab',{day:'numeric',month:'numeric'})}</span></div>${body}
+  <div class="act">${x.done?`<button class="pb alt" data-mist="undo:${k}">أرجعه للمراجعة</button>`:`<button class="pb" data-mist="done:${k}">فهمته</button>`}<button class="pb alt" data-mist="del:${k}">حذف</button></div></div>`}
+function tabMist(s){
+ const L=mistOf(s.id).map((x,k)=>({x,k})),open_=L.filter(o=>!o.x.done).reverse(),arch=L.filter(o=>o.x.done).reverse();
+ if(L.some(o=>o.x.k==='auto')&&!BANK[s.id])bank(s.id).then(()=>{if(cur===s.id&&tab==='mist')drawDrawer()}).catch(()=>{});
+ return `<details class="addm"><summary>إضافة خطأ جديد</summary><form id="mistF">
+  <label>الموضوع<select id="mt">${inScope(s.id).map(i=>`<option value="${i}">${UNIT[s.id]} ${ar(i+1)}: ${TOP[s.id][i]}</option>`).join('')}<option value="-1">عام</option></select></label>
+  <label>السؤال أو الفكرة اللي غلطت فيها<textarea id="mq" rows="2" required></textarea></label>
+  <label>وش كان خطئي وما الصحيح<textarea id="mn" rows="2"></textarea></label>
+  <button class="pb" type="submit">حفظ في الدفتر</button></form></details>
+ <h3 class="sec">للمراجعة (${ar(open_.length)})</h3>
+ ${open_.length?open_.map(o=>mistCard(s,o.x,o.k)).join(''):'<p class="tnote">ما فيه أخطاء مسجلة. أخطاء الاختبار التجريبي تنضاف هنا تلقائياً، وتقدر تضيف أي خطأ من تطبيقات المادة بنفسك.</p>'}
+ ${arch.length?`<p class="tnote"><button class="lnk" data-arch>${showArch?'إخفاء':'عرض'} ما فهمته (${ar(arch.length)})</button></p>${showArch?arch.map(o=>mistCard(s,o.x,o.k)).join(''):''}`:''}`}
+function tabMock(s){
+ const sc=inScope(s.id),run=store.get('run'),hist=mocksOf(s.id).slice(-6).reverse();
+ const B=BANK[s.id];if(!B)bank(s.id).then(()=>{if(cur===s.id&&tab==='mock')drawDrawer()}).catch(()=>{});
+ const pool=B?B.q.filter(q=>sc.includes(q.t)).length:null;
+ const opts=[20,30,40].filter(n=>pool===null||n<=pool||n===20);
+ const n=Math.min(mockN,pool||mockN);
+ return `${run&&run.s===s.id?`<div class="resume"><span>عندك اختبار تجريبي لم يكتمل (${ar(run.ans.filter(a=>a>=0).length)} من ${ar(run.qs.length)}).</span><button class="pb" data-mock="resume">أكمل</button></div>`:''}
+ <div class="mockc"><p>أسئلة عشوائية من مواضيع النطاق فقط (${ar(sc.length)} ${sc.length>2?'مواضيع':'موضوع'})، بوقت محدد مثل الاختبار الحقيقي. لا يظهر التصحيح إلا بعد التسليم، وأخطاؤك تنضاف لدفترك.</p>
+  ${pool===null?'<p class="tnote">جارٍ تحميل بنك الأسئلة…</p>':!pool?'<p class="tnote">لا توجد أسئلة ضمن النطاق المحدد.</p>':`
+  <div class="durs">${opts.map(k=>`<button class="chipb" data-mockn="${k}" aria-pressed="${mockN===k}">${ar(Math.min(k,pool))} سؤالاً</button>`).join('')}</div>
+  <p class="tnote">الوقت: ${ar(Math.round(n*1.5))} دقيقة · في البنك ${ar(pool)} سؤالاً ضمن النطاق</p>
+  <button class="pb" data-mock="start">ابدأ الاختبار</button>`}</div>
+ ${hist.length?`<h3 class="sec">نتائجك السابقة</h3><div class="hist">${hist.map(h=>`<div><span>${new Date(h.ts).toLocaleDateString('ar-SA-u-ca-gregory-nu-arab',{day:'numeric',month:'numeric'})}</span><span class="hb"><i style="width:${h.p}%"></i></span><b>${ar(h.p)}٪</b><small>${ar(h.c)}/${ar(h.n)}</small></div>`).join('')}</div>`:''}`}
+function drawDrawer(){
+ const s=byId(cur);
+ if(cur==='new'){$('drawer').innerHTML=`<div class="drawer" style="--c:var(--gold)"><div class="dh"><div><h2>مكان لمادة جديدة</h2>
+  <p>الرف جاهز لأي مادة تضيفها. أرسل لي اسم المادة وروابط تطبيقاتها، وأضيف لها مجلّداً بلونها ورمزها وورقة قوانينها، وتبقى بقية المواد كما هي.</p></div></div></div>`;$('hint').hidden=true;return}
+ if(!s){$('drawer').innerHTML='';$('hint').hidden=false;return}
+ const n=daysLeft(s),e=examOf(s);
+ const examHtml=e?`<span class="exam">الاختبار: ${fmtDate(e)} · ${n>=0?daysTxt(n):'انتهى'} <button data-set>تعديل</button></span>`:`<span class="exam"><button data-set>حدّد موعد الاختبار</button></span>`;
+ const body={apps:tabApps,plan:tabPlan,sheet:tabSheet,mist:tabMist,mock:tabMock}[tab](s);
+ const openM=mistOf(s.id).filter(x=>!x.done).length;
+ $('drawer').innerHTML=`<div class="drawer" style="--c:${s.c}">
+ <div class="dh"><div><h2>${s.full}</h2><p>${s.about}</p></div>${examHtml}</div>
+ <div class="tabs" role="tablist">${TABS.map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${tab===k}">${l}${k==='mist'&&openM?` <i class="cnt">${ar(openM)}</i>`:''}${k==='plan'&&Object.keys(mastOf(s.id)).length?` <i class="cnt">${ar(mastPct(s.id))}٪</i>`:''}</button>`).join('')}</div>
+ <div class="tabb">${body}</div>
  </div>`;
- $('hint').hidden=true;tick();
+ $('hint').hidden=true;
+ const f=$('mistF');if(f)f.addEventListener('submit',ev=>{ev.preventDefault();const q=$('mq').value.trim();if(!q)return;
+  const L=mistOf(s.id);L.push({k:'man',t:+$('mt').value,q,note:$('mn').value.trim(),ts:Date.now()});setMist(s.id,L);drawDrawer()});
+ tick();
 }
-function refresh(){drawShelf();drawMeta();if(cur)drawDrawer();drawPill()}
-function open(id){
- cur=id||null;store.set('last',cur==='new'?null:cur);
+function refresh(){drawShelf();drawMeta();drawToday();if(cur)drawDrawer();drawPill()}
+function open(id,tb){
+ cur=id||null;if(tb)tab=tb;store.set('last',cur==='new'?null:cur);
  if(cur&&cur!=='new'){if(location.hash!=='#'+cur)history.replaceState(null,'','#'+cur)}else if(location.hash)history.replaceState(null,'',location.pathname);
  drawShelf();drawDrawer();
 }
 
+/* الاختبار التجريبي */
+let RUN=null,examEl=null;
+function startMock(s){const B=BANK[s.id];if(!B)return;const sc=inScope(s.id);
+ const byT={};B.q.forEach((q,i)=>{if(sc.includes(q.t))(byT[q.t]=byT[q.t]||[]).push(i)});
+ const ts=Object.keys(byT).map(Number),total=ts.reduce((a,t)=>a+byT[t].length,0),n=Math.min(mockN,total);
+ let pick=[];ts.forEach(t=>{const k=Math.max(1,Math.round(n*byT[t].length/total));pick=pick.concat(shuffle(byT[t]).slice(0,k))});
+ pick=shuffle(pick);if(pick.length>n)pick=pick.slice(0,n);
+ if(pick.length<n){const rest=shuffle(ts.flatMap(t=>byT[t]).filter(i=>!pick.includes(i)));pick=pick.concat(rest.slice(0,n-pick.length))}
+ RUN={s:s.id,qs:pick,ans:pick.map(()=>-1),flag:pick.map(()=>0),i:0,start:Date.now(),dur:Math.round(pick.length*1.5)*6e4};
+ store.set('run',RUN);drawExam()}
+function resumeMock(){RUN=store.get('run');if(!RUN)return;bank(RUN.s).then(()=>drawExam())}
+function runLeft(){return RUN?RUN.dur-(Date.now()-RUN.start):0}
+function drawExam(){
+ if(!RUN){if(examEl){examEl.remove();examEl=null;document.body.style.overflow=''}return}
+ const s=byId(RUN.s),B=BANK[RUN.s],q=B.q[RUN.qs[RUN.i]],a=RUN.ans[RUN.i];
+ if(!examEl){examEl=document.createElement('div');examEl.className='exam-ov';document.body.appendChild(examEl);examEl.addEventListener('click',examClick);document.body.style.overflow='hidden'}
+ const answered=RUN.ans.filter(x=>x>=0).length;
+ examEl.style.setProperty('--c',s.c);
+ examEl.innerHTML=`<div class="exw" role="dialog" aria-modal="true" aria-label="اختبار تجريبي ${s.name}">
+ <div class="exh"><div><b>اختبار تجريبي · ${s.name}</b><span>السؤال ${ar(RUN.i+1)} من ${ar(RUN.qs.length)} · أجبت ${ar(answered)}</span></div><b id="exclk" class="exclk">${mmss(runLeft())}</b><button class="xbtn" data-ex="close" aria-label="حفظ والخروج">✕</button></div>
+ <div class="exp"><i style="width:${Math.round(answered/RUN.qs.length*100)}%"></i></div>
+ <div class="exq"><span class="tp">${TOP[RUN.s][q.t]}</span><div class="qz qq">${q.q}</div>
+  <div class="opts">${q.o.map((o,k)=>`<button class="opt" data-ex="a:${k}" aria-pressed="${a===k}"><i>${'أبجد'[k]||k+1}</i><span class="qz">${o}</span></button>`).join('')}</div></div>
+ <div class="exn"><button class="pb alt" data-ex="prev" ${RUN.i?'':'disabled'}>السابق</button><button class="pb alt${RUN.flag[RUN.i]?' fl':''}" data-ex="flag">${RUN.flag[RUN.i]?'أزل العلامة':'علّم للمراجعة'}</button><button class="pb" data-ex="${RUN.i<RUN.qs.length-1?'next':'submit'}">${RUN.i<RUN.qs.length-1?'التالي':'تسليم'}</button></div>
+ <div class="exg">${RUN.qs.map((_,k)=>`<button data-ex="go:${k}" class="${RUN.ans[k]>=0?'an':''}${RUN.flag[k]?' fl':''}${k===RUN.i?' at':''}" aria-label="السؤال ${k+1}">${ar(k+1)}</button>`).join('')}</div>
+ <div class="exf"><button class="pb" data-ex="submit">تسليم الاختبار</button></div>
+ <div id="exconf"></div></div>`;
+}
+function examTick(){if(!RUN||!examEl)return;const l=runLeft();const c=$('exclk');if(c){c.textContent=mmss(l);c.classList.toggle('low',l<120000)}if(l<=0)finishMock(true)}
+function examClick(e){const b=e.target.closest('[data-ex]');if(!b)return;const [k,v]=b.dataset.ex.split(':');
+ if(k==='done'){const sid=examEl.dataset.s;RUN=null;drawExam();tab='mist';open(sid,'mist');refresh();return}
+ if(!RUN)return;
+ if(k==='a'){RUN.ans[RUN.i]=+v;store.set('run',RUN);drawExam()}
+ else if(k==='next'){RUN.i=Math.min(RUN.qs.length-1,RUN.i+1);drawExam()}
+ else if(k==='prev'){RUN.i=Math.max(0,RUN.i-1);drawExam()}
+ else if(k==='go'){RUN.i=+v;drawExam()}
+ else if(k==='flag'){RUN.flag[RUN.i]=RUN.flag[RUN.i]?0:1;store.set('run',RUN);drawExam()}
+ else if(k==='close'){store.set('run',RUN);RUN=null;drawExam();refresh()}
+ else if(k==='submit'){const left=RUN.ans.filter(x=>x<0).length;
+  if(left){$('exconf').innerHTML=`<div class="conf"><p>باقي ${ar(left)} ${left>2&&left<11?'أسئلة':'سؤال'} بدون إجابة. تسلّم الآن؟</p><div class="act"><button class="pb" data-ex="really">نعم، سلّم</button><button class="pb alt" data-ex="cancel">أكمل الحل</button></div></div>`}
+  else finishMock(false)}
+ else if(k==='really')finishMock(false);
+ else if(k==='cancel')$('exconf').innerHTML='';
+}
+function finishMock(timeout){
+ const r=RUN;if(!r||r.fin)return;r.fin=1;const s=byId(r.s),B=BANK[r.s];examEl.dataset.s=r.s;
+ let c=0;const by={};const wrong=[];
+ r.qs.forEach((qi,k)=>{const q=B.q[qi],ok=r.ans[k]===q.a;by[q.t]=by[q.t]||[0,0];by[q.t][1]++;if(ok){c++;by[q.t][0]++}else wrong.push({k:'auto',t:q.t,qi,pick:r.ans[k],ts:Date.now()})});
+ const p=Math.round(c/r.qs.length*100);
+ const H=store.get('mocks')||{};(H[r.s]=H[r.s]||[]).push({ts:Date.now(),c,n:r.qs.length,p,by});H[r.s]=H[r.s].slice(-30);store.set('mocks',H);
+ const L=mistOf(r.s);const have=new Set(L.filter(x=>x.k==='auto'&&!x.done).map(x=>x.qi));setMist(r.s,L.concat(wrong.filter(w=>!have.has(w.qi))));
+ const weak=[];const A=store.get('mast')||{};A[r.s]=A[r.s]||{};
+ Object.entries(by).forEach(([t,[cc,nn]])=>{if(nn>=2&&cc/nn<.6){const m=A[r.s][t];if(!m||m.r>1){A[r.s][t]={r:1,ts:m?m.ts:0};weak.push(+t)}}});store.set('mast',A);
+ store.set('run',null);beep();
+ examEl.innerHTML=`<div class="exw res" role="dialog" aria-modal="true" aria-label="نتيجة الاختبار">
+ <div class="exh"><div><b>نتيجة الاختبار التجريبي · ${s.name}</b><span>${timeout?'انتهى الوقت وسُلّم تلقائياً':'سلّمت الاختبار'}</span></div></div>
+ <div class="score"><b>${ar(p)}٪</b><span>${ar(c)} صحيحة من ${ar(r.qs.length)}</span></div>
+ <h3 class="sec">حسب الموضوع</h3><div class="hist">${Object.entries(by).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]).map(([t,[cc,nn]])=>{const pp=Math.round(cc/nn*100);return `<div><span>${TOP[r.s][t]}</span><span class="hb"><i style="width:${pp}%;background:${pp<60?'#d9534f':pp<85?'#e0a22b':'#2e9e6b'}"></i></span><b>${ar(pp)}٪</b><small>${ar(cc)}/${ar(nn)}</small></div>`}).join('')}</div>
+ ${weak.length?`<p class="tnote">علّمت هذه المواضيع «ضعيف» لترجع لك في الخطة: ${weak.map(t=>TOP[r.s][t]).join('، ')}.</p>`:''}
+ <p class="tnote">${wrong.length?'أضفت '+ar(wrong.length)+' '+(wrong.length>2&&wrong.length<11?'أخطاء':'خطأ')+' لدفتر أخطائك مع الإجابة الصحيحة وتعليلها.':'ولا خطأ. ممتاز يا علي.'}</p>
+ <div class="exf"><button class="pb" data-ex="done">${wrong.length?'راجع أخطائي':'تم'}</button></div></div>`;
+ RUN=null;
+}
+
 /* نافذة الإعدادات */
 function openSet(){
- const c=cfg();
  $('modal').innerHTML=`<div class="ov" id="ov"><form class="dlg" id="setF" role="dialog" aria-modal="true" aria-labelledby="sth">
- <h2 id="sth">مواعيد الاختبارات والأهداف</h2><p>الموعد يظهر عدّاداً فوق المجلّد، والهدف يملأ مؤشر الكعب على مدار الأسبوع.</p>
+ <h2 id="sth">مواعيد الاختبارات والأهداف</h2><p>الموعد يظهر عدّاداً فوق المجلّد ويبني خطة المراجعة، والهدف يملأ مؤشر الكعب على مدار الأسبوع.</p>
  <div class="hd"><span>المادة</span><span>تاريخ الاختبار</span><span>ساعات/أسبوع</span></div>
  ${SUBJ.map(s=>`<div class="row" style="--c:${s.c}"><label for="d-${s.id}"><i></i>${s.name}</label>
   <input type="date" id="d-${s.id}" value="${examOf(s)}"><input type="number" id="g-${s.id}" min="1" max="40" value="${goalOf(s)}" aria-label="هدف ${s.name} بالساعات"></div>`).join('')}
@@ -484,22 +810,37 @@ function openSet(){
 }
 
 /* الأحداث */
+function onRate(b){const [id,t,r]=b.dataset.rate.split(':');rate(id,+t,+r);refresh()}
 $('books').addEventListener('click',e=>{if(e.target.closest('#add')){open('new');return}const b=e.target.closest('.book');if(b)open(cur===b.dataset.id?null:b.dataset.id)});
 $('books').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;const all=[...$('books').querySelectorAll('button')];const i=all.indexOf(document.activeElement);if(i<0)return;all[(i+(e.key==='ArrowLeft'?1:-1)+all.length)%all.length].focus();e.preventDefault()});
 $('meta').addEventListener('click',e=>{if(e.target.closest('#setBtn'))openSet()});
+$('today').addEventListener('click',e=>{
+ const r=e.target.closest('[data-rate]');if(r){onRate(r);return}
+ if(e.target.closest('[data-setall]')){openSet();return}
+ const g=e.target.closest('[data-go]');if(g){open(g.dataset.go,'plan');$('drawer').scrollIntoView({behavior:'smooth',block:'start'})}});
 $('drawer').addEventListener('click',e=>{
  const a=e.target.closest('.app');if(a){const seen=store.get('seen')||{};seen[a.dataset.u]=Date.now();store.set('seen',seen);const l=a.querySelector('.last');if(l)l.textContent=fmtSeen(Date.now());return}
+ const tb=e.target.closest('[data-tab]');if(tb){tab=tb.dataset.tab;drawDrawer();return}
+ const r=e.target.closest('[data-rate]');if(r){onRate(r);return}
+ const sa=e.target.closest('[data-scopeall]');if(sa){setScope(cur,TOP[cur].map(()=>sa.dataset.scopeall==='1'));refresh();return}
+ if(e.target.closest('[data-sheetall]')){showAllSheet=!showAllSheet;drawDrawer();return}
+ if(e.target.closest('[data-arch]')){showArch=!showArch;drawDrawer();return}
+ const mi=e.target.closest('[data-mist]');if(mi){const [op,k]=mi.dataset.mist.split(':');const L=mistOf(cur);
+  if(op==='done')L[+k].done=1;else if(op==='undo')L[+k].done=0;else if(op==='del')L.splice(+k,1);setMist(cur,L);drawDrawer();return}
+ const mn=e.target.closest('[data-mockn]');if(mn){mockN=+mn.dataset.mockn;drawDrawer();return}
+ const mk=e.target.closest('[data-mock]');if(mk){if(mk.dataset.mock==='start'){const s=byId(cur);bank(cur).then(()=>startMock(s))}else resumeMock();return}
  if(e.target.closest('[data-set]')){openSet();return}
  const d=e.target.closest('[data-dur]');if(d&&!d.disabled){durSel=+d.dataset.dur;store.set('dur',durSel);drawDrawer();return}
  const t=e.target.closest('[data-t]');if(!t)return;
  if(t.dataset.t==='go')startT(cur);else if(t.dataset.t==='pause')pauseT();else if(t.dataset.t==='stop')stopT();
 });
+$('drawer').addEventListener('change',e=>{const c=e.target.closest('[data-scope]');if(!c)return;const sc=scopeOf(cur).slice();sc[+c.dataset.scope]=c.checked;setScope(cur,sc);refresh()});
 $('pill').addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(!t||!T)return;const k=t.dataset.t;
- if(k==='go')startT(T.s);else if(k==='pause')pauseT();else if(k==='stop')stopT();else if(k==='openS'){open(T.s);$('drawer').scrollIntoView({behavior:'smooth'})}});
+ if(k==='go')startT(T.s);else if(k==='pause')pauseT();else if(k==='stop')stopT();else if(k==='openS'){open(T.s,'apps');$('drawer').scrollIntoView({behavior:'smooth'})}});
 $('modal').addEventListener('click',e=>{if(e.target.id==='ov'||e.target.closest('[data-close]'))$('modal').innerHTML=''});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('modal').innerHTML)$('modal').innerHTML=''});
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(byId(h))open(h)});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!RUN)refresh()});
 
 /* التثبيت كتطبيق */
 let canInstall=null;
@@ -508,7 +849,7 @@ window.addEventListener('appinstalled',()=>{canInstall=null;drawMeta()});
 $('meta').addEventListener('click',async e=>{if(!e.target.closest('#instBtn')||!canInstall)return;canInstall.prompt();try{await canInstall.userChoice}catch(x){}canInstall=null;drawMeta()});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 /* البداية */
-drawMeta();
+drawMeta();drawToday();
 const h0=location.hash.slice(1),l0=store.get('last');
 if(byId(h0))open(h0);else if(byId(l0))open(l0);else drawShelf();
 drawPill();setInterval(tick,1000);
