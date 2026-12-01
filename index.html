@@ -847,7 +847,15 @@ let canInstall=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();canInstall=e;drawMeta()});
 window.addEventListener('appinstalled',()=>{canInstall=null;drawMeta()});
 $('meta').addEventListener('click',async e=>{if(!e.target.closest('#instBtn')||!canInstall)return;canInstall.prompt();try{await canInstall.userChoice}catch(x){}canInstall=null;drawMeta()});
-if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+  const hadSW=!!navigator.serviceWorker.controller;let reloaded=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadSW&&!reloaded){reloaded=true;location.reload()}});
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{
+    const chk=()=>reg.update().catch(()=>{});
+    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});
+    setInterval(chk,30*60*1000);
+  }).catch(()=>{});
+}
 /* البداية */
 drawMeta();drawToday();
 const h0=location.hash.slice(1),l0=store.get('last');
