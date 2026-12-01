@@ -374,6 +374,9 @@ td.n,th.n{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
 .dbtn:focus-visible{outline:3px solid var(--c);outline-offset:2px}
 .dnav .cnt{flex:none;color:var(--muted);font-weight:700;font-size:14px;min-width:54px;text-align:center}
 @media(prefers-reduced-motion:reduce){.slide,.sb li,.sfig .fs,.snote{animation:none!important;transition:none!important}}
+.why{background:var(--surface2);border-inline-start:4px solid var(--brand2);border-radius:10px;padding:9px 13px;margin:10px 0;line-height:1.9}
+.why b.k{color:var(--brand2);margin-inline-end:4px}
+.why.warn{background:var(--accent-soft);border-inline-start-color:var(--accent)}.why.warn b.k{color:var(--accent)}
 </style>
 
 <div id="app">
@@ -1013,7 +1016,7 @@ td.n,th.n{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
     window.scrollTo(0, 0);
   }
 
-  fetch('course.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+  fetch('course.json',{cache:'no-cache'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
     C = d; window.addEventListener('hashchange', route); route();
   }).catch(() => { view.innerHTML = '<div class="wrap loading">تعذّر تحميل محتوى المقرر. أعد تحميل الصفحة.</div>'; });
 })();
