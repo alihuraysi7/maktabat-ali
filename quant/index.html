@@ -1,4 +1,5 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.dmode{display:flex;gap:6px;margin:0 0 12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px}
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.dpdf{display:block;text-align:center;margin:-4px 0 12px;padding:9px;border:1px dashed var(--c);border-radius:10px;color:var(--c);font-weight:700;font-size:14px;text-decoration:none;background:var(--surface)}
+.dmode{display:flex;gap:6px;margin:0 0 12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px}
 .dmode button{flex:1;min-height:40px;border:0;border-radius:9px;background:transparent;color:var(--muted);font:inherit;font-weight:700;font-size:14px;cursor:pointer}
 .dmode button[aria-pressed="true"]{background:var(--c);color:#fff}
 .dall .slide{margin-bottom:16px}
@@ -339,7 +340,7 @@ function renderShow(l,el){
   let mode='one'; try{mode=localStorage.getItem('showMode')||'one'}catch(e){}
   const F=x=>x, N=AR;
   const slideHTML=(d,k)=>`<article class="slide"><div class="shead"><span class="skind">${d.k||''}</span>${mode==='all'?`<span class="snum">${N(k+1)} / ${N(sl.length)}</span>`:''}</div><h3>${F(d.t)}</h3><div class="sfig">${(d.fig||'').replace(/class="fs"/g,'class="fs on"')}</div><ol class="sb">${(d.b||[]).map((x,j)=>`<li class="on"><span class="n">${N(j+1)}</span><div>${F(x)}</div></li>`).join('')}</ol>${d.n?`<div class="snote on">${F(d.n)}</div>`:''}</article>`;
-  const bar=()=>`<div class="dmode" role="group" aria-label="طريقة العرض"><button type="button" data-m="one" aria-pressed="${mode==='one'}">شريحة شريحة</button><button type="button" data-m="all" aria-pressed="${mode==='all'}">كل الشرائح بالتمرير</button></div>`;
+  const bar=()=>`<div class="dmode" role="group" aria-label="طريقة العرض"><button type="button" data-m="one" aria-pressed="${mode==='one'}">شريحة شريحة</button><button type="button" data-m="all" aria-pressed="${mode==='all'}">كل الشرائح بالتمرير</button></div><a class="dpdf" href="pdf/${l.id}.pdf" target="_blank" rel="noopener" download="الأساليب الكمية - المحاضرة ${l.no}.pdf" data-name="الأساليب الكمية - المحاضرة ${l.no}">⬇ تنزيل المحاضرة PDF</a>`;
   function draw(){
     let h=bar();
     if(mode==='all'){
@@ -1157,4 +1158,23 @@ tf('تكلفة تخزين الوحدة {{h}} في بعض المسائل تُعط
 window.QM.start();
 </script>
 
+<script>
+document.addEventListener('click',async e=>{
+  const a=e.target.closest&&e.target.closest('a.dpdf'); if(!a)return;
+  if(!(window.claude&&window.claude.use))return;
+  e.preventDefault();
+  const old=a.textContent; a.textContent='جارٍ تجهيز الملف…';
+  try{
+    const dl=await window.claude.use('downloads');
+    if(!dl){a.textContent='التنزيل غير متاح هنا، افتح الرابط من المتصفح';return}
+    const r=await fetch(a.getAttribute('href')); const b=await r.blob();
+    await dl.save({filename:(a.dataset.name||'محاضرة')+'.pdf',data:b});
+    a.textContent=old;
+  }catch(err){
+    const c=err&&err.code;
+    a.textContent=c==='declined'?old:(c==='host_unavailable'?'افتح التطبيق من المتصفح لتنزيل الملف':'تعذّر التنزيل، حاول مرة ثانية');
+    if(c!=='declined')setTimeout(()=>{a.textContent=old},4000);
+  }
+});
+</script>
 </body></html>
