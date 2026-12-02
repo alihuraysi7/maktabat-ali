@@ -1,6 +1,13 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.why{background:var(--surface-2);border-inline-start:4px solid var(--accent);border-radius:10px;padding:9px 13px;margin:10px 0;line-height:1.9}
 .why b.k{color:var(--accent);margin-inline-end:4px}
 .why.warn{background:var(--warn-bg);border-inline-start-color:var(--warn)}.why.warn b.k{color:var(--warn)}
+.dmode{display:flex;gap:6px;margin:0 0 12px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:4px}
+.dmode button{flex:1;min-height:40px;border:0;border-radius:9px;background:transparent;color:var(--muted);font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.dmode button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.dall .slide{margin-bottom:16px}
+.dall+.dnav{position:static;background:none;backdrop-filter:none}
+.shead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.snum{color:var(--muted);font-weight:700;font-size:13px}
 </style></head><body>
 <title>رفيق مبادئ الإحصاء</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -296,38 +303,31 @@ function renderCards(u){
 /* ---------- العرض المرئي ---------- */
 const POS = {}; let curShow = null;
 function renderShow(u){
-  const sl = u.slides, box = $('#show');
-  const st = POS[u.id] || (POS[u.id] = {i:0, s:0});
-  const nb = () => (sl[st.i].b||[]).length;
-  function sync(){
-    box.querySelectorAll('.sb li').forEach((li,k)=>li.classList.toggle('on', k < st.s));
-    box.querySelectorAll('.sfig .fs').forEach(g=>g.classList.toggle('on', +g.dataset.s <= st.s));
-    const n = box.querySelector('.snote'); if (n) n.classList.toggle('on', st.s >= nb());
-    const last = st.i===sl.length-1 && st.s>=nb();
-    $('#nx').textContent = last ? 'إلى البطاقات' : (st.s<nb() ? 'التالي' : 'الشريحة التالية');
-    $('#pv').disabled = st.i===0 && st.s===0;
-  }
+  const sl=u.slides, box=$('#show'); if(!box||!sl)return;
+  const st=POS[u.id]||(POS[u.id]={i:0,s:0});
+  let mode='one'; try{mode=localStorage.getItem('showMode')||'one'}catch(e){}
+  const F=x=>x, N=x=>x;
+  const slideHTML=(d,k)=>`<article class="slide"><div class="shead"><span class="skind">${d.k||''}</span>${mode==='all'?`<span class="snum">${N(k+1)} / ${N(sl.length)}</span>`:''}</div><h3>${F(d.t)}</h3><div class="sfig">${(d.fig||'').replace(/class="fs"/g,'class="fs on"')}</div><ol class="sb">${(d.b||[]).map((x,j)=>`<li class="on"><span class="n">${N(j+1)}</span><div>${F(x)}</div></li>`).join('')}</ol>${d.n?`<div class="tip snote on">${F(d.n)}</div>`:''}</article>`;
+  const bar=()=>`<div class="dmode" role="group" aria-label="طريقة العرض"><button type="button" data-m="one" aria-pressed="${mode==='one'}">شريحة شريحة</button><button type="button" data-m="all" aria-pressed="${mode==='all'}">كل الشرائح بالتمرير</button></div>`;
   function draw(){
-    const d = sl[st.i];
-    box.innerHTML = `<div class="dprog">${sl.map((_,k)=>`<i class="${k<st.i?'done':k===st.i?'cur':''}" data-k="${k}"></i>`).join('')}</div>
-    <article class="slide"><span class="skind">${d.k||''}</span><h3>${d.t}</h3><div class="sfig">${d.fig||''}</div>
-    <ol class="sb">${(d.b||[]).map((x,k)=>`<li><span class="n">${k+1}</span><div>${x}</div></li>`).join('')}</ol>
-    ${d.n?`<div class="tip snote">${d.n}</div>`:''}</article>
-    <div class="dnav"><button class="btn alt" id="pv">السابق</button><span class="cnt">${st.i+1} / ${sl.length}</span><button class="btn" id="nx">التالي</button></div>`;
-    box.querySelectorAll('.dprog i').forEach(i=>i.onclick=()=>{ st.i=+i.dataset.k; st.s=0; draw(); });
-    $('#nx').onclick = next; $('#pv').onclick = prev;
-    sync();
+    let h=bar();
+    if(mode==='all'){
+      h+=`<div class="dall">${sl.map(slideHTML).join('')}</div><div class="dnav"><button class="btn" id="nx">إلى البطاقات</button></div>`;
+    }else{
+      const last=st.i===sl.length-1;
+      h+=`<div class="dprog">${sl.map((_,k)=>`<i class="${k<st.i?'done':k===st.i?'cur':''}" data-k="${k}"></i>`).join('')}</div>`+slideHTML(sl[st.i],st.i)
+        +`<div class="dnav"><button class="btn alt" id="pv" ${st.i===0?'disabled':''}>السابق</button><span class="cnt">${N(st.i+1)} / ${N(sl.length)}</span><button class="btn" id="nx">${last?'إلى البطاقات':'الشريحة التالية'}</button></div>`;
+    }
+    box.innerHTML=h;
+    box.querySelectorAll('.dprog i').forEach(i=>i.onclick=()=>{st.i=+i.dataset.k;draw();top()});
+    const pv=box.querySelector('#pv'); if(pv)pv.onclick=prev;
+    box.querySelector('#nx').onclick=next;
+    box.querySelectorAll('.dmode button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;try{localStorage.setItem('showMode',mode)}catch(e){};draw();top()});
   }
-  function next(){
-    if (st.s < nb()) { st.s++; sync(); }
-    else if (st.i < sl.length-1) { st.i++; st.s=0; draw(); window.scrollTo({top:0}); }
-    else go('unit-'+u.id+'-cards');
-  }
-  function prev(){
-    if (st.s > 0) { st.s--; sync(); }
-    else if (st.i > 0) { st.i--; st.s = nb(); draw(); window.scrollTo({top:0}); }
-  }
-  curShow = {next, prev};
+  function top(){const r=box.getBoundingClientRect();if(r.top<0||r.top>window.innerHeight)window.scrollTo({top:window.scrollY+r.top-70})}
+  function next(){if(mode==='one'&&st.i<sl.length-1){st.i++;draw();top()}else{go('unit-'+u.id+'-cards')}}
+  function prev(){if(mode==='one'&&st.i>0){st.i--;draw();top()}}
+  curShow={next,prev};
   draw();
 }
 document.addEventListener('keydown', e => {
