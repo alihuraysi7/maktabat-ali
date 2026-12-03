@@ -1,5 +1,5 @@
 // مكتبتي الدراسية — يعمل بدون إنترنت بعد أول فتح
-const CACHE='maktabati-v6';
+const CACHE='maktabati-v7';
 const FILES=["./", "acc/course.json", "acc/index.html", "bank/acc.json", "bank/math.json", "bank/quant.json", "bank/stats.json", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "index.html", "manifest.webmanifest", "math-quiz/index.html", "math/index.html", "math/lectures/l1.js", "math/lectures/l2.js", "math/lectures/l3.js", "math/lectures/l4.js", "math/lectures/l5.js", "math/lectures/l6.js", "math/lectures/manifest.json", "quant-quiz/index.html", "quant/index.html", "stats-quiz/index.html", "stats/index.html"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k.startsWith('maktabati')).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

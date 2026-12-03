@@ -377,7 +377,8 @@ td.n,th.n{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
 .why{background:var(--surface2);border-inline-start:4px solid var(--brand2);border-radius:10px;padding:9px 13px;margin:10px 0;line-height:1.9}
 .why b.k{color:var(--brand2);margin-inline-end:4px}
 .why.warn{background:var(--accent-soft);border-inline-start-color:var(--accent)}.why.warn b.k{color:var(--accent)}
-.dpdf{display:block;text-align:center;margin:-4px 0 12px;padding:9px;border:1px dashed var(--brand2);border-radius:10px;color:var(--brand2);font-weight:700;font-size:14px;text-decoration:none;background:var(--surface2)}
+.dpdfs{display:flex;gap:8px;margin:-4px 0 12px}.dpdf small{display:block;font-weight:500;font-size:11.5px;opacity:.8}
+.dpdf{flex:1;display:block;text-align:center;padding:9px;border:1px dashed var(--brand2);border-radius:10px;color:var(--brand2);font-weight:700;font-size:14px;text-decoration:none;background:var(--surface2)}
 .dmode{display:flex;gap:6px;margin:0 0 12px;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:4px}
 .dmode button{flex:1;min-height:40px;border:0;border-radius:9px;background:transparent;color:var(--muted);font:inherit;font-weight:700;font-size:14px;cursor:pointer}
 .dmode button[aria-pressed="true"]{background:var(--brand2);color:#fff}
@@ -656,7 +657,7 @@ function renderShow(lc, n){
   let mode='one'; try{mode=localStorage.getItem('showMode')||'one'}catch(e){}
   const F=x=>x, N=AR;
   const slideHTML=(d,k)=>`<article class="slide"><div class="shead"><span class="skind">${d.k||''}</span>${mode==='all'?`<span class="snum">${N(k+1)} / ${N(sl.length)}</span>`:''}</div><h3>${F(d.t)}</h3><div class="sfig">${(d.fig||'').replace(/class="fs"/g,'class="fs on"')}</div><ol class="sb">${(d.b||[]).map((x,j)=>`<li class="on"><span class="n">${N(j+1)}</span><div>${F(x)}</div></li>`).join('')}</ol>${d.n?`<div class="snote on">${F(d.n)}</div>`:''}</article>`;
-  const bar=()=>`<div class="dmode" role="group" aria-label="طريقة العرض"><button type="button" data-m="one" aria-pressed="${mode==='one'}">شريحة شريحة</button><button type="button" data-m="all" aria-pressed="${mode==='all'}">كل الشرائح بالتمرير</button></div><a class="dpdf" href="pdf/${n}.pdf" target="_blank" rel="noopener" download="المحاسبة - المحاضرة ${n}.pdf" data-name="المحاسبة - المحاضرة ${n}">⬇ تنزيل المحاضرة PDF</a>`;
+  const bar=()=>`<div class="dmode" role="group" aria-label="طريقة العرض"><button type="button" data-m="one" aria-pressed="${mode==='one'}">شريحة شريحة</button><button type="button" data-m="all" aria-pressed="${mode==='all'}">كل الشرائح بالتمرير</button></div><div class="dpdfs"><a class="dpdf" href="pdf/${n}.pdf" target="_blank" rel="noopener" download="المحاسبة - المحاضرة ${n} (مذكرة).pdf" data-name="المحاسبة - المحاضرة ${n} (مذكرة)">⬇ مذكرة PDF<small>للطباعة والمراجعة</small></a><a class="dpdf" href="pdf/${n}-slides.pdf" target="_blank" rel="noopener" download="المحاسبة - المحاضرة ${n} (شرائح).pdf" data-name="المحاسبة - المحاضرة ${n} (شرائح)">⬇ شرائح PDF<small>صفحة لكل شريحة</small></a></div>`;
   function draw(){
     let h=bar();
     if(mode==='all'){
