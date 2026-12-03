@@ -3,6 +3,9 @@
 .why.warn{background:var(--warn-bg);border-inline-start-color:var(--warn)}.why.warn b.k{color:var(--warn)}
 .dpdfs{display:flex;gap:8px;margin:-4px 0 12px}.dpdf small{display:block;font-weight:500;font-size:11.5px;opacity:.8}
 .dpdf{flex:1;display:block;text-align:center;padding:9px;border:1px dashed var(--accent);border-radius:10px;color:var(--accent);font-weight:700;font-size:14px;text-decoration:none;background:var(--surface-2)}
+.sq{border:2px solid var(--accent);border-radius:12px;padding:10px 14px 12px;margin:4px 0 10px;line-height:1.9;font-size:15.5px;background:var(--surface-2)}
+.sqk{display:inline-block;font-weight:800;font-size:13px;color:#fff;background:var(--accent);border-radius:99px;padding:1px 12px;margin-bottom:6px}
+.sqk.sol{display:block;width:fit-content;background:transparent;color:var(--accent);border:1.5px solid var(--accent);margin:2px 0 6px}
 .dmode{display:flex;gap:6px;margin:0 0 12px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:4px}
 .dmode button{flex:1;min-height:40px;border:0;border-radius:9px;background:transparent;color:var(--muted);font:inherit;font-weight:700;font-size:14px;cursor:pointer}
 .dmode button[aria-pressed="true"]{background:var(--accent);color:#fff}
@@ -309,7 +312,7 @@ function renderShow(u){
   const st=POS[u.id]||(POS[u.id]={i:0,s:0});
   let mode='one'; try{mode=localStorage.getItem('showMode')||'one'}catch(e){}
   const F=x=>x, N=x=>x;
-  const slideHTML=(d,k)=>`<article class="slide"><div class="shead"><span class="skind">${d.k||''}</span>${mode==='all'?`<span class="snum">${N(k+1)} / ${N(sl.length)}</span>`:''}</div><h3>${F(d.t)}</h3><div class="sfig">${(d.fig||'').replace(/class="fs"/g,'class="fs on"')}</div><ol class="sb">${(d.b||[]).map((x,j)=>`<li class="on"><span class="n">${N(j+1)}</span><div>${F(x)}</div></li>`).join('')}</ol>${d.n?`<div class="tip snote on">${F(d.n)}</div>`:''}</article>`;
+  const slideHTML=(d,k)=>`<article class="slide"><div class="shead"><span class="skind">${d.k||''}</span>${mode==='all'?`<span class="snum">${N(k+1)} / ${N(sl.length)}</span>`:''}</div><h3>${F(d.t)}</h3>${d.q?`<div class="sq"><span class="sqk">السؤال</span><div>${F(d.q)}</div></div><div class="sqk sol">الحل خطوة بخطوة</div>`:''}<div class="sfig">${(d.fig||'').replace(/class="fs"/g,'class="fs on"')}</div><ol class="sb">${(d.b||[]).map((x,j)=>`<li class="on"><span class="n">${N(j+1)}</span><div>${F(x)}</div></li>`).join('')}</ol>${d.n?`<div class="tip snote on">${F(d.n)}</div>`:''}</article>`;
   const bar=()=>`<div class="dmode" role="group" aria-label="طريقة العرض"><button type="button" data-m="one" aria-pressed="${mode==='one'}">شريحة شريحة</button><button type="button" data-m="all" aria-pressed="${mode==='all'}">كل الشرائح بالتمرير</button></div><div class="dpdfs"><a class="dpdf" href="pdf/${u.id}.pdf" target="_blank" rel="noopener" download="الإحصاء - الوحدة ${u.id} (مذكرة).pdf" data-name="الإحصاء - الوحدة ${u.id} (مذكرة)">⬇ مذكرة PDF<small>للطباعة والمراجعة</small></a><a class="dpdf" href="pdf/${u.id}-slides.pdf" target="_blank" rel="noopener" download="الإحصاء - الوحدة ${u.id} (شرائح).pdf" data-name="الإحصاء - الوحدة ${u.id} (شرائح)">⬇ شرائح PDF<small>صفحة لكل شريحة</small></a></div>`;
   function draw(){
     let h=bar();
