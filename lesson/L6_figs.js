@@ -11,15 +11,19 @@ function axes(x0,y0,x1,y1,xl,yl){return ar('ax',MU)+'<line x1="'+x0+'" y1="'+y0+
   +'<line x1="'+x0+'" y1="'+y0+'" x2="'+x0+'" y2="'+y1+'" style="stroke:'+MU+';stroke-width:1.4" marker-end="url(#ax)"/>'
   +(xl?tx(x1-2,y0+16,xl,{a:'end',c:MU,s:11.5}):'')+(yl?tx(x0+4,y1-4,yl,{a:'start',c:MU,s:11.5}):'')}
 
-/* ثلاثة خيارات لطلب 1200 علبة سنوياً: نفس المقياس */
+/* ثلاثة خيارات لطلب 1200 علبة سنوياً: متوسط المخزون مقابل عدد الطلبيات */
 LX.figs.options=function(){
-  var rows=[[1,1200,'طلبية واحدة × ١٢٠٠'],[12,100,'١٢ طلبية × ١٠٠'],[120,10,'١٢٠ طلبية × ١٠']],s='',H=62,top=8;
-  rows.forEach(function(r,k){var y0=top+k*(H+30)+H,x0=20,x1=340,pts=[],n=r[0],q=r[1],sc=H/1200;
-    for(var i=0;i<n;i++){var a=x0+(x1-x0)*i/n,b=x0+(x1-x0)*(i+1)/n;pts.push([a,y0-q*sc],[b,y0]);}
-    s+=ln(x0,y0,x1,y0,MU,1)+pl([[x0,y0]].concat(pts),k===0?OR:k===1?GR:PU,n>50?1.1:2,'none')
-      +'<line x1="'+x0+'" y1="'+(y0-q*sc/2)+'" x2="'+x1+'" y2="'+(y0-q*sc/2)+'" style="stroke:'+MU+';stroke-dasharray:4 3;stroke-width:1"/>'
-      +tx(x1,y0-H+4,r[2],{a:'end',s:12.5,w:800})+tx(x1,y0+15,'متوسط المخزون '+String(q/2).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]}),{a:'end',c:MU,s:11.5})});
-  return svg(360,top+3*(H+30),s,'مستوى المخزون خلال السنة في ثلاثة خيارات')};
+  var rows=[['طلبية واحدة × ١٢٠٠',600,1,OR],['١٢ طلبية × ١٠٠',50,12,GR],['١٢٠ طلبية × ١٠',5,120,PU]],s='',y=40,x0=180,W=160;
+  s+=tx(260,16,'متوسط المخزون في المستودع',{s:12,w:800,c:MU})+tx(90,16,'عدد مرات الطلب في السنة',{s:12,w:800,c:MU});
+  rows.forEach(function(r,i){var yy=y+i*58;
+    s+=tx(352,yy-6,r[0],{a:'end',s:12.5,w:800,c:r[3]});
+    var w1=Math.max(3,W*r[1]/600),l1=AR2(r[1])+' علبة';s+='<rect x="'+(340-w1)+'" y="'+yy+'" width="'+w1+'" height="20" rx="5" style="fill:'+r[3]+'"/>'
+      +(w1>70?tx(340-w1+8,yy+15,l1,{a:'start',s:12,w:800,c:'#fff'}):tx(340-w1-6,yy+15,l1,{a:'end',s:12,w:800}));
+    var w2=Math.max(3,150*r[2]/120),l2=AR2(r[2])+' مرة';s+='<rect x="'+(160-w2)+'" y="'+yy+'" width="'+w2+'" height="20" rx="5" style="fill:color-mix(in srgb,'+r[3]+' 35%,var(--surface))"/>'
+      +(w2>70?tx(160-w2+8,yy+15,l2,{a:'start',s:12,w:800}):tx(160-w2-6,yy+15,l2,{a:'end',s:12,w:800}))});
+  s+=ln(172,24,172,200,LN,1);
+  return svg(360,206,s,'مقارنة الخيارات الثلاثة')};
+function AR2(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
 
 /* سلسلة الإمداد */
 LX.figs.chain=function(){
@@ -105,66 +109,4 @@ LX.figs.vs=function(){
   s+=tx(270,128,'يرتفع فجأة ثم يتناقص',{s:11,c:MU})+tx(90,128,'يرتفع تدريجياً ثم يتناقص',{s:11,c:MU});
   return svg(360,136,s,'مقارنة شكل المخزون في النموذجين')};
 
-/* ---------------- المحاكيات ---------------- */
-function vals(arr){return '<div class="lxvals">'+arr.map(function(v){return '<div>'+v[0]+'<b>'+v[1]+'</b></div>'}).join('')+'</div>'}
-
-/* ١) تناقص المخزون مع الزمن */
-LX.sims.depl=function(el){
-  var Q=200,D=1000;
-  el.innerHTML='<label>الأيام المنقضية منذ وصول الطلبية: <b class="d"></b></label><input type="range" min="0" max="73" step="1" value="0" aria-label="الأيام"><div class="box"></div><div class="fg lxfig"></div><div class="lxmsg"></div>';
-  var r=el.querySelector('input');
-  function up(){var d=+r.value,t=d/365,I=Math.max(0,Q-D*t);
-    el.querySelector('.d').textContent=LX.AR(d)+' يوماً';
-    var full=Math.round(I/10),bx='';for(var i=0;i<20;i++)bx+='<i style="display:inline-block;width:calc(10% - 4px);aspect-ratio:1;margin:2px;border-radius:4px;background:'+(i<full?'#b4863a':'var(--chip)')+'"></i>';
-    el.querySelector('.box').innerHTML='<div style="direction:ltr;margin-top:6px">'+bx+'</div>'+vals([['المستهلك D×t',fm(D*t,1)],['المتبقي I(t)',fm(I,1)],['الزمن t',fm(t,3)+' سنة']]);
-    var x0=40,y0=120,x1=330,sx=(x1-x0-20)/(Q/D),sy=90/Q;
-    el.querySelector('.fg').innerHTML=svg(360,140,axes(x0,y0,x1,16,'الزمن t','I(t)')+pl([[x0,y0-Q*sy],[x0+Q/D*sx,y0]],C,2.6)+'<circle cx="'+(x0+t*sx)+'" cy="'+(y0-I*sy)+'" r="6" style="fill:'+OR+'"/>'+tx(x0+Q/D*sx,y0+16,'Q/D',{w:800}),'');
-    var m=el.querySelector('.lxmsg');
-    if(I<=0.5){m.className='lxmsg ok';m.innerHTML='نفد المخزون بعد ٧٣ يوماً تقريباً. بالقانون: t = Q/D = 200/1000 = 0.2 سنة = ٧٣ يوماً. هذا هو طول الدورة، وهنا يجب أن تصل الطلبية التالية.'}
-    else{m.className='lxmsg';m.innerHTML='كل يوم يُستهلك نفس المقدار تقريباً (1000/365 ≈ 2.7 جهاز)، لذلك ينزل المخزون بخط مستقيم.'}}
-  r.oninput=up;up()};
-
-/* ٢) مختبر الكمية الاقتصادية */
-LX.sims.eoq=function(el){
-  var D=1000,K=10,h=0.5;
-  el.innerHTML='<label>كمية الطلبية Q: <b class="q"></b></label><input class="rq" type="range" min="40" max="600" step="5" value="80" aria-label="كمية الطلبية">'
-   +'<label>تكلفة إعداد الطلبية K: <b class="k"></b></label><input class="rk" type="range" min="2.5" max="40" step="2.5" value="10" aria-label="تكلفة إعداد الطلبية">'
-   +'<div class="fg lxfig"></div><div class="v"></div><div class="lxmsg"></div>';
-  var rq=el.querySelector('.rq'),rk=el.querySelector('.rk');
-  function up(){var Q=+rq.value;K=+rk.value;var qs=Math.sqrt(2*K*D/h),o=K*D/Q,hc=h*Q/2,t=o+hc,tmin=Math.sqrt(2*K*D*h);
-    el.querySelector('.q').textContent=Q;el.querySelector('.k').textContent='$'+K;
-    el.querySelector('.fg').innerHTML=LX.costChart(D,K,h,Q);
-    el.querySelector('.v').innerHTML=vals([['تكلفة الطلب KD/Q','$'+fm(o)],['تكلفة التخزين hQ/2','$'+fm(hc)],['المجموع','$'+fm(t)]]);
-    var m=el.querySelector('.lxmsg');
-    if(Math.abs(Q-qs)<=Math.max(5,qs*0.03)){m.className='lxmsg ok';m.innerHTML='وصلت لأقل تكلفة: Q* = √(2×'+K+'×1000/0.5) = '+fm(qs)+'. لاحظ أن التكلفتين متساويتان تقريباً هنا ($'+fm(o)+' و $'+fm(hc)+').'}
-    else{m.className='lxmsg';m.innerHTML=(Q<qs?'الكمية صغيرة: طلبيات كثيرة، فتكلفة الطلب ('+'$'+fm(o)+') أكبر من تكلفة التخزين. زد Q.':'الكمية كبيرة: مخزون كثير، فتكلفة التخزين ($'+fm(hc)+') أكبر من تكلفة الطلب. أنقص Q.')+' الفرق عن أقل تكلفة: $'+fm(t-tmin)+'.'}}
-  rq.oninput=up;rk.oninput=up;up()};
-
-/* ٣) نقطة إعادة الطلب: غيّر فترة التوريد */
-LX.sims.rop=function(el){
-  var D=500,Q=250;
-  el.innerHTML='<p class="lxhint">المعطيات من مثال ٤ (ب): D = 500 وحدة/سنة، Q* = 250، فطول الدورة Q*/D = نصف سنة.</p><label>فترة التوريد L: <b class="l"></b></label><input type="range" min="1" max="30" step="1" value="2" aria-label="فترة التوريد بالأشهر"><div class="fg lxfig"></div><div class="sb lxfig"></div><div class="v"></div><div class="lxmsg"></div>';
-  var r=el.querySelector('input');
-  function up(){var mo=+r.value,L=mo/12,res=LX.ropChart(D,Q,L);
-    el.querySelector('.l').textContent=LX.AR(mo)+' شهر = '+fm(L,3)+' سنة';
-    el.querySelector('.fg').innerHTML=res.svg;el.querySelector('.sb').innerHTML=LX.splitBar(res.LD,Q);
-    el.querySelector('.v').innerHTML=vals([['LD',fm(res.LD)],['n* = ⌊LD/Q*⌋',res.n],['R',fm(res.R)]]);
-    var m=el.querySelector('.lxmsg');m.className='lxmsg ok';
-    m.innerHTML=res.LD<=Q?'الحالة الأولى: LD = '+fm(res.LD)+' ≤ Q* = 250، فالتوريد أقصر من الدورة، و R = LD = '+fm(res.R)+'.'
-      :'الحالة الثانية: LD = '+fm(res.LD)+' > Q* = 250، فالتوريد يغطي '+res.n+' دورة كاملة وزيادة. نطرح الدورات الكاملة: R = '+fm(res.LD)+' − '+res.n+'×250 = '+fm(res.R)+'.'}
-  r.oninput=up;up()};
-
-/* ٤) EPQ: غيّر معدل الإنتاج */
-LX.sims.epq=function(el){
-  var D=40,Q=400;
-  el.innerHTML='<p class="lxhint">الاستهلاك D = 40 قطعة/يوم، والدفعة Q = 400 قطعة.</p><label>معدل الإنتاج p: <b class="p"></b></label><input type="range" min="50" max="800" step="10" value="100" aria-label="معدل الإنتاج"><div class="fg lxfig"></div><div class="v"></div><div class="lxmsg"></div>';
-  var r=el.querySelector('input');
-  function up(){var p=+r.value,tp=Q/p,Im=Q*(p-D)/p;
-    el.querySelector('.p').textContent=p+' قطعة/يوم';
-    el.querySelector('.fg').innerHTML=LX.epqChart(p,D,Q,true);
-    el.querySelector('.v').innerHTML=vals([['فترة الإنتاج Q/p',fm(tp)+' يوم'],['أعلى مخزون',fm(Im)],['المعامل √(p/(p−D))',fm(Math.sqrt(p/(p-D)),3)]]);
-    var m=el.querySelector('.lxmsg');m.className='lxmsg'+(p>=600?' ok':'');
-    m.innerHTML=p>=600?'كلما زاد p اقترب أعلى مخزون من Q = 400، واقترب المعامل من 1: النموذج يقترب من EOQ (وصول الكمية دفعة واحدة).'
-      :'أعلى مخزون ('+fm(Im)+') أقل من 400 لأن العملاء يستهلكون أثناء الإنتاج: خلال '+fm(tp)+' يوم يُستهلك '+fm(D*tp)+' قطعة.'}
-  r.oninput=up;up()};
 })();
