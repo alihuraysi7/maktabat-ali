@@ -376,7 +376,7 @@ LX.render=function(id,root){
     if(L.pdfReview)h+='<p style="text-align:left;margin:0 0 8px"><a class="dpdf" style="display:inline-block;padding:4px 12px;font-size:13px" href="'+L.pdfReview+'" data-name="'+esc((L.pdfName||L.id)+' - مراجعة سريعة')+'">PDF المراجعة</a></p>';
     if(L.big)h+='<section class="lxb goal"><div class="lxst"><b>فكرة المحاضرة في سطرين</b></div>'+L.big+'</section>';
     if(errs.length)h+='<section class="lxb lxnote"><h3>أخطاؤك المتكررة في التدريب</h3><ul>'+errs.slice(0,5).map(function(k){var E=L.errors[k];return '<li><b>'+E.t+'</b> ('+AR(s.e[k])+' مرة) — '+E.fix+(E.unit!=null?' <a href="#" data-go="'+E.unit+'">الوحدة '+AR(E.unit+1)+'</a>':'')+'</li>'}).join('')+'</ul></section>';
-    if(L.map)h+='<section class="lxb"><h3>خريطة القوانين: إذا سُئلت عن… استخدم…</h3>'+L.map.map(function(r){return '<div class="lxerr"><div><b>'+r[0]+'</b> <a href="#" data-go="'+r[2]+'" class="lxsrc">الوحدة '+AR(r[2]+1)+'</a></div><div class="o" style="text-align:center">'+LX.m(r[1])+'</div></div>'}).join('')+'</section>';
+    if(L.map)h+='<section class="lxb"><h3>خريطة القوانين: إذا سُئلت عن… استخدم…</h3>'+L.map.map(function(r){return '<div class="lxerr"><div><b>'+r[0]+'</b> <a href="#" data-go="'+r[2]+'" class="lxsrc">الوحدة '+AR(r[2]+1)+'</a></div><div class="o" style="text-align:center">'+(hasAr(r[1])?'<span dir="rtl">'+r[1]+'</span>':LX.m(r[1]))+'</div></div>'}).join('')+'</section>';
     if(L.choose)h+='<section class="lxb"><h3>كيف تختار الطريقة في الاختبار؟</h3>'+L.choose+'</section>';
     h+='<section class="lxb"><h3>خلاصة كل وحدة</h3>'+L.units.map(function(u,i){var sm=u.blocks.filter(function(b){return b.k==='sum'})[0];
       return '<p><a href="#" data-go="'+i+'"><b>'+AR(i+1)+'. '+u.title+'</b></a>'+(mastered(i)?' <span class="lxsrc" style="color:var(--ok)">أتقنتها</span>':'')+'</p>'+(sm?'<ul>'+sm.items.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>':'')}).join('')+'</section>';
@@ -424,6 +424,8 @@ K.mat=function(A,det){var br='2px solid currentColor';return '<span style="displ
   +A.map(function(r){return '<tr>'+r.map(function(c){return '<td style="padding:0 .35em;text-align:center">'+(typeof c==='number'?String(c).replace('-','−'):c)+'</td>'}).join('')+'</tr>'}).join('')+'</table></span>'};
 /* سؤال من بنك أسئلة المقرر: [السؤال، الخيارات، رقم الصحيح، التعليل، المصدر] */
 K.bank=function(R,B){var x=R.pick(B);var o=x[1].map(function(t,i){return K.opt(t,i===x[2]?null:'x')});return {q:(x[4]?'<span class="lxsrc">'+x[4]+'</span> ':'')+x[0],o:o,steps:[['',x[3]||'']],ans:x[1][x[2]]}};
+/* تصنيف: items = [[الوصف، الإجابة، تعليل اختياري]], all = كل الفئات */
+K.cls=function(R,items,all,err,tpl){var x=R.pick(items);return {q:tpl.replace('%',x[0]),o:[K.opt(x[1])].concat(R.shuf(all.filter(function(t){return t!==x[1]})).slice(0,3).map(function(t){return K.opt(t,err)})),steps:[['',x[2]||('«'+x[0]+'» ← '+x[1]+'.')]],ans:x[1]}};
 K.four=function(right,wrongs){var o=[K.opt(right)];wrongs.forEach(function(w){o.push(K.opt(w[0],w[1]||'x'))});return K.distinct(o).slice(0,4)};
 })();
 
@@ -437,7 +439,7 @@ function red(n,d){if(d<0){n=-n;d=-d}var g=gcd(n,d);return [n/g,d/g]}
 /* كسر للعرض: إشارة السالب خارج الكسر، والعدد الصحيح بلا مقام */
 function F(n,d){var r=red(n,d);if(r[1]===1)return String(r[0]).replace('-','−');return (r[0]<0?'−':'')+f(Math.abs(r[0]),r[1])}
 function Fr(n,d){return (n<0?'−':'')+f(Math.abs(n),d)} // بلا اختصار
-function T(x,y,s,c,sz,w,a){var ar=/[\u0621-\u064A]/.test(String(s));return '<text x="'+x+'" y="'+y+'" text-anchor="'+(a||'middle')+'"'+(ar?' direction="rtl"':'')+' style="font-size:'+(sz||12)+'px;font-weight:'+(w||700)+';fill:'+(c||INK)+(ar?';unicode-bidi:plaintext':'')+'">'+s+'</text>'}
+function T(x,y,s,c,sz,w,a){var ar=/[\u0621-\u064A]/.test(String(s));return '<text x="'+x+'" y="'+y+'" text-anchor="'+(ar&&a==='end'?'start':ar&&a==='start'?'end':(a||'middle'))+'"'+(ar?' direction="rtl"':'')+' style="font-size:'+(sz||12)+'px;font-weight:'+(w||700)+';fill:'+(c||INK)+(ar?';unicode-bidi:plaintext':'')+'">'+s+'</text>'}
 
 /* ---------- الرسوم ---------- */
 LX.figs.setsNest=function(){var s='';
@@ -720,7 +722,7 @@ LX.lessons.M1={id:'M1',title:'الأعداد والعمليات عليها',unit
 (function(){
 var LX=window.LX,f=LX.f,m=LX.m,bx=LX.box,fm=LX.fmt,K=LX.kit,opt=K.opt,pt=K.pt,distinct=K.distinct,pick=K.pick;
 var MU='var(--muted,#5a6678)',C='var(--lc)',OR='#c2410c',GR='#0f766e',INK='var(--ink,#1b2433)';
-function T(x,y,s,c,sz,w,a){var ar=/[\u0621-\u064A]/.test(String(s));return '<text x="'+x+'" y="'+y+'" text-anchor="'+(a||'middle')+'"'+(ar?' direction="rtl"':'')+' style="font-size:'+(sz||12)+'px;font-weight:'+(w||700)+';fill:'+(c||INK)+(ar?';unicode-bidi:plaintext':'')+'">'+s+'</text>'}
+function T(x,y,s,c,sz,w,a){var ar=/[\u0621-\u064A]/.test(String(s));return '<text x="'+x+'" y="'+y+'" text-anchor="'+(ar&&a==='end'?'start':ar&&a==='start'?'end':(a||'middle'))+'"'+(ar?' direction="rtl"':'')+' style="font-size:'+(sz||12)+'px;font-weight:'+(w||700)+';fill:'+(c||INK)+(ar?';unicode-bidi:plaintext':'')+'">'+s+'</text>'}
 function r2(v){return Math.round(v*100)/100}
 
 LX.figs.grid100=function(){var s='',c=14,x0=10,y0=8;for(var i=0;i<10;i++)for(var j=0;j<10;j++){var k=i*10+j;s+='<rect x="'+(x0+j*c)+'" y="'+(y0+i*c)+'" width="'+(c-1)+'" height="'+(c-1)+'" style="fill:'+(i<5&&j<5?C:'color-mix(in srgb,'+MU+' 14%,transparent)')+'"/>'}
@@ -882,7 +884,7 @@ LX.lessons.M2={id:'M2',title:'النسبة المئوية',units:U,errors:ERR,pd
 (function(){
 var LX=window.LX,f=LX.f,m=LX.m,bx=LX.box,fm=LX.fmt,K=LX.kit,opt=K.opt,pt=K.pt,distinct=K.distinct,pick=K.pick;
 var MU='var(--muted,#5a6678)',C='var(--lc)',OR='#c2410c',GR='#0f766e',INK='var(--ink,#1b2433)';
-function T(x,y,s,c,sz,w,a){var ar=/[\u0621-\u064A]/.test(String(s));return '<text x="'+x+'" y="'+y+'" text-anchor="'+(a||'middle')+'"'+(ar?' direction="rtl"':'')+' style="font-size:'+(sz||12)+'px;font-weight:'+(w||700)+';fill:'+(c||INK)+(ar?';unicode-bidi:plaintext':'')+'">'+s+'</text>'}
+function T(x,y,s,c,sz,w,a){var ar=/[\u0621-\u064A]/.test(String(s));return '<text x="'+x+'" y="'+y+'" text-anchor="'+(ar&&a==='end'?'start':ar&&a==='start'?'end':(a||'middle'))+'"'+(ar?' direction="rtl"':'')+' style="font-size:'+(sz||12)+'px;font-weight:'+(w||700)+';fill:'+(c||INK)+(ar?';unicode-bidi:plaintext':'')+'">'+s+'</text>'}
 function n(v){return String(v).replace('-','−')}
 /* مصفوفة أو محدد للعرض: الخلايا بالترتيب صفاً صفاً */
 function mat(A,det){var br=det?'2px solid currentColor':'2px solid currentColor';
@@ -1054,7 +1056,7 @@ LX.lessons.M3={id:'M3',title:'المصفوفات والمحددات',units:U,err
 var LX=window.LX,f=LX.f,sq=LX.sq,m=LX.m,bx=LX.box,fm=LX.fmt,K=LX.kit,opt=K.opt,pt=K.pt,distinct=K.distinct,pick=K.pick,sg=K.sg,mat=K.mat;
 var MU='var(--muted,#5a6678)',C='var(--lc)',OR='#c2410c',GR='#0f766e',INK='var(--ink,#1b2433)';
 var X='<i>x</i>',Y='<i>y</i>',Z='<i>z</i>';
-function T(x,y,s,c,sz,w,a){var ar=/[\u0621-\u064A]/.test(String(s));return '<text x="'+x+'" y="'+y+'" text-anchor="'+(a||'middle')+'"'+(ar?' direction="rtl"':'')+' style="font-size:'+(sz||12)+'px;font-weight:'+(w||700)+';fill:'+(c||INK)+(ar?';unicode-bidi:plaintext':'')+'">'+s+'</text>'}
+function T(x,y,s,c,sz,w,a){var ar=/[\u0621-\u064A]/.test(String(s));return '<text x="'+x+'" y="'+y+'" text-anchor="'+(ar&&a==='end'?'start':ar&&a==='start'?'end':(a||'middle'))+'"'+(ar?' direction="rtl"':'')+' style="font-size:'+(sz||12)+'px;font-weight:'+(w||700)+';fill:'+(c||INK)+(ar?';unicode-bidi:plaintext':'')+'">'+s+'</text>'}
 function n(v){return String(v).replace('-','−')}
 function term(c,v,first){if(c===0)return '';var s=c<0?(first?'−':' − '):(first?'':' + ');var a=Math.abs(c);return s+(a===1&&v?'':a)+(v||'')}
 function lhs(a,b,v1,v2){return (term(a,v1,true)+term(b,v2,!a))||'0'}
@@ -1511,7 +1513,7 @@ LX.lessons.M5={id:'M5',units:U,errors:ERR,pdf:'pdf/l5-learn.pdf',pdfReview:'pdf/
 var LX=window.LX,f=LX.f,sq=LX.sq,m=LX.m,bx=LX.box,fm=LX.fmt,K=LX.kit,opt=K.opt,pt=K.pt,distinct=K.distinct,pick=K.pick;
 var MU='var(--muted,#5a6678)',C='var(--lc)',OR='#c2410c',GR='#0f766e',INK='var(--ink,#1b2433)';
 var XB='<i>x̄</i>',S='Σ';
-function T(x,y,s,c,sz,w,a){var ar=/[\u0621-\u064A]/.test(String(s));return '<text x="'+x+'" y="'+y+'" text-anchor="'+(a||'middle')+'"'+(ar?' direction="rtl"':'')+' style="font-size:'+(sz||12)+'px;font-weight:'+(w||700)+';fill:'+(c||INK)+(ar?';unicode-bidi:plaintext':'')+'">'+s+'</text>'}
+function T(x,y,s,c,sz,w,a){var ar=/[\u0621-\u064A]/.test(String(s));return '<text x="'+x+'" y="'+y+'" text-anchor="'+(ar&&a==='end'?'start':ar&&a==='start'?'end':(a||'middle'))+'"'+(ar?' direction="rtl"':'')+' style="font-size:'+(sz||12)+'px;font-weight:'+(w||700)+';fill:'+(c||INK)+(ar?';unicode-bidi:plaintext':'')+'">'+s+'</text>'}
 function n(v){return String(v).replace('-','−')}
 function mean(a){return a.reduce(function(s,x){return s+x},0)/a.length}
 

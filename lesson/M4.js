@@ -5,7 +5,7 @@
 var LX=window.LX,f=LX.f,sq=LX.sq,m=LX.m,bx=LX.box,fm=LX.fmt,K=LX.kit,opt=K.opt,pt=K.pt,distinct=K.distinct,pick=K.pick,sg=K.sg,mat=K.mat;
 var MU='var(--muted,#5a6678)',C='var(--lc)',OR='#c2410c',GR='#0f766e',INK='var(--ink,#1b2433)';
 var X='<i>x</i>',Y='<i>y</i>',Z='<i>z</i>';
-function T(x,y,s,c,sz,w,a){var ar=/[\u0621-\u064A]/.test(String(s));return '<text x="'+x+'" y="'+y+'" text-anchor="'+(a||'middle')+'"'+(ar?' direction="rtl"':'')+' style="font-size:'+(sz||12)+'px;font-weight:'+(w||700)+';fill:'+(c||INK)+(ar?';unicode-bidi:plaintext':'')+'">'+s+'</text>'}
+function T(x,y,s,c,sz,w,a){var ar=/[\u0621-\u064A]/.test(String(s));return '<text x="'+x+'" y="'+y+'" text-anchor="'+(ar&&a==='end'?'start':ar&&a==='start'?'end':(a||'middle'))+'"'+(ar?' direction="rtl"':'')+' style="font-size:'+(sz||12)+'px;font-weight:'+(w||700)+';fill:'+(c||INK)+(ar?';unicode-bidi:plaintext':'')+'">'+s+'</text>'}
 function n(v){return String(v).replace('-','−')}
 function term(c,v,first){if(c===0)return '';var s=c<0?(first?'−':' − '):(first?'':' + ');var a=Math.abs(c);return s+(a===1&&v?'':a)+(v||'')}
 function lhs(a,b,v1,v2){return (term(a,v1,true)+term(b,v2,!a))||'0'}

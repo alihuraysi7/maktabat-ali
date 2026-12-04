@@ -2,25 +2,7 @@
    المحتوى والأمثلة من مادة المقرر كما في تطبيق المحاسبة؛ أرقام صفحات ملف الدكتور تُضاف عند توفره. */
 (function(){
 var LX=window.LX,m=LX.m;
-function n(v){return Number(v).toLocaleString('en-US')}
-/* قيد يومية بالشكل المعتاد: المدين أولاً «من حـ/» ثم الدائن «إلى حـ/» مزاحاً */
-function journal(rows){
-  var h='<div class="lxjr"><table><thead><tr><th>البيان</th><th class="n">مدين</th><th class="n">دائن</th></tr></thead><tbody>';
-  rows.forEach(function(r){var dr=r.dr||[],cr=r.cr||[];
-    function line(t,a,b){h+='<tr><td>'+t+'</td><td class="n">'+(a?n(a):'')+'</td><td class="n">'+(b?n(b):'')+'</td></tr>'}
-    if(r.date)h+='<tr class="dt"><td colspan="3">'+r.date+'</td></tr>';
-    if(dr.length>1){line('من مذكورين');dr.forEach(function(x){line('<span class="i1">حـ/ '+x[0]+'</span>',x[1],0)})}else line('من حـ/ '+dr[0][0],dr[0][1],0);
-    if(cr.length>1){line('<span class="i2">إلى مذكورين</span>');cr.forEach(function(x){line('<span class="i3">حـ/ '+x[0]+'</span>',0,x[1])})}else line('<span class="i2">إلى حـ/ '+cr[0][0]+'</span>',0,cr[0][1]);
-    if(r.memo)h+='<tr class="memo"><td colspan="3">('+r.memo+')</td></tr>'});
-  return h+'</tbody></table></div>'}
-var TYPE={'الصندوق':'أصل','البنك':'أصل','الأثاث':'أصل','السيارات':'أصل','الآلات':'أصل','المباني':'أصل','الأجهزة':'أصل','المدينون':'أصل','رأس المال':'حقوق ملكية','الدائنون':'التزام','إيراد الخدمات':'إيراد','مصروف الرواتب':'مصروف','مصروف الإيجار':'مصروف','مصروف إيجار المبنى':'مصروف','المسحوبات':'مسحوبات'};
-LX.ACCTYPE=TYPE;
-function sideOf(acc,delta){var t=TYPE[acc],debNat=t==='أصل'||t==='مصروف'||t==='مسحوبات';return (delta>0)===debNat?'مدين':'دائن'}
-function analysis(fx){return '<div class="lxjr lxan"><table><thead><tr><th>الحساب</th><th>نوعه</th><th>التغير</th><th>الجانب</th></tr></thead><tbody>'
-  +fx.map(function(f){var sd=sideOf(f[0],f[1]);return '<tr><td>'+f[0]+'</td><td>'+TYPE[f[0]]+'</td><td>'+(f[1]>0?'زاد ↑':'نقص ↓')+'</td><td><b style="color:'+(sd==='مدين'?'#0f766e':'#c2410c')+'">'+sd+'</b></td></tr>'}).join('')+'</tbody></table></div>'}
-LX.analysis=analysis;
-LX.journal=journal;
-var css=document.createElement('style');css.textContent='.lxjr{overflow-x:auto;margin:6px 0}.lxjr table{width:100%;border-collapse:collapse;font-size:14px;background:none}.lxjr thead tr,.lxjr th{background:none!important}.lxjr th{font-size:12px;color:var(--muted,#5a6678)!important;font-weight:700;border-bottom:2px solid var(--line,#dbe1e9);padding:4px 6px;text-align:start}.lxjr td{padding:3px 5px;border-bottom:1px solid var(--line,#dbe1e9)}.lxjr td.n,.lxjr th.n{direction:ltr;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;width:70px}.lxjr tr.dt td{font-size:12px;font-weight:800;color:var(--lc);padding-top:8px;border-bottom:0}.lxjr td.d{white-space:nowrap;color:var(--muted,#5a6678);width:44px}.lxjr .i1{padding-inline-start:10px}.lxjr .i2{padding-inline-start:26px;display:inline-block}.lxjr .i3{padding-inline-start:38px;display:inline-block}.lxjr tr.memo td{white-space:normal;font-size:12.5px;color:var(--muted,#5a6678);border-bottom:2px solid var(--line,#dbe1e9)}';document.head.appendChild(css);
+var K0=LX.acc,n=K0.n,journal=K0.journal,TYPE=K0.TYPE,sideOf=K0.sideOf,analysis=K0.analysis;
 
 var ERR={
   swap:{t:'عكس المدين والدائن',why:'الأصل والمصروف يزيدان في الجانب المدين، والالتزام ورأس المال والإيراد تزيد في الجانب الدائن.',fix:'حدّد هل زاد الحساب أو نقص، ثم طبّق القاعدة.',unit:1},
@@ -92,7 +74,7 @@ U.push({title:'أمثلة المقرر: منشأة نجران',blocks:[
 var G=LX.gens;function opt(t,e){return {t:t,e:e,ok:!e}}
 function distinct(o){var s={};return o.filter(function(x){if(s[x.t])return false;s[x.t]=1;return true})}
 function pick(R,S){var x=R.pick(S);return {q:x[0],o:[opt(x[1][0])].concat(x[1].slice(1).map(function(t){return opt(t,x[2]||'x')})),steps:[['',x[3]]],ans:x[1][0]}}
-function entryTxt(dr,cr){function side(a,pre,many){return a.length>1?pre+' مذكورين ('+a.map(function(x){return 'حـ/ '+x[0]}).join('، ')+')':pre+' حـ/ '+a[0][0]}return side(dr,'من')+' '+side(cr,'إلى')}
+var entryTxt=K0.entryTxt;
 /* قوالب عمليات المحاضرة: [نص، مدين، دائن، شرح، أخطاء بديلة] */
 function T(R){var A=R.pick([5,8,10,12,15,20,25,30,40,50])*1000,H=A/2;
   return R.pick([

@@ -15,5 +15,7 @@ K.mat=function(A,det){var br='2px solid currentColor';return '<span style="displ
   +A.map(function(r){return '<tr>'+r.map(function(c){return '<td style="padding:0 .35em;text-align:center">'+(typeof c==='number'?String(c).replace('-','−'):c)+'</td>'}).join('')+'</tr>'}).join('')+'</table></span>'};
 /* سؤال من بنك أسئلة المقرر: [السؤال، الخيارات، رقم الصحيح، التعليل، المصدر] */
 K.bank=function(R,B){var x=R.pick(B);var o=x[1].map(function(t,i){return K.opt(t,i===x[2]?null:'x')});return {q:(x[4]?'<span class="lxsrc">'+x[4]+'</span> ':'')+x[0],o:o,steps:[['',x[3]||'']],ans:x[1][x[2]]}};
+/* تصنيف: items = [[الوصف، الإجابة، تعليل اختياري]], all = كل الفئات */
+K.cls=function(R,items,all,err,tpl){var x=R.pick(items);return {q:tpl.replace('%',x[0]),o:[K.opt(x[1])].concat(R.shuf(all.filter(function(t){return t!==x[1]})).slice(0,3).map(function(t){return K.opt(t,err)})),steps:[['',x[2]||('«'+x[0]+'» ← '+x[1]+'.')]],ans:x[1]}};
 K.four=function(right,wrongs){var o=[K.opt(right)];wrongs.forEach(function(w){o.push(K.opt(w[0],w[1]||'x'))});return K.distinct(o).slice(0,4)};
 })();

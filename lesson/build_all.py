@@ -15,8 +15,8 @@ def lessons(prefix):
         files.append(i + '.js')
     return ids, files
 
-def code_of(files):
-    code = ''.join(open(L + f).read() + '\n' for f in COMMON + files)
+def code_of(files, extra=()):
+    code = ''.join(open(L + f).read() + '\n' for f in COMMON + list(extra) + files)
     assert '</script' not in code
     return code
 
@@ -73,7 +73,7 @@ open(p, 'w').write(s); out['stats'] = ids
 # ---------- المحاسبة (المحاضرة n ← A<n>) ----------
 ids, files = lessons('A')
 p = f'{R}/acc/index.html'; s = open(p).read()
-s = inject(s, code_of(files), '</style></head><body>')
+s = inject(s, code_of(files, ['acckit.js']), '</style></head><body>')
 lxid = 'const LXID = {' + ', '.join(f"{i[1:]}: '{i}'" for i in ids) + '}'
 s = re.sub(r"const LXID = \{[^}]*\}", lxid, s) if 'const LXID = ' in s else s
 s = rep(s, "    const tabs = [...(SLIDES[n] ? [['show', 'عرض مرئي']] : []),", "    " + lxid + ", lxid = window.LX && LXID[n] && LX.lessons[LXID[n]] ? LXID[n] : null;\n    const tabs = [...(lxid ? [['study', 'تعلّم']] : []), ...(SLIDES[n] ? [['show', 'عرض مرئي']] : []),")

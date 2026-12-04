@@ -6,8 +6,7 @@ global.document = { createElement() { return {} }, head: { appendChild() {} } };
 const dir = __dirname + '/../';
 require(dir + 'engine.js'); require(dir + 'kit.js'); const fs = require('fs');
 const LESSONS = fs.readdirSync(dir).filter(f => /^[LMSA]\d+\.js$/.test(f)).sort((a, b) => a[0].localeCompare(b[0]) || parseInt(a.slice(1)) - parseInt(b.slice(1)));
-// المحاسبة أولاً لأن A6 يعرّف قاموس أنواع الحسابات المشترك
-LESSONS.sort((a, b) => (a === 'A6.js' ? -1 : b === 'A6.js' ? 1 : 0));
+require(dir + 'acckit.js'); // أدوات المحاسبة المشتركة (قاموس أنواع الحسابات)
 for (const f of LESSONS) { const fig = dir + f.replace('.js', '_figs.js'); if (fs.existsSync(fig)) require(fig); require(dir + f) }
 const LX = window.LX;
 /* أسماء المولّدات يجب ألا تتكرر بين الدروس (كلها في LX.gens) */
@@ -187,6 +186,30 @@ for (const g in LX.gens) {
         else { const cells = []; for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) cells.push([v.C[r][c], r, c]); cells.sort((x, y) => x[0] - y[0] || x[1] - y[1] || x[2] - y[2]);
           for (const [cc, r, c] of cells) { const q = Math.min(S[r], D[c]); if (q > 0) { tot += q * cc; S[r] -= q; D[c] -= q } } }
         expect(g, i, a === tot && S.every(x => x === 0) && D.every(x => x === 0), `نقل ${v.m}: ${a} ≠ ${tot}`); break }
+      case 'acceq': { const txt = String(right).replace(/<[^>]+>/g, ' ');
+        if (v.k === 'eff') { const left = t => ['أصل', 'مصروف', 'مسحوبات'].includes(LX.ACCTYPE[t]); let dL = 0, dR = 0; v.fx.forEach(([acc, d]) => { if (!LX.ACCTYPE[acc]) throw new Error('نوع غير معروف: ' + acc); if (left(acc)) dL += d; else dR += d });
+          expect(g, i, dL === dR, `المعادلة اختلت ${JSON.stringify(v.fx)}`); const exp = dL > 0 ? 'يزيد' : dL < 0 ? 'ينقص' : 'لا يتغير'; expect(g, i, txt.indexOf(exp) >= 0 && (dL === 0 || num(txt) === Math.abs(dL)), `أثر ${txt} والمتوقع ${exp} ${dL}`) }
+        else { const e = v.A == null ? v.L + v.E : v.L == null ? v.A - v.E : v.A - v.L; expect(g, i, a === e, `معادلة ${a} ≠ ${e}`) } break }
+      case 'accside': { const nat = ['أصل', 'مصروف', 'مسحوبات'].includes(LX.ACCTYPE[v.acc]) ? 'مدين' : 'دائن'; const exp = v.inc ? nat : (nat === 'مدين' ? 'دائن' : 'مدين'); expect(g, i, String(right) === exp, `جانب ${v.acc}: ${right} ≠ ${exp}`); break }
+      case 'post': { const e = ruleEntry(v.fx); const isDr = v.acc in e.dr; const other = isDr ? Object.keys(e.cr)[0] : Object.keys(e.dr)[0]; const txt = String(right);
+        expect(g, i, txt.indexOf(isDr ? 'المدين' : 'الدائن') >= 0 && txt.indexOf((isDr ? 'إلى حـ/ ' : 'من حـ/ ') + other) >= 0, `ترحيل ${txt}`); break }
+      case 'ledger': { const b = v.dr.reduce((s, x) => s + x, 0) - v.cr.reduce((s, x) => s + x, 0); const txt = String(right);
+        expect(g, i, b === 0 ? /مقفل/.test(txt) : num(txt) === Math.abs(b) && txt.indexOf(b > 0 ? 'مدين' : 'دائن') >= 0, `رصيد ${txt} ≠ ${b}`); break }
+      case 'tb': { const nat = acc => ['أصل', 'مصروف', 'مسحوبات'].includes(LX.ACCTYPE[acc]) ? 1 : -1; const net = v.v.reduce((s, [acc, x]) => s + nat(acc) * x, 0);
+        expect(g, i, a === net, `ميزان: رأس المال ${a} ≠ ${net}`); break }
+      case 'incin': { const t = LX.ACCTYPE[v.acc]; const exp = t === 'إيراد' || /^إيراد/.test(v.acc) ? 'يدخل: إيراد' : (t === 'مصروف' || /^مصروف/.test(v.acc)) ? 'يدخل: مصروف' : 'لا يدخل';
+        expect(g, i, String(right).indexOf(exp) === 0, `قائمة الدخل ${v.acc}: ${right}`); break }
+      case 'inc': { let ni = 0; v.items.forEach(([acc, x]) => { if (/^إيراد/.test(acc)) ni += x; else if (/^مصروف/.test(acc)) ni -= x }); const txt = String(right);
+        expect(g, i, num(txt) === Math.abs(ni) && txt.indexOf(ni >= 0 ? 'ربح' : 'خسارة') >= 0, `صافي الدخل ${txt} ≠ ${ni}`); break }
+      case 'equity': expect(g, i, a === v.cap + v.ni - v.dw, `حقوق الملكية ${a}`); break
+      case 'bseq': expect(g, i, a === v.ta - v.l, `ميزانية ${a}`); break
+      case 'bscls': { const A = { 'البنك': 'أصل متداول', 'المدينون': 'أصل متداول', 'أوراق القبض': 'أصل متداول', 'المهمات المكتبية': 'أصل متداول', 'التأمين المدفوع مقدماً': 'أصل متداول', 'الإيرادات المستحقة': 'أصل متداول', 'الأراضي': 'أصل غير متداول', 'المباني': 'أصل غير متداول', 'السيارات': 'أصل غير متداول', 'الآلات والمعدات': 'أصل غير متداول', 'شهرة المحل': 'أصل غير ملموس', 'براءة الاختراع': 'أصل غير ملموس', 'العلامات التجارية': 'أصل غير ملموس', 'الدائنون': 'خصم متداول', 'الرواتب المستحقة': 'خصم متداول', 'الإيرادات المحصلة مقدماً': 'خصم متداول', 'أوراق الدفع قصيرة الأجل': 'خصم متداول', 'القروض طويلة الأجل': 'خصم طويل الأجل', 'رأس المال': 'حقوق ملكية', 'الأرباح المحتجزة': 'حقوق ملكية', 'الاحتياطيات': 'حقوق ملكية' };
+        expect(g, i, right === A[v.acc], `تبويب ${v.acc}: ${right}`); break }
+      case 'merch': { const d = v.d, e = Math.min(d.ec, d.em), NS = d.S - d.sr - d.sd, NP = d.P + d.pe - d.pr - d.pd, COGS = d.b + NP - e, GP = NS - COGS, NI = GP - d.sell - d.adm + d.oth;
+        const exp = { NS, NP, COGS, GP, NI }[v.k]; expect(g, i, a === exp, `تجارية ${v.k}: ${a} ≠ ${exp}`); break }
+      case 'lcm': expect(g, i, a === Math.min(v.c, v.s), `آخر المدة ${a}`); break
+      case 'mcls': { const M = { 'نقل المشتريات': 'م', 'الرسوم الجمركية': 'م', 'التأمين على البضاعة المشتراة': 'م', 'عمولة وكلاء الشراء': 'م', 'نقل المبيعات للخارج': 'ب', 'الدعاية والإعلان': 'ب', 'إيجار معارض البيع': 'ب', 'عمولة وكلاء البيع': 'ب', 'الرواتب': 'إ', 'الكهرباء والمياه': 'إ', 'الهاتف والإنترنت': 'إ', 'إيراد أوراق مالية': 'أ', 'إيراد إيجار مخازن': 'أ' }[v.acc];
+        const ok = { 'م': /المشتريات/, 'ب': /بيعية/, 'إ': /إدارية/, 'أ': /أخرى/ }[M].test(right); expect(g, i, ok, `تبويب تجاري ${v.acc}: ${right}`); break }
       case 'jtype': { const e = v.fx.length ? ruleEntry(v.fx) : null; const exp = !e ? 'لا يُسجَّل' : Object.keys(e.dr).length > 1 ? 'من مذكورين' : Object.keys(e.cr).length > 1 ? 'إلى مذكورين' : 'بسيط';
         expect(g, i, right.indexOf(exp) >= 0, `نوع القيد «${right}» والمتوقع ${exp}`); break }
     }

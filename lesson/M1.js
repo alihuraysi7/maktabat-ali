@@ -8,7 +8,7 @@ function red(n,d){if(d<0){n=-n;d=-d}var g=gcd(n,d);return [n/g,d/g]}
 /* كسر للعرض: إشارة السالب خارج الكسر، والعدد الصحيح بلا مقام */
 function F(n,d){var r=red(n,d);if(r[1]===1)return String(r[0]).replace('-','−');return (r[0]<0?'−':'')+f(Math.abs(r[0]),r[1])}
 function Fr(n,d){return (n<0?'−':'')+f(Math.abs(n),d)} // بلا اختصار
-function T(x,y,s,c,sz,w,a){var ar=/[\u0621-\u064A]/.test(String(s));return '<text x="'+x+'" y="'+y+'" text-anchor="'+(a||'middle')+'"'+(ar?' direction="rtl"':'')+' style="font-size:'+(sz||12)+'px;font-weight:'+(w||700)+';fill:'+(c||INK)+(ar?';unicode-bidi:plaintext':'')+'">'+s+'</text>'}
+function T(x,y,s,c,sz,w,a){var ar=/[\u0621-\u064A]/.test(String(s));return '<text x="'+x+'" y="'+y+'" text-anchor="'+(ar&&a==='end'?'start':ar&&a==='start'?'end':(a||'middle'))+'"'+(ar?' direction="rtl"':'')+' style="font-size:'+(sz||12)+'px;font-weight:'+(w||700)+';fill:'+(c||INK)+(ar?';unicode-bidi:plaintext':'')+'">'+s+'</text>'}
 
 /* ---------- الرسوم ---------- */
 LX.figs.setsNest=function(){var s='';
