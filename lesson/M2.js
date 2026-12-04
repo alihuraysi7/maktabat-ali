@@ -3,16 +3,16 @@
 (function(){
 var LX=window.LX,f=LX.f,m=LX.m,bx=LX.box,fm=LX.fmt,K=LX.kit,opt=K.opt,pt=K.pt,distinct=K.distinct,pick=K.pick;
 var MU='var(--muted,#5a6678)',C='var(--lc)',OR='#c2410c',GR='#0f766e',INK='var(--ink,#1b2433)';
-function T(x,y,s,c,sz,w,a){return '<text x="'+x+'" y="'+y+'" text-anchor="'+(a||'middle')+'" style="font-size:'+(sz||12)+'px;font-weight:'+(w||700)+';fill:'+(c||INK)+'">'+s+'</text>'}
+function T(x,y,s,c,sz,w,a){var ar=/[\u0621-\u064A]/.test(String(s));return '<text x="'+x+'" y="'+y+'" text-anchor="'+(a||'middle')+'"'+(ar?' direction="rtl"':'')+' style="font-size:'+(sz||12)+'px;font-weight:'+(w||700)+';fill:'+(c||INK)+(ar?';unicode-bidi:plaintext':'')+'">'+s+'</text>'}
 function r2(v){return Math.round(v*100)/100}
 
 LX.figs.grid100=function(){var s='',c=14,x0=10,y0=8;for(var i=0;i<10;i++)for(var j=0;j<10;j++){var k=i*10+j;s+='<rect x="'+(x0+j*c)+'" y="'+(y0+i*c)+'" width="'+(c-1)+'" height="'+(c-1)+'" style="fill:'+(i<5&&j<5?C:'color-mix(in srgb,'+MU+' 14%,transparent)')+'"/>'}
   s+=T(250,50,'25 مربعاً من 100',C,13,800)+T(250,74,'25% = 25/100',INK,13,800)+T(250,98,'= 1/4 = 0.25',INK,13,800)+T(250,124,'ثلاث كتابات لقيمة واحدة',MU,11);
   return '<svg viewBox="0 0 360 156" role="img" aria-label="25 من 100">'+s+'</svg>'};
-LX.figs.twoStage=function(){var s='',y=60,X=[40,180,320],V=['5','6','4.8'],L=['السعر الأصلي','بعد +20%','بعد −20%'];
+LX.figs.twoStage=function(){var s='',y=60,X=[40,180,320],V=['5','6','4.8'],L=['السعر الأصلي','بعد الارتفاع','بعد الانخفاض'];
   s+='<line x1="20" y1="'+(y+30)+'" x2="340" y2="'+(y+30)+'" style="stroke:'+MU+';stroke-dasharray:4 3"/>'+T(345,y+34,'5',MU,10,700,'start');
   var H=[50,60,48];X.forEach(function(x,i){s+='<rect x="'+(x-24)+'" y="'+(y+80-H[i])+'" width="48" height="'+H[i]+'" rx="4" style="fill:color-mix(in srgb,'+[MU,GR,OR][i]+' 30%,transparent);stroke:'+[MU,GR,OR][i]+'"/>'+T(x,y+74-H[i],V[i],[INK,GR,OR][i],13,800)+T(x,y+96,L[i],MU,11)});
-  s+=T(110,24,'+20% من 5 = +1',GR,11.5,800)+T(250,24,'−20% من 6 = −1.2',OR,11.5,800);
+  s+=T(110,24,'5 × 1.20 = 6',GR,11.5,800)+T(250,24,'6 × 0.80 = 4.8',OR,11.5,800);
   return '<svg viewBox="0 0 360 166" role="img" aria-label="المرحلتان">'+s+'</svg>'};
 
 var ERR={

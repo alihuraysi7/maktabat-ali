@@ -4,7 +4,7 @@
 (function(){
 var LX=window.LX,f=LX.f,m=LX.m,bx=LX.box,fm=LX.fmt,K=LX.kit,opt=K.opt,pt=K.pt,distinct=K.distinct,pick=K.pick;
 var MU='var(--muted,#5a6678)',C='var(--lc)',OR='#c2410c',GR='#0f766e',INK='var(--ink,#1b2433)';
-function T(x,y,s,c,sz,w,a){return '<text x="'+x+'" y="'+y+'" text-anchor="'+(a||'middle')+'" style="font-size:'+(sz||12)+'px;font-weight:'+(w||700)+';fill:'+(c||INK)+'">'+s+'</text>'}
+function T(x,y,s,c,sz,w,a){var ar=/[\u0621-\u064A]/.test(String(s));return '<text x="'+x+'" y="'+y+'" text-anchor="'+(a||'middle')+'"'+(ar?' direction="rtl"':'')+' style="font-size:'+(sz||12)+'px;font-weight:'+(w||700)+';fill:'+(c||INK)+(ar?';unicode-bidi:plaintext':'')+'">'+s+'</text>'}
 function n(v){return String(v).replace('-','−')}
 /* مصفوفة أو محدد للعرض: الخلايا بالترتيب صفاً صفاً */
 function mat(A,det){var br=det?'2px solid currentColor':'2px solid currentColor';

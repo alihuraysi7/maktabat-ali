@@ -123,6 +123,14 @@ for (const g in LX.gens) {
         const avg = a => a.reduce((s, x) => s + x, 0) / a.length;
         if (v.k === 'width') okk = nums[0] === Math.ceil((v.hi - v.lo) / v.c);
         else if (v.k === 'cum') { let c = 0; v.F.forEach((x, i) => { if (i <= v.j) c += x }); okk = nums[0] === c }
+        else if (v.k === 'rel') okk = Math.abs(nums[0] - v.F[v.j] / v.F.reduce((s, x) => s + x, 0)) < 0.0006;
+        else if (v.k === 'cumq') { const N = v.F.reduce((s, x) => s + x, 0); let c = 0; for (let k = 0; k < v.j; k++) c += v.F[k]; okk = nums[0] === (v.asc ? c : N - c) }
+        else if (v.k === 'wmean') okk = Math.abs(nums[0] - v.x.reduce((s, x, k) => s + x * v.w[k], 0) / v.w.reduce((s, x) => s + x, 0)) < 0.006;
+        else if (v.k === 'svar' || v.k === 'ssd') { const mu = avg(v.a), vr = v.a.reduce((s, x) => s + (x - mu) ** 2, 0) / (v.a.length - 1); okk = Math.abs(nums[0] - (v.k === 'svar' ? vr : Math.sqrt(vr))) < 0.006 }
+        else if (v.k === 'cv') { okk = txt.trim()[0] === (v.a[1] / v.a[0] > v.b[1] / v.b[0] ? 'A' : 'B') }
+        else if (v.k === 'skew2') { const c = (v.m === 'I' ? 1 : 3) * (v.x - v.o) / v.sd; okk = Math.abs(nums[0] - c) < 0.006 && (c > 0 ? /يمين/.test(txt) : /يسار/.test(txt)) }
+        else if (v.k === 'gmed') okk = Math.abs(nums[0] - (v.L + (v.c1 - v.c2) / v.c3 * v.h)) < 0.006;
+        else if (v.k === 'gmode') okk = Math.abs(nums[0] - (v.L + v.d1 / (v.d1 + v.d2) * v.h)) < 0.006;
         else if (v.k === 'angle') okk = Math.abs(nums[0] - v.V[v.j] * 360 / v.V.reduce((s, x) => s + x, 0)) < 0.051;
         else if (v.k === 'median') { const s2 = [...v.a].sort((p, q) => p - q), L = s2.length; const md = L % 2 ? s2[(L - 1) / 2] : (s2[L / 2 - 1] + s2[L / 2]) / 2; okk = Math.abs(nums[0] - md) < 1e-9 }
         else if (v.k === 'mean') okk = Math.abs(nums[0] - avg(v.a)) < 0.006;
@@ -132,6 +140,32 @@ for (const g in LX.gens) {
         else if (v.k === 'cov') { const mx = avg(v.x), my = avg(v.y); okk = Math.abs(nums[0] - v.x.reduce((s, x, k) => s + (x - mx) * (v.y[k] - my), 0) / v.x.length) < 0.006 }
         else if (v.k === 'skew') { const c = (v.mu - v.mo) / v.sd; okk = Math.abs(nums[0] - c) < 0.006 && (c > 0 ? /يمين/.test(txt) : c < 0 ? /يسار/.test(txt) : /متماثل/.test(txt)) }
         expect(g, i, okk, `إحصاء ${v.k}: ${txt.slice(0, 60)} ${ctx}`); break }
+      case 'prob': { const txt = String(right).replace(/<\/span><span>/g, '/').replace(/<[^>]+>/g, ' ').replace(/−/g, '-'); const fr = txt.trim().match(/^(\d+)\/(\d+)$/); const val = fr ? fr[1] / fr[2] : Number((txt.match(/-?\d+(\.\d+)?/) || [NaN])[0]);
+        const fact = k => k <= 1 ? 1 : k * fact(k - 1), Cn = (n, r) => fact(n) / (fact(r) * fact(n - r)); let e;
+        if (v.k === 'simple') e = v.n / v.N;
+        else if (v.k === 'or') { const U = new Set([...v.A, ...v.B]); e = U.size / 6 }
+        else if (v.k === 'draw') { let good = 0, tot = 0; const N = v.r + v.b; for (let i1 = 0; i1 < N; i1++) for (let i2 = 0; i2 < N; i2++) { if (i1 === i2) continue; tot++; const c1 = i1 < v.r ? 'r' : 'b', c2 = i2 < v.r ? 'r' : 'b';
+            if (v.kind === 'bb' ? c1 === 'b' && c2 === 'b' : v.kind === 'br' ? c1 === 'b' && c2 === 'r' : c1 !== c2) good++ } e = good / tot }
+        else if (v.k === 'comb') e = Cn(v.n1, v.r1) * Cn(v.n2, v.r2);
+        else if (v.k === 'ex') e = v.x.reduce((s, x, k) => s + x * v.P[k], 0);
+        else if (v.k === 'bin') { let c = 0; const T = 1 << v.n; for (let mask = 0; mask < T; mask++) { let k = 0, pr = 1; for (let j = 0; j < v.n; j++) { if (mask >> j & 1) { k++; pr *= v.p } else pr *= 1 - v.p } if (k === v.x) c += pr } e = c }
+        else if (v.k === 'binm') e = v.w === 'mean' ? v.n * v.p : v.w === 'var' ? v.n * v.p * (1 - v.p) : Math.sqrt(v.n * v.p * (1 - v.p));
+        else if (v.k === 'norm') { const pdf = t => Math.exp(-t * t / 2) / Math.sqrt(2 * Math.PI), area = (a, b) => { const N = 4000, h = (b - a) / N; let s = pdf(a) + pdf(b); for (let k = 1; k < N; k++) s += (k % 2 ? 4 : 2) * pdf(a + k * h); return s * h / 3 };
+          const za = v.lo == null ? -9 : (v.lo - v.mu) / v.sd, zb = v.hi == null ? 9 : (v.hi - v.mu) / v.sd; e = area(za, zb) }
+        expect(g, i, Math.abs(val - e) < (v.k === 'norm' ? 0.0003 : 0.0006), `احتمال ${v.k}: ${txt.slice(0, 40)} ≠ ${e} ${ctx}`); break }
+      case 'demo': { let e; const dot = (a, b) => a[0] * b[0] + a[1] * b[1];
+        if (v.k === 'den') e = v.P / v.A; else if (v.k === 'house') e = v.P / v.H; else if (v.k === 'inc') e = (v.P2 - v.P) / v.y;
+        else if (v.k === 'rate') e = v.a * 1000 / v.b; else if (v.k === 'nat') e = v.a - v.b;
+        else if (v.k === 'idx') e = v.kind === 'L' ? dot(v.p1, v.q0) / dot(v.p0, v.q0) * 100 : v.kind === 'P' ? dot(v.p1, v.q1) / dot(v.p0, v.q1) * 100 : (v.p1[0] + v.p1[1]) / (v.p0[0] + v.p0[1]) * 100;
+        expect(g, i, Math.abs(a - e) < 0.006, `سكاني ${v.k}: ${a} ≠ ${e} ${ctx}`); break }
+      case 'hyp': { const txt = String(right).replace(/<[^>]+>/g, ' ').replace(/−/g, '-'); const zc = { 0.05: { two: 1.96, one: 1.645 }, 0.01: { two: 2.576, one: 2.326 } }; let okk;
+        const stat = () => (v.xb - v.mu0) / (v.s / Math.sqrt(v.n));
+        if (v.k === 'stat') okk = Math.abs(parseFloat(txt.split('=')[1]) - stat()) < 0.006 && txt.trim()[0] === (v.n > 30 ? 'z' : 't');
+        else if (v.k === 'which') okk = (v.known || v.n > 30) ? txt.trim() === 'z' : txt.indexOf('t') === 0 && txt.indexOf(String(v.n - 1)) > 0;
+        else if (v.k === 'crit') { const c = v.dir === 'two' ? zc[v.a].two : zc[v.a].one; const got = Math.abs(parseFloat(txt.replace('±', ''))); okk = Math.abs(got - c) < 0.006 && (v.dir === 'two' ? /±/.test(txt) : v.dir === 'left' ? /^-/.test(txt.trim()) : /^\d/.test(txt.trim())) }
+        else { const z = v.k === 'dec' ? v.z : stat(); const c = v.dir === 'two' ? zc[v.a].two : zc[v.a].one; const rej = v.dir === 'two' ? Math.abs(z) > c : v.dir === 'right' ? z > c : z < -c;
+          okk = (rej ? /نرفض H₀/.test(txt) && !/لا نرفض/.test(txt) : /لا نرفض/.test(txt)) && (v.k === 'dec' || Math.abs(parseFloat(txt.split('=')[1]) - z) < 0.006) }
+        expect(g, i, okk, `فروض ${v.k}: ${txt.slice(0, 50)} ${ctx}`); break }
       case 'jtype': { const e = v.fx.length ? ruleEntry(v.fx) : null; const exp = !e ? 'لا يُسجَّل' : Object.keys(e.dr).length > 1 ? 'من مذكورين' : Object.keys(e.cr).length > 1 ? 'إلى مذكورين' : 'بسيط';
         expect(g, i, right.indexOf(exp) >= 0, `نوع القيد «${right}» والمتوقع ${exp}`); break }
     }

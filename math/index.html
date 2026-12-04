@@ -99,7 +99,7 @@ var css=''
 +'.lxeb.key{background:var(--surface,#fff);border:2px solid var(--lc)}'
 +'.lxe{direction:ltr;unicode-bidi:isolate;display:inline-block;vertical-align:middle;font-size:1.08em;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.5}.lxe sup{font-size:.7em;line-height:0}.lxeb .lxe{white-space:normal;line-height:2.1}'
 +'.lxe i{font-style:italic;font-family:"Times New Roman",serif;font-size:1.12em}'
-+'.lxf{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em}'
++'.lxeb.lxar{direction:rtl;text-align:start}.lxeb.lxar .lxe{direction:rtl;white-space:normal;unicode-bidi:isolate;text-align:start}'+'.lxf{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em}'
 +'.lxf>span{padding:0 .25em;line-height:1.35}.lxf>span:first-child{border-bottom:1.6px solid currentColor}'
 +'.lxsq{display:inline-flex;align-items:stretch;vertical-align:middle}.lxsq>i{font-style:normal;font-family:inherit;font-size:1.35em;line-height:1;align-self:center;margin-left:-.05em}'
 +'.lxsq>span{border-top:1.6px solid currentColor;padding:2px .25em 0;display:inline-flex;align-items:center}'
@@ -147,7 +147,8 @@ var st=document.createElement('style');st.textContent=css;document.head.appendCh
 function srcTxt(v){return /^[\d\s–\-،,]+$/.test(String(v))?'المحاضرة ص '+AR(v):AR(v)}
 function badges(b){return (b.add?'<span class="lxadd">إضافة توضيحية</span>':'')+(b.src?'<span class="lxsrc">'+srcTxt(b.src)+'</span>':'')}
 function stage(b,n){if(b.quick)return '<div class="lxst"><b>تحقق سريع</b>'+badges(b)+'</div>';var s=b.k==='ex'?(b.part===1?'شاهدني أحل: السؤال':b.part===2?'شاهدني أحل: الحل':'شاهدني أحل'):b.k==='try'?(b.prove?'أثبت فهمك':b.guided?'حل بنفسك (مع تلميح)':'حل بنفسك'):STAGE[b.k];return s?'<div class="lxst"><b>'+s+'</b>'+badges(b)+'</div>':(badges(b)?'<div class="lxst">'+badges(b)+'</div>':'')}
-function steps(arr){return '<ol class="lxsteps">'+arr.map(function(s){return '<li><div>'+(s[0]?(/^<(div|table)/.test(s[0])?'<div class="lxraw">'+s[0]+'</div>':LX.eq(s[0])):'')+(s[1]?'<span class="lxwhy">'+s[1]+'</span>':'')+'</div></li>'}).join('')+'</ol>'}
+function hasAr(x){return /[\u0621-\u064A]/.test(String(x).replace(/<[^>]+>/g,''))}
+function steps(arr){return '<ol class="lxsteps">'+arr.map(function(s){return '<li><div>'+(s[0]?(/^<(div|table)/.test(s[0])?'<div class="lxraw">'+s[0]+'</div>':hasAr(s[0])?'<div class="lxeb lxar"><span class="lxe" dir="rtl">'+s[0]+'</span></div>':LX.eq(s[0])):'')+(s[1]?'<span class="lxwhy">'+s[1]+'</span>':'')+'</div></li>'}).join('')+'</ol>'}
 LX.steps=steps;
 function table(head,rows,cls){return '<table class="lxtbl '+(cls||'')+'"><thead><tr>'+head.map(function(h){return '<th>'+h+'</th>'}).join('')+'</tr></thead><tbody>'
   +rows.map(function(r){return '<tr>'+r.map(function(c,i){return '<td'+(i===0&&cls==='sym'?' class="s"':'')+'>'+c+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table>'}
@@ -421,6 +422,8 @@ K.num=function(v){return Number(v).toLocaleString('en-US')};
 /* مصفوفة أو محدد (det=1) للعرض: الخلايا صفاً صفاً */
 K.mat=function(A,det){var br='2px solid currentColor';return '<span style="display:inline-block;vertical-align:middle;direction:ltr;margin:0 .2em;padding:0 3px;border-left:'+br+';border-right:'+br+';'+(det?'':'border-radius:6px;')+'"><table style="border-collapse:collapse;font-size:.95em">'
   +A.map(function(r){return '<tr>'+r.map(function(c){return '<td style="padding:0 .35em;text-align:center">'+(typeof c==='number'?String(c).replace('-','−'):c)+'</td>'}).join('')+'</tr>'}).join('')+'</table></span>'};
+/* سؤال من بنك أسئلة المقرر: [السؤال، الخيارات، رقم الصحيح، التعليل، المصدر] */
+K.bank=function(R,B){var x=R.pick(B);var o=x[1].map(function(t,i){return K.opt(t,i===x[2]?null:'x')});return {q:(x[4]?'<span class="lxsrc">'+x[4]+'</span> ':'')+x[0],o:o,steps:[['',x[3]||'']],ans:x[1][x[2]]}};
 K.four=function(right,wrongs){var o=[K.opt(right)];wrongs.forEach(function(w){o.push(K.opt(w[0],w[1]||'x'))});return K.distinct(o).slice(0,4)};
 })();
 
@@ -434,7 +437,7 @@ function red(n,d){if(d<0){n=-n;d=-d}var g=gcd(n,d);return [n/g,d/g]}
 /* كسر للعرض: إشارة السالب خارج الكسر، والعدد الصحيح بلا مقام */
 function F(n,d){var r=red(n,d);if(r[1]===1)return String(r[0]).replace('-','−');return (r[0]<0?'−':'')+f(Math.abs(r[0]),r[1])}
 function Fr(n,d){return (n<0?'−':'')+f(Math.abs(n),d)} // بلا اختصار
-function T(x,y,s,c,sz,w,a){return '<text x="'+x+'" y="'+y+'" text-anchor="'+(a||'middle')+'" style="font-size:'+(sz||12)+'px;font-weight:'+(w||700)+';fill:'+(c||INK)+'">'+s+'</text>'}
+function T(x,y,s,c,sz,w,a){var ar=/[\u0621-\u064A]/.test(String(s));return '<text x="'+x+'" y="'+y+'" text-anchor="'+(a||'middle')+'"'+(ar?' direction="rtl"':'')+' style="font-size:'+(sz||12)+'px;font-weight:'+(w||700)+';fill:'+(c||INK)+(ar?';unicode-bidi:plaintext':'')+'">'+s+'</text>'}
 
 /* ---------- الرسوم ---------- */
 LX.figs.setsNest=function(){var s='';
@@ -717,16 +720,16 @@ LX.lessons.M1={id:'M1',title:'الأعداد والعمليات عليها',unit
 (function(){
 var LX=window.LX,f=LX.f,m=LX.m,bx=LX.box,fm=LX.fmt,K=LX.kit,opt=K.opt,pt=K.pt,distinct=K.distinct,pick=K.pick;
 var MU='var(--muted,#5a6678)',C='var(--lc)',OR='#c2410c',GR='#0f766e',INK='var(--ink,#1b2433)';
-function T(x,y,s,c,sz,w,a){return '<text x="'+x+'" y="'+y+'" text-anchor="'+(a||'middle')+'" style="font-size:'+(sz||12)+'px;font-weight:'+(w||700)+';fill:'+(c||INK)+'">'+s+'</text>'}
+function T(x,y,s,c,sz,w,a){var ar=/[\u0621-\u064A]/.test(String(s));return '<text x="'+x+'" y="'+y+'" text-anchor="'+(a||'middle')+'"'+(ar?' direction="rtl"':'')+' style="font-size:'+(sz||12)+'px;font-weight:'+(w||700)+';fill:'+(c||INK)+(ar?';unicode-bidi:plaintext':'')+'">'+s+'</text>'}
 function r2(v){return Math.round(v*100)/100}
 
 LX.figs.grid100=function(){var s='',c=14,x0=10,y0=8;for(var i=0;i<10;i++)for(var j=0;j<10;j++){var k=i*10+j;s+='<rect x="'+(x0+j*c)+'" y="'+(y0+i*c)+'" width="'+(c-1)+'" height="'+(c-1)+'" style="fill:'+(i<5&&j<5?C:'color-mix(in srgb,'+MU+' 14%,transparent)')+'"/>'}
   s+=T(250,50,'25 مربعاً من 100',C,13,800)+T(250,74,'25% = 25/100',INK,13,800)+T(250,98,'= 1/4 = 0.25',INK,13,800)+T(250,124,'ثلاث كتابات لقيمة واحدة',MU,11);
   return '<svg viewBox="0 0 360 156" role="img" aria-label="25 من 100">'+s+'</svg>'};
-LX.figs.twoStage=function(){var s='',y=60,X=[40,180,320],V=['5','6','4.8'],L=['السعر الأصلي','بعد +20%','بعد −20%'];
+LX.figs.twoStage=function(){var s='',y=60,X=[40,180,320],V=['5','6','4.8'],L=['السعر الأصلي','بعد الارتفاع','بعد الانخفاض'];
   s+='<line x1="20" y1="'+(y+30)+'" x2="340" y2="'+(y+30)+'" style="stroke:'+MU+';stroke-dasharray:4 3"/>'+T(345,y+34,'5',MU,10,700,'start');
   var H=[50,60,48];X.forEach(function(x,i){s+='<rect x="'+(x-24)+'" y="'+(y+80-H[i])+'" width="48" height="'+H[i]+'" rx="4" style="fill:color-mix(in srgb,'+[MU,GR,OR][i]+' 30%,transparent);stroke:'+[MU,GR,OR][i]+'"/>'+T(x,y+74-H[i],V[i],[INK,GR,OR][i],13,800)+T(x,y+96,L[i],MU,11)});
-  s+=T(110,24,'+20% من 5 = +1',GR,11.5,800)+T(250,24,'−20% من 6 = −1.2',OR,11.5,800);
+  s+=T(110,24,'5 × 1.20 = 6',GR,11.5,800)+T(250,24,'6 × 0.80 = 4.8',OR,11.5,800);
   return '<svg viewBox="0 0 360 166" role="img" aria-label="المرحلتان">'+s+'</svg>'};
 
 var ERR={
@@ -879,7 +882,7 @@ LX.lessons.M2={id:'M2',title:'النسبة المئوية',units:U,errors:ERR,pd
 (function(){
 var LX=window.LX,f=LX.f,m=LX.m,bx=LX.box,fm=LX.fmt,K=LX.kit,opt=K.opt,pt=K.pt,distinct=K.distinct,pick=K.pick;
 var MU='var(--muted,#5a6678)',C='var(--lc)',OR='#c2410c',GR='#0f766e',INK='var(--ink,#1b2433)';
-function T(x,y,s,c,sz,w,a){return '<text x="'+x+'" y="'+y+'" text-anchor="'+(a||'middle')+'" style="font-size:'+(sz||12)+'px;font-weight:'+(w||700)+';fill:'+(c||INK)+'">'+s+'</text>'}
+function T(x,y,s,c,sz,w,a){var ar=/[\u0621-\u064A]/.test(String(s));return '<text x="'+x+'" y="'+y+'" text-anchor="'+(a||'middle')+'"'+(ar?' direction="rtl"':'')+' style="font-size:'+(sz||12)+'px;font-weight:'+(w||700)+';fill:'+(c||INK)+(ar?';unicode-bidi:plaintext':'')+'">'+s+'</text>'}
 function n(v){return String(v).replace('-','−')}
 /* مصفوفة أو محدد للعرض: الخلايا بالترتيب صفاً صفاً */
 function mat(A,det){var br=det?'2px solid currentColor':'2px solid currentColor';
@@ -1051,7 +1054,7 @@ LX.lessons.M3={id:'M3',title:'المصفوفات والمحددات',units:U,err
 var LX=window.LX,f=LX.f,sq=LX.sq,m=LX.m,bx=LX.box,fm=LX.fmt,K=LX.kit,opt=K.opt,pt=K.pt,distinct=K.distinct,pick=K.pick,sg=K.sg,mat=K.mat;
 var MU='var(--muted,#5a6678)',C='var(--lc)',OR='#c2410c',GR='#0f766e',INK='var(--ink,#1b2433)';
 var X='<i>x</i>',Y='<i>y</i>',Z='<i>z</i>';
-function T(x,y,s,c,sz,w,a){return '<text x="'+x+'" y="'+y+'" text-anchor="'+(a||'middle')+'" style="font-size:'+(sz||12)+'px;font-weight:'+(w||700)+';fill:'+(c||INK)+'">'+s+'</text>'}
+function T(x,y,s,c,sz,w,a){var ar=/[\u0621-\u064A]/.test(String(s));return '<text x="'+x+'" y="'+y+'" text-anchor="'+(a||'middle')+'"'+(ar?' direction="rtl"':'')+' style="font-size:'+(sz||12)+'px;font-weight:'+(w||700)+';fill:'+(c||INK)+(ar?';unicode-bidi:plaintext':'')+'">'+s+'</text>'}
 function n(v){return String(v).replace('-','−')}
 function term(c,v,first){if(c===0)return '';var s=c<0?(first?'−':' − '):(first?'':' + ');var a=Math.abs(c);return s+(a===1&&v?'':a)+(v||'')}
 function lhs(a,b,v1,v2){return (term(a,v1,true)+term(b,v2,!a))||'0'}
@@ -1508,7 +1511,7 @@ LX.lessons.M5={id:'M5',units:U,errors:ERR,pdf:'pdf/l5-learn.pdf',pdfReview:'pdf/
 var LX=window.LX,f=LX.f,sq=LX.sq,m=LX.m,bx=LX.box,fm=LX.fmt,K=LX.kit,opt=K.opt,pt=K.pt,distinct=K.distinct,pick=K.pick;
 var MU='var(--muted,#5a6678)',C='var(--lc)',OR='#c2410c',GR='#0f766e',INK='var(--ink,#1b2433)';
 var XB='<i>x̄</i>',S='Σ';
-function T(x,y,s,c,sz,w,a){return '<text x="'+x+'" y="'+y+'" text-anchor="'+(a||'middle')+'" style="font-size:'+(sz||12)+'px;font-weight:'+(w||700)+';fill:'+(c||INK)+'">'+s+'</text>'}
+function T(x,y,s,c,sz,w,a){var ar=/[\u0621-\u064A]/.test(String(s));return '<text x="'+x+'" y="'+y+'" text-anchor="'+(a||'middle')+'"'+(ar?' direction="rtl"':'')+' style="font-size:'+(sz||12)+'px;font-weight:'+(w||700)+';fill:'+(c||INK)+(ar?';unicode-bidi:plaintext':'')+'">'+s+'</text>'}
 function n(v){return String(v).replace('-','−')}
 function mean(a){return a.reduce(function(s,x){return s+x},0)/a.length}
 

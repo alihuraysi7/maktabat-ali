@@ -56,7 +56,7 @@ var css=''
 +'.lxeb.key{background:var(--surface,#fff);border:2px solid var(--lc)}'
 +'.lxe{direction:ltr;unicode-bidi:isolate;display:inline-block;vertical-align:middle;font-size:1.08em;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.5}.lxe sup{font-size:.7em;line-height:0}.lxeb .lxe{white-space:normal;line-height:2.1}'
 +'.lxe i{font-style:italic;font-family:"Times New Roman",serif;font-size:1.12em}'
-+'.lxf{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em}'
++'.lxeb.lxar{direction:rtl;text-align:start}.lxeb.lxar .lxe{direction:rtl;white-space:normal;unicode-bidi:isolate;text-align:start}'+'.lxf{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em}'
 +'.lxf>span{padding:0 .25em;line-height:1.35}.lxf>span:first-child{border-bottom:1.6px solid currentColor}'
 +'.lxsq{display:inline-flex;align-items:stretch;vertical-align:middle}.lxsq>i{font-style:normal;font-family:inherit;font-size:1.35em;line-height:1;align-self:center;margin-left:-.05em}'
 +'.lxsq>span{border-top:1.6px solid currentColor;padding:2px .25em 0;display:inline-flex;align-items:center}'
@@ -104,7 +104,8 @@ var st=document.createElement('style');st.textContent=css;document.head.appendCh
 function srcTxt(v){return /^[\d\s–\-،,]+$/.test(String(v))?'المحاضرة ص '+AR(v):AR(v)}
 function badges(b){return (b.add?'<span class="lxadd">إضافة توضيحية</span>':'')+(b.src?'<span class="lxsrc">'+srcTxt(b.src)+'</span>':'')}
 function stage(b,n){if(b.quick)return '<div class="lxst"><b>تحقق سريع</b>'+badges(b)+'</div>';var s=b.k==='ex'?(b.part===1?'شاهدني أحل: السؤال':b.part===2?'شاهدني أحل: الحل':'شاهدني أحل'):b.k==='try'?(b.prove?'أثبت فهمك':b.guided?'حل بنفسك (مع تلميح)':'حل بنفسك'):STAGE[b.k];return s?'<div class="lxst"><b>'+s+'</b>'+badges(b)+'</div>':(badges(b)?'<div class="lxst">'+badges(b)+'</div>':'')}
-function steps(arr){return '<ol class="lxsteps">'+arr.map(function(s){return '<li><div>'+(s[0]?(/^<(div|table)/.test(s[0])?'<div class="lxraw">'+s[0]+'</div>':LX.eq(s[0])):'')+(s[1]?'<span class="lxwhy">'+s[1]+'</span>':'')+'</div></li>'}).join('')+'</ol>'}
+function hasAr(x){return /[\u0621-\u064A]/.test(String(x).replace(/<[^>]+>/g,''))}
+function steps(arr){return '<ol class="lxsteps">'+arr.map(function(s){return '<li><div>'+(s[0]?(/^<(div|table)/.test(s[0])?'<div class="lxraw">'+s[0]+'</div>':hasAr(s[0])?'<div class="lxeb lxar"><span class="lxe" dir="rtl">'+s[0]+'</span></div>':LX.eq(s[0])):'')+(s[1]?'<span class="lxwhy">'+s[1]+'</span>':'')+'</div></li>'}).join('')+'</ol>'}
 LX.steps=steps;
 function table(head,rows,cls){return '<table class="lxtbl '+(cls||'')+'"><thead><tr>'+head.map(function(h){return '<th>'+h+'</th>'}).join('')+'</tr></thead><tbody>'
   +rows.map(function(r){return '<tr>'+r.map(function(c,i){return '<td'+(i===0&&cls==='sym'?' class="s"':'')+'>'+c+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table>'}
@@ -378,6 +379,8 @@ K.num=function(v){return Number(v).toLocaleString('en-US')};
 /* مصفوفة أو محدد (det=1) للعرض: الخلايا صفاً صفاً */
 K.mat=function(A,det){var br='2px solid currentColor';return '<span style="display:inline-block;vertical-align:middle;direction:ltr;margin:0 .2em;padding:0 3px;border-left:'+br+';border-right:'+br+';'+(det?'':'border-radius:6px;')+'"><table style="border-collapse:collapse;font-size:.95em">'
   +A.map(function(r){return '<tr>'+r.map(function(c){return '<td style="padding:0 .35em;text-align:center">'+(typeof c==='number'?String(c).replace('-','−'):c)+'</td>'}).join('')+'</tr>'}).join('')+'</table></span>'};
+/* سؤال من بنك أسئلة المقرر: [السؤال، الخيارات، رقم الصحيح، التعليل، المصدر] */
+K.bank=function(R,B){var x=R.pick(B);var o=x[1].map(function(t,i){return K.opt(t,i===x[2]?null:'x')});return {q:(x[4]?'<span class="lxsrc">'+x[4]+'</span> ':'')+x[0],o:o,steps:[['',x[3]||'']],ans:x[1][x[2]]}};
 K.four=function(right,wrongs){var o=[K.opt(right)];wrongs.forEach(function(w){o.push(K.opt(w[0],w[1]||'x'))});return K.distinct(o).slice(0,4)};
 })();
 
