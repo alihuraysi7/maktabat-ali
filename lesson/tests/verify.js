@@ -60,7 +60,7 @@ for (const g in LX.gens) {
       case 'sp': { const rx = v.x.every(n => Number.isInteger(n) && n <= v.x.length) ? v.x : ranks(v.x), ry = v.y.every(n => Number.isInteger(n) && n <= v.y.length) ? v.y : ranks(v.y);
         const val = pearson(rx, ry); expect(g, i, close(a, val, 0.003, 0.002), `rs ${a} ≠ ${val.toFixed(3)} ${ctx}`); break }
       case 'reg': { const val = v.a + v.b * v.x; expect(g, i, close(a, val, 0.001, 0.006), `ŷ ${a} ≠ ${val}`); break }
-      case 'rread': { const s = Math.abs(v.v) > 1 ? 'خاطئة' : (v.v > 0 ? 'طردية' : 'عكسية') + ' ' + (Math.abs(v.v) >= 0.7 ? 'قوية' : Math.abs(v.v) >= 0.3 ? 'متوسطة' : 'ضعيفة');
+      case 'rread': { const s = Math.abs(v.v) > 1 ? 'خاطئة' : (v.v > 0 ? 'طردية' : 'عكسية') + ' ' + (Math.abs(v.v) >= 0.7 ? 'قوية' : Math.abs(v.v) >= 0.5 ? 'متوسطة' : 'ضعيفة');
         expect(g, i, right.indexOf(s.split(' ')[0]) >= 0 && (Math.abs(v.v) > 1 || right.indexOf(s.split(' ')[1]) >= 0), `r=${v.v}: «${right}» والمتوقع ${s}`); break }
       case 'scatter': { const r = pearson(v.pts.map(p => p[0]), v.pts.map(p => p[1]));
         const okk = { pos: r >= 0.7, neg: r <= -0.7, none: Math.abs(r) < 0.45, wpos: r > 0.05 && r < 0.75 }[v.kind]; expect(g, i, okk, `scatter ${v.kind} r=${r.toFixed(2)}`); break }
@@ -82,7 +82,7 @@ const EX = [
   ['M5 مثال ١ C′(20)', d1(x => x * x / 5 + 200 * x + 3000, 20), 208], ['M5 مثال ١ R′(20)', d1(x => x * x / 20 + 350 * x, 20), 352],
   ['M5 مثال ٢', argmin(x => -((1000 - 5 * x) * x - (300 * x + 13000)), 0, 200), 70], ['M5 مثال ٣', argmin(x => -((80 - 0.02 * x) * x - (50 * x + 1000)), 0, 4000), 750],
   ['M5 مثال ٤', argmin(x => x * x - 6 * x + 20, 0, 10), 3], ['M5 مثال ٥', argmin(x => 90 / x + x / 40, 1, 500), 60], ['M5 مثال ٦', argmin(x => (x * x + 500 * x + 10000) / x, 1, 1000), 100],
-  ['S4 مثال الطلاب', pearson([1, 2, 3, 4, 5], [2, 1, 4, 3, 5]), 0.8], ['S4 الانحدار', 3.26 + 0.36 * 11, 7.22]];
+  ['S4 مثال الطلاب', pearson([1, 2, 3, 4, 5], [2, 1, 4, 3, 5]), 0.8], ['S4 مثال المحاضرة ١', 1 - 6 * 8 / (5 * 24), 0.6], ['S4 مثال المحاضرة ٢', +(1 - 6 * 10 / (10 * 99)).toFixed(2), 0.94], ['S4 الانحدار', 3.26 + 0.36 * 11, 7.22]];
 EX.forEach(([n, got, exp]) => { checked++; if (!close(got, exp, 0.005, 0.01)) fails.push(`${n}: ${got} ≠ ${exp}`) });
 // أمثلة المحاسبة عبر محرك القواعد
 [[['البنك', 500000], ['رأس المال', 500000]], [['الآلات', 45000], ['السيارات', 105000], ['البنك', -150000]], [['مصروف إيجار المبنى', 5000], ['البنك', -5000]], [['الصندوق', 10000], ['إيراد الخدمات', 10000]]]
