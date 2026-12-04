@@ -2,8 +2,14 @@
 import os, sys, mimetypes, subprocess
 exec(open('/tmp/mkpdf2.py').read().split("BANK =")[0])
 from playwright.sync_api import sync_playwright
-root = '/home/claude/maktabat-ali/quant'; LID = sys.argv[1] if len(sys.argv) > 1 else 'L6'
-META = {'course': 'الأساليب الكمية في الإدارة', 'lec': 'المحاضرة السادسة', 'title': 'تقنيات التحليل الكمي في إدارة المخزون'}
+CFG = {
+ 'L6': ('quant', '#lec-6', {'course': 'الأساليب الكمية في الإدارة', 'lec': 'المحاضرة السادسة', 'title': 'تقنيات التحليل الكمي في إدارة المخزون'}),
+ 'M5': ('math', '#l5', {'course': 'الرياضيات العامة 101', 'lec': 'المحاضرة الخامسة', 'title': 'الاشتقاق والتحليل الحدّي'}),
+ 'S4': ('stats', '#unit-4', {'course': 'مبادئ الإحصاء', 'lec': 'الوحدة الرابعة', 'title': 'قياس العلاقات بين المتغيرات: الارتباط ومعامل سبيرمان'}),
+ 'A6': ('acc', '#/lec/6', {'course': 'مبادئ المحاسبة', 'lec': 'المحاضرة السادسة', 'title': 'النظام المحاسبي ودفتر اليومية'}),
+}
+LID = sys.argv[1] if len(sys.argv) > 1 else 'L6'
+APP, HASH, META = CFG[LID]; root = f'/home/claude/maktabat-ali/{APP}'
 AR = lambda n: ''.join('٠١٢٣٤٥٦٧٨٩'[int(c)] if c.isdigit() else c for c in str(n))
 
 def handler(route):
@@ -64,19 +70,20 @@ html,body{background:#fff!important;margin:0!important;padding:0!important}
 .pmark{color:#fff;font-size:1px;position:absolute}.psum{break-inside:avoid;margin-bottom:6px}.psum ul{margin:2px 0}
 '''
 FOOT = '<div style="font-size:9px;width:100%;text-align:center;color:#888"><span class="pageNumber"></span> / <span class="totalPages"></span></div>'
-OUT = {'core': f'{LID}-learn.pdf', 'review': f'{LID}-review.pdf', 'bank': f'{LID}-bank.pdf'}
+
 
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome')
     ctx = b.new_context(viewport={'width': 900, 'height': 1200}); ctx.route('**/*', handler); pg = ctx.new_page()
     errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
-    pg.goto('http://app.local/index.html#lec-6'); pg.wait_for_timeout(600)
+    pg.goto('http://app.local/index.html' + HASH); pg.wait_for_timeout(800)
+    OUT = pg.evaluate(f"(()=>{{const L=LX.lessons['{LID}'];return {{core:L.pdf,review:L.pdfReview,bank:L.pdfBank}}}})()")
     pg.evaluate("([css])=>{const st=document.createElement('style');st.textContent=css;document.head.appendChild(st)}", [CSS])
     n = pg.evaluate(f"LX.lessons['{LID}'].units.length")
     for part, fname in OUT.items():
-        out = f'{root}/pdf/{fname}'; meta = dict(META)
+        out = f'{root}/{fname}'; meta = dict(META)
         for rnd in (1, 2) if part == 'core' else (1,):
-            pg.evaluate("([id,meta,part])=>{document.body.innerHTML='<div id=\"pr\" class=\"wrap hue6 lx\" dir=\"rtl\">'+LX.renderPrint(id,meta,part)+'</div>'}", [LID, meta, part])
+            pg.evaluate("([id,meta,part])=>{document.body.innerHTML='<div id=\"pr\" class=\"lx\" dir=\"rtl\">'+LX.renderPrint(id,meta,part)+'</div>'}", [LID, meta, part])
             pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(700)
             pg.pdf(path=out, format='A4', print_background=True, margin={'top': '12mm', 'bottom': '14mm', 'left': '12mm', 'right': '12mm'},
                    display_header_footer=True, header_template='<span></span>', footer_template=FOOT, outline=True)
