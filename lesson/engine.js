@@ -27,7 +27,7 @@ function load(id){try{return JSON.parse(localStorage.getItem('lsn:'+id))||{}}cat
 function store(id,s){try{localStorage.setItem('lsn:'+id,JSON.stringify(s))}catch(e){}}
 var NEED=3; /* عدد الإجابات الصحيحة المستقلة لإتقان الوحدة */
 
-var STAGE={goal:'الهدف',pre:'تذكير بما تحتاجه',problem:'المشكلة',idea:'الفكرة بالكلام',terms:'المصطلحات والرموز',
+var STAGE={discover:'اكتشف بنفسك',predict:'توقّع أولاً',withme:'حل معي',goal:'الهدف',pre:'تذكير بما تحتاجه',problem:'المشكلة',idea:'الفكرة بالكلام',terms:'المصطلحات والرموز',
   build:'بناء القانون',ex:'مثال محلول',try:'حاول بنفسك',errs:'أخطاء شائعة',sum:'الخلاصة'};
 
 /* ---------- CSS ---------- */
@@ -96,12 +96,12 @@ var css=''
 +'.lxchips button[aria-pressed="true"]{border-color:var(--lc);background:var(--lc);color:#fff}'
 +'.lxbar{height:8px;border-radius:99px;background:var(--chip);overflow:hidden;margin:4px 0}.lxbar i{display:block;height:100%;background:var(--ok)}'
 +'.lxmap td a{font-weight:700;white-space:nowrap}'
-+'.lxcards{display:grid;gap:8px;margin:6px 0}.lxcard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--zebra)}'+'.lxcard .sy{grid-row:span 3;min-width:48px;min-height:48px;border-radius:12px;background:var(--surface);border:2px solid var(--lc);display:grid;place-items:center;font-weight:800;direction:ltr;font-size:18px;padding:0 6px;font-family:"Times New Roman",serif;font-style:italic}'+'.lxcard .nm{font-weight:800}.lxcard .mn{font-size:15.5px;line-height:1.8}.lxcard .xm{font-size:14px;color:var(--muted)}'+'.lxgv{display:grid;gap:6px;margin:6px 0}.lxgv>div{display:flex;align-items:center;gap:10px;background:var(--zebra);border-radius:10px;padding:6px 10px}.lxgv .sy{flex:none;min-width:38px;text-align:center;font-weight:800;direction:ltr;font-family:"Times New Roman",serif;font-style:italic;font-size:17px;color:var(--lc)}.lxgv .mn{flex:1;font-size:15px}.lxgv .v{flex:none;font-weight:800;direction:ltr}'+'.lxerr{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 8px}.lxerr>div{padding:7px 12px;font-size:15.5px}.lxerr .x{background:var(--bad-soft)}.lxerr .x b{color:var(--bad)}.lxerr .w{color:var(--muted);font-size:14.5px}.lxerr .o{background:var(--ok-soft)}.lxerr .o b{color:var(--ok)}'+'.lxview{display:flex;gap:4px;align-items:center}.lxview button{min-height:32px;padding:0 10px;border:1.5px solid var(--line);background:var(--surface);border-radius:10px;font-weight:700;font-size:14px;color:var(--muted)}.lxview button[aria-pressed="true"]{border-color:var(--lc);color:var(--lc);background:var(--accent-soft)}'+'.lxprog{display:flex;gap:4px;margin:0 0 10px}.lxprog i{flex:1;height:7px;border-radius:99px;background:var(--chip);cursor:pointer}.lxprog i.d{background:color-mix(in srgb,var(--lc) 40%,var(--chip))}.lxprog i.c{background:var(--lc)}'+'.lxslide{animation:lxIn .3s ease-out both}@keyframes lxIn{from{opacity:0;transform:translateX(-12px)}}@media(prefers-reduced-motion:reduce){.lxslide{animation:none}}'+'.lxnav .cnt{flex:none;align-self:center;color:var(--muted);font-weight:700;font-size:14px;min-width:56px;text-align:center}'+'.lxnum{display:flex;gap:8px;margin:8px 0}.lxnum input{flex:1;min-width:0;min-height:46px;border:1.5px solid var(--line);border-radius:12px;padding:6px 12px;font:inherit;font-size:17px;direction:ltr;text-align:center;background:var(--surface);color:var(--ink)}.lxnum .btn{flex:none}'+'.lxlink{background:none;border:0;color:var(--lc);font-weight:700;text-decoration:underline;padding:4px 0;font-size:14.5px}'+'.lxheadrow{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}.lxhead .dpdf{flex:none;padding:4px 10px;font-size:13px;min-height:32px;display:inline-flex;align-items:center}.lxhead{padding:10px 14px;margin-bottom:10px}.lxhead h2{font-size:clamp(19px,5vw,24px);margin:4px 0 8px}.lxhead .lxprog{margin:0}'+'@media print{.lxmodes,.lxunits,.lxnav,.lxrow,.lxsim input{display:none!important}}';
++'.lxcards{display:grid;gap:8px;margin:6px 0}.lxcard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--zebra)}'+'.lxcard .sy{grid-row:span 3;min-width:48px;min-height:48px;border-radius:12px;background:var(--surface);border:2px solid var(--lc);display:grid;place-items:center;font-weight:800;direction:ltr;font-size:18px;padding:0 6px;font-family:"Times New Roman",serif;font-style:italic}'+'.lxcard .nm{font-weight:800}.lxcard .mn{font-size:15.5px;line-height:1.8}.lxcard .xm{font-size:14px;color:var(--muted)}'+'.lxgv{display:grid;gap:6px;margin:6px 0}.lxgv>div{display:flex;align-items:center;gap:10px;background:var(--zebra);border-radius:10px;padding:6px 10px}.lxgv .sy{flex:none;min-width:38px;text-align:center;font-weight:800;direction:ltr;font-family:"Times New Roman",serif;font-style:italic;font-size:17px;color:var(--lc)}.lxgv .mn{flex:1;font-size:15px}.lxgv .v{flex:none;font-weight:800;direction:ltr}'+'.lxerr{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 8px}.lxerr>div{padding:7px 12px;font-size:15.5px}.lxerr .x{background:var(--bad-soft)}.lxerr .x b{color:var(--bad)}.lxerr .w{color:var(--muted);font-size:14.5px}.lxerr .o{background:var(--ok-soft)}.lxerr .o b{color:var(--ok)}'+'.lxview{display:flex;gap:4px;align-items:center}.lxview button{min-height:32px;padding:0 10px;border:1.5px solid var(--line);background:var(--surface);border-radius:10px;font-weight:700;font-size:14px;color:var(--muted)}.lxview button[aria-pressed="true"]{border-color:var(--lc);color:var(--lc);background:var(--accent-soft)}'+'.lxprog{display:flex;gap:4px;margin:0 0 10px}.lxprog i{flex:1;height:7px;border-radius:99px;background:var(--chip);cursor:pointer}.lxprog i.d{background:color-mix(in srgb,var(--lc) 40%,var(--chip))}.lxprog i.c{background:var(--lc)}'+'.lxslide{animation:lxIn .3s ease-out both}@keyframes lxIn{from{opacity:0;transform:translateX(-12px)}}@media(prefers-reduced-motion:reduce){.lxslide{animation:none}}'+'.lxnav .cnt{flex:none;align-self:center;color:var(--muted);font-weight:700;font-size:14px;min-width:56px;text-align:center}'+'.lxnum{display:flex;gap:8px;margin:8px 0}.lxnum input{flex:1;min-width:0;min-height:46px;border:1.5px solid var(--line);border-radius:12px;padding:6px 12px;font:inherit;font-size:17px;direction:ltr;text-align:center;background:var(--surface);color:var(--ink)}.lxnum .btn{flex:none}'+'.lxlink{background:none;border:0;color:var(--lc);font-weight:700;text-decoration:underline;padding:4px 0;font-size:14.5px}'+'.lxheadrow{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}.lxhead .dpdf{flex:none;padding:4px 10px;font-size:13px;min-height:32px;display:inline-flex;align-items:center}.lxhead{padding:10px 14px;margin-bottom:10px}.lxhead h2{font-size:clamp(19px,5vw,24px);margin:4px 0 8px}.lxhead .lxprog{margin:0}'+'.lxwm{list-style:none;margin:8px 0;padding:0;display:grid;gap:10px;counter-reset:w}.lxwm>li{border:1px solid var(--line);border-radius:12px;padding:8px 12px;counter-increment:w}.lxwm>li::before{content:"الخطوة " counter(w);display:inline-block;font-size:12.5px;font-weight:800;color:var(--lc)}.lxwq{margin:2px 0}'+'section.predict .lxpwhy{margin-top:8px}.lxsim .ask,.discover .ask{font-weight:800;color:var(--lc)}.discover input[type=range]{direction:ltr;width:100%;accent-color:var(--lc);height:30px}.discover label{display:block;font-weight:700;font-size:14.5px;margin-top:8px}.lxafter{margin-top:8px}'+'.lxmore{border:1.5px dashed var(--line);border-radius:14px;margin:0 0 12px;background:var(--surface)}.lxmore>summary{cursor:pointer;padding:10px 14px;font-weight:800;color:var(--lc);font-size:15px}.lxmore>.lxb{border:0;margin:0;padding-top:0}'+'.lxgoal{margin:0 0 8px;font-size:14.5px;color:var(--muted);line-height:1.8}'+'@media print{.lxmodes,.lxunits,.lxnav,.lxrow,.lxsim input{display:none!important}}';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 
 /* ---------- عرض الكتل ---------- */
 function badges(b){return (b.add?'<span class="lxadd">إضافة توضيحية</span>':'')+(b.src?'<span class="lxsrc">المحاضرة ص '+AR(b.src)+'</span>':'')}
-function stage(b,n){var s=b.k==='ex'&&b.part?(b.part===1?'مثال: السؤال':'مثال: الحل'):STAGE[b.k];return s?'<div class="lxst"><b>'+s+'</b>'+badges(b)+'</div>':(badges(b)?'<div class="lxst">'+badges(b)+'</div>':'')}
+function stage(b,n){if(b.quick)return '<div class="lxst"><b>تحقق سريع</b>'+badges(b)+'</div>';var s=b.k==='ex'?(b.part===1?'شاهدني أحل: السؤال':b.part===2?'شاهدني أحل: الحل':'شاهدني أحل'):b.k==='try'?(b.prove?'أثبت فهمك':b.guided?'حل بنفسك (مع تلميح)':'حل بنفسك'):STAGE[b.k];return s?'<div class="lxst"><b>'+s+'</b>'+badges(b)+'</div>':(badges(b)?'<div class="lxst">'+badges(b)+'</div>':'')}
 function steps(arr){return '<ol class="lxsteps">'+arr.map(function(s){return '<li><div>'+(s[0]?LX.eq(s[0]):'')+(s[1]?'<span class="lxwhy">'+s[1]+'</span>':'')+'</div></li>'}).join('')+'</ol>'}
 LX.steps=steps;
 function table(head,rows,cls){return '<table class="lxtbl '+(cls||'')+'"><thead><tr>'+head.map(function(h){return '<th>'+h+'</th>'}).join('')+'</tr></thead><tbody>'
@@ -128,8 +128,8 @@ function exS(b,recap){
   if(b.check)h+='<span class="lxtag">تحقّق سريع</span><p>'+b.check+'</p>';
   return h}
 
-function block(b,ctx){
-  var cls='lxb '+b.k+(b.k==='note'?' lxnote '+(b.tip?'tip':''):'')+(b.k==='sim'?' lxsim':'');
+function block(b,ctx){if(b.more&&!(ctx&&ctx.open))return '<details class="lxmore"><summary>للتعمق: '+(b.h||b.title||STAGE[b.k]||'تفاصيل إضافية')+'</summary>'+block(b,{open:1})+'</details>';
+  var cls='lxb '+b.k+(b.k==='note'?' lxnote '+(b.tip?'tip':''):'')+(b.k==='sim'||b.k==='discover'?' lxsim':'');
   var h='<section class="'+cls+'">'+stage(b);
   switch(b.k){
     case 'goal':h+=b.t;break;
@@ -141,8 +141,11 @@ function block(b,ctx){
     case 'errs':h+=errCards(b.rows);break;
     case 'sum':h+='<ul>'+b.items.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>';break;
     case 'fig':h+=(b.h?'<h3>'+b.h+'</h3>':'')+'<div class="lxfig">'+LX.figs[b.id](b.a||{})+(b.cap?'<div class="cap">'+b.cap+'</div>':'')+'</div>'+(b.html||'');break;
-    case 'sim':h+='<h3>'+b.h+'</h3><p class="ask">'+b.ask+'</p><div data-sim="'+b.id+'"></div>';break;
-    case 'try':h+='<div data-try="'+b.gen+'" data-guided="'+(b.guided?1:0)+'"></div>';break;
+    case 'simx':h+='<h3>'+b.h+'</h3><p class="ask">'+b.ask+'</p><div data-sim="'+b.id+'"></div>';break;
+    case 'try':h+=(b.intro?'<p class="lxhint">'+b.intro+'</p>':'')+'<div data-try="'+b.gen+'" data-guided="'+(b.guided?1:0)+'" data-prove="'+(b.prove?1:0)+'"></div>';break;
+    case 'predict':h+=(b.h?'<h3>'+b.h+'</h3>':'')+'<p>'+b.q+'</p>'+(b.o?'<div class="lxopts" data-pred="'+b.a+'">'+b.o.map(function(o,i){return '<button data-i="'+i+'">'+o+'</button>'}).join('')+'</div>':'<div class="lxnum" data-predn="'+b.v+'"><input inputmode="decimal" placeholder="توقّعك" aria-label="توقّعك"><button class="btn">تحقّق</button></div>')+'<div class="lxpwhy" hidden>'+b.why+'</div><button class="lxlink" data-skip>لا أعرف، اعرض الجواب</button>';break;
+    case 'discover':h+='<h3>'+b.h+'</h3><p class="ask">'+b.ask+'</p><div data-sim="'+b.id+'"></div><div class="lxafter" hidden>'+(b.after||'')+'</div><button class="lxlink" data-reveal>اعرض النتيجة دون تجربة</button>';break;
+    case 'withme':h+='<div data-withme="'+b.gen+'"></div>';break;
     default:h+=(b.h?'<h3>'+b.h+'</h3>':'')+(b.html||'')+(b.fig?'<div class="lxfig">'+LX.figs[b.fig.id](b.fig.a||{})+(b.fig.cap?'<div class="cap">'+b.fig.cap+'</div>':'')+'</div>':'')+(b.after||'');
   }
   return h+'</section>'}
@@ -155,7 +158,7 @@ function question(el,L,gid,opt){
   opt=opt||{};var G=LX.gens[gid];var seed=(Date.now()^(Math.random()*1e9))>>>0;
   function draw(){
     var R=LX.rng(seed);var Q=G.make(R);var ops=R.shuf(Q.o);var calc=!!G.calc,done=false;
-    var h='<div class="lxq"><span class="t">'+(opt.guided?'تمرين موجَّه':'سؤال جديد')+'</span><div>'+Q.q+'</div></div>'
+    var h='<div class="lxq"><span class="t">'+(opt.guided?'تمرين بتلميح':opt.prove?'سؤال فهم':'سؤال جديد')+'</span><div>'+Q.q+'</div></div>'
       +(opt.guided&&Q.hint?'<details class="lxsol"><summary>تلميح</summary><p class="lxhint">'+Q.hint+'</p></details>':'')
       +(calc?'<div class="lxnum"><input inputmode="decimal" placeholder="اكتب الناتج" aria-label="الناتج"><button class="btn" data-chk>تحقّق</button></div><button class="lxlink" data-mc>أو اختر من الخيارات</button>':'')
       +'<div class="lxopts"'+(calc?' hidden':'')+'>'+ops.map(function(o,i){return '<button data-i="'+i+'">'+o.t+'</button>'}).join('')+'</div><div class="lxfb"></div>'
@@ -194,32 +197,80 @@ function wire(root,L){
       box.querySelectorAll('button').forEach(function(x){x.disabled=true});var ok=+btn.dataset.i===a;
       btn.classList.add(ok?'y':'n');if(!ok)box.querySelectorAll('button')[a].classList.add('y');
       var hp=sec.querySelector('.lxpre');hp.hidden=false;hp.innerHTML=(ok?'<div class="lxdiag y"><b>ممتاز.</b> للتذكير:</div>':'<div class="lxdiag"><b>لا بأس، هذا هو الشرح:</b></div>')+hp.innerHTML}})});
-  root.querySelectorAll('[data-sim]').forEach(function(el){LX.sims[el.dataset.sim](el,L)});
-  root.querySelectorAll('[data-try]').forEach(function(el){question(el,L,el.dataset.try,{guided:el.dataset.guided==='1'})})}
+  root.querySelectorAll('[data-sim]').forEach(function(el){var sec=el.closest('section');
+    function done(){var a=sec.querySelector('.lxafter');if(a)a.hidden=false;var r=sec.querySelector('[data-reveal]');if(r)r.remove()}
+    LX.sims[el.dataset.sim](el,done);var r=sec.querySelector('[data-reveal]');if(r)r.onclick=done});
+  root.querySelectorAll('section.predict').forEach(function(sec){var why=sec.querySelector('.lxpwhy'),sk=sec.querySelector('[data-skip]');
+    function show(ok,msg){why.hidden=false;why.insertAdjacentHTML('afterbegin',ok==null?'':'<div class="lxdiag'+(ok?' y':'')+'"><b>'+(ok?'توقّع صحيح.':'ليس تماماً.')+'</b> '+(msg||'')+'</div>');if(sk)sk.remove();
+      sec.querySelectorAll('button,input').forEach(function(x){if(!x.classList.contains('lxlink'))x.disabled=true})}
+    var mc=sec.querySelector('[data-pred]');if(mc)mc.querySelectorAll('button').forEach(function(b){b.onclick=function(){var a=+mc.dataset.pred,ok=+b.dataset.i===a;b.classList.add(ok?'y':'n');mc.querySelectorAll('button')[a].classList.add('y');show(ok)}});
+    var nb=sec.querySelector('[data-predn]');if(nb){var inp=nb.querySelector('input');nb.querySelector('button').onclick=function(){var v=numIn(inp.value);if(!isFinite(v))return;var c=+nb.dataset.predn;show(near(v,c),'توقّعت '+v+'، والجواب '+c+'.')};inp.onkeydown=function(e){if(e.key==='Enter')nb.querySelector('button').click()}}
+    if(sk)sk.onclick=function(){show(null)}});
+  root.querySelectorAll('[data-withme]').forEach(function(el){withMe(el,L,el.dataset.withme)});
+  root.querySelectorAll('[data-try]').forEach(function(el){question(el,L,el.dataset.try,{guided:el.dataset.guided==='1',prove:el.dataset.prove==='1'})})}
+/* حل معي: السؤال مقسّم لخطوات، كل خطوة تكتب ناتجها وتتحقق منه */
+function withMe(el,L,gid){var G=LX.gens[gid];var seed=(Date.now()^(Math.random()*1e9))>>>0;
+  function draw(){var Q=G.make(LX.rng(seed));var P=Q.parts||[];
+    el.innerHTML='<div class="lxq"><span class="t">نحله معاً</span><div>'+Q.q+'</div></div><p class="lxhint">أكمل كل خطوة واكتب ناتجها. إن تعثرت في خطوة اضغط «اعرض الخطوة».</p>'
+      +'<ol class="lxwm">'+P.map(function(p,i){return '<li><div class="lxwq">'+p.q+'</div><div class="lxnum"><input inputmode="decimal" placeholder="الناتج" aria-label="ناتج الخطوة"><button class="btn" data-c="'+i+'">تحقّق</button></div><button class="lxlink" data-r="'+i+'">اعرض الخطوة</button><div class="lxwr" hidden></div></li>'}).join('')+'</ol>'
+      +'<div class="lxwdone" hidden><div class="lxres">'+Q.ans+'</div></div><div class="lxrow"><button class="btn alt" data-new>مسألة بأرقام جديدة</button></div>';
+    var lis=el.querySelectorAll('.lxwm>li'),okc=0;
+    function fin(i,ok,typed){var li=lis[i],r=li.querySelector('.lxwr'),p=P[i];r.hidden=false;
+      r.innerHTML='<div class="lxdiag'+(ok?' y':'')+'"><b>'+(ok?'صحيح.':(typed==null?'الخطوة:':'ليس تماماً.'))+'</b> '+(typed!=null&&!ok?'كتبت '+typed+'. ':'')+p.how+' = <b dir="ltr">'+p.show+'</b></div>';
+      li.querySelectorAll('input,button').forEach(function(x){x.disabled=true});var rb=li.querySelector('[data-r]');if(rb)rb.remove();
+      okc++;if(okc===P.length)el.querySelector('.lxwdone').hidden=false}
+    el.querySelectorAll('[data-c]').forEach(function(b){var i=+b.dataset.c,inp=lis[i].querySelector('input');
+      b.onclick=function(){var v=numIn(inp.value);if(!isFinite(v))return;fin(i,near(v,P[i].v),v)};inp.onkeydown=function(e){if(e.key==='Enter')b.click()}});
+    el.querySelectorAll('[data-r]').forEach(function(b){b.onclick=function(){fin(+b.dataset.r,false,null)}});
+    el.querySelector('[data-new]').onclick=function(){seed=(seed*7+13)>>>0;draw()}}
+  draw()}
 
+/* ---------- المستويات: المسار الأساسي، للتعمق، بنك التمارين ---------- */
+function isPr(b){return b.k==='try'||b.k==='withme'}
+LX.core=function(U){var first=true;return U.blocks.filter(function(b){if(!isPr(b))return true;if(first){first=false;return true}return false}).map(function(b){return isPr(b)?Object.assign({},b,{quick:1,guided:0,prove:0}):b})};
+LX.bank=function(U){return U.blocks.filter(isPr)};
 /* ---------- نسخة الطباعة (PDF) ---------- */
-LX.renderPrint=function(id,meta){
-  var L=LX.lessons[id];meta=meta||{};var letters='أبجدهـو',sols=[],nEx=0,h='';
-  L.units.forEach(function(u){u.blocks.forEach(function(b){if(b.k==='ex')nEx++;if(b.k==='try')sols.push(0)})});var nT=sols.length;sols=[];
-  h+='<section class="pcover"><div class="pc1">'+(meta.course||'')+'</div><div class="pc2">'+(meta.lec||'')+'</div><div class="pc3">'+(meta.title||'')+'</div><div class="pc4">'+AR(L.units.length)+' وحدات · '+AR(nEx)+' أمثلة محلولة · '+AR(nT)+' تمريناً مع الحل</div><div class="pc5">إعداد ومراجعة: علي حريصي</div></section>';
-  h+='<section class="ptoc"><h2>المحتويات</h2><ol>'+L.units.map(function(u,i){return '<li><a href="#pu'+i+'"><span>'+AR(i+1)+'. '+u.title+'</span><b>ص '+AR(u.src||'')+'</b></a></li>'}).join('')
-    +'<li class="tq"><a href="#pmap"><span>خريطة القوانين والأخطاء الشائعة</span><b>✎</b></a></li><li class="tq"><a href="#psol"><span>حلول التمارين</span><b>✓</b></a></li></ol>'
-    +'<p class="pnote">ما عليه «المحاضرة ص» من ملف الدكتور بأرقام صفحاته، وما عليه «إضافة توضيحية» شرح إضافي ليس في الملف.</p></section>';
-  var tn=0;
-  L.units.forEach(function(u,i){
-    h+='<section class="punit" id="pu'+i+'"><div class="lxhead"><span class="k">الوحدة '+AR(i+1)+' من '+AR(L.units.length)+(u.src?' · المحاضرة ص '+AR(u.src):'')+'</span><h2>'+u.title+'</h2></div>';
-    u.blocks.forEach(function(b){
-      if(b.k==='sim')return;
-      if(b.k==='pre'){h+='<section class="lxb pre">'+stage(b)+'<p>'+b.q+'</p><p class="lxhint">الإجابة: '+b.o[b.a]+'</p>'+b.help+'</section>';return}
-      if(b.k==='try'){var G=LX.gens[b.gen];tn++;var R=LX.rng(1000+tn*7919);var Q=G.make(R);var ops=R.shuf(Q.o);var ai=ops.indexOf(ops.filter(function(o){return o.ok})[0]);
-        h+='<section class="lxb try"><div class="lxst"><b>تمرين '+AR(tn)+'</b></div><div class="lxq"><div>'+Q.q+'</div></div><div class="popts">'+ops.map(function(o,j){return '<div><span class="ol">'+letters[j]+'</span>'+o.t+'</div>'}).join('')+'</div><p class="lxhint">الحل في آخر الملف (تمرين '+AR(tn)+').</p></section>';
-        sols.push('<div class="psol"><h3>تمرين '+AR(tn)+' <small>(الوحدة '+AR(i+1)+')</small></h3><p class="lxres"><b>'+letters[ai]+') '+ops[ai].t+'</b></p>'+steps(Q.steps)+'</div>');return}
-      h+=block(b)});
-    h+='</section>'});
-  h+='<section class="punit" id="pmap"><div class="lxhead"><h2>خريطة القوانين</h2></div>'+L.map.map(function(r){return '<div class="lxerr"><div><b>'+r[0]+'</b> <span class="lxsrc">الوحدة '+AR(r[2]+1)+'</span></div><div class="o" style="text-align:center">'+LX.m(r[1])+'</div></div>'}).join('')
-    +(L.choose?'<section class="lxb"><h3>كيف تختار الطريقة في الاختبار؟</h3>'+L.choose+'</section>':'')
-    +'<section class="lxb"><h3>الأخطاء الشائعة</h3>'+errCards(Object.keys(L.errors).map(function(k){var E=L.errors[k];return [E.t,'',E.fix]}))+'</section></section>';
-  h+='<section class="punit" id="psol"><div class="lxhead"><h2>حلول التمارين</h2></div>'+sols.join('')+'</section>';
+LX.renderPrint=function(id,meta,part){
+  var L=LX.lessons[id];meta=meta||{};part=part||'core';var letters='أبجدهـو',sols=[],more=[],h='',tn=0;
+  var pg=function(i){return meta.pages&&meta.pages[i]?AR(meta.pages[i]):''};
+  var label={core:'الشرح الأساسي',review:'المراجعة السريعة',bank:'بنك التمارين'}[part];
+  function ex(b,i,tag){var G=LX.gens[b.gen];tn++;var R=LX.rng(1000+tn*7919);var Q=G.make(R);
+    if(b.k==='withme'){h+='<section class="lxb try">'+stage(b)+'<div class="lxq"><b>تمرين '+AR(tn)+':</b> '+Q.q+'</div><ol class="pwm">'+(Q.parts||[]).map(function(p){return '<li>'+p.q+' = ................</li>'}).join('')+'</ol></section>';
+      sols.push('<div class="psol"><b>تمرين '+AR(tn)+'</b> <small>(الوحدة '+AR(i+1)+')</small><ol class="pwm">'+(Q.parts||[]).map(function(p){return '<li>'+p.q+': '+p.how+' = <b dir="ltr">'+p.show+'</b></li>'}).join('')+'</ol></div>');return}
+    var ops=R.shuf(Q.o),ai=ops.indexOf(ops.filter(function(o){return o.ok})[0]);
+    h+='<section class="lxb try">'+stage(b)+'<div class="lxq"><b>تمرين '+AR(tn)+':</b> '+Q.q+'</div><div class="popts">'+ops.map(function(o,j){return '<div><span class="ol">'+letters[j]+'</span>'+o.t+'</div>'}).join('')+'</div></section>';
+    sols.push('<div class="psol"><b>تمرين '+AR(tn)+'</b> <small>(الوحدة '+AR(i+1)+')</small>: <b>'+letters[ai]+') '+ops[ai].t+'</b>'+(tag==='short'?'':steps(Q.steps))+'</div>')}
+  var nEx=0;L.units.forEach(function(u){u.blocks.forEach(function(b){if(b.k==='ex')nEx++})});
+  var sub={core:AR(L.units.length)+' وحدات · '+AR(nEx)+' أمثلة محلولة · تحقق سريع لكل وحدة',review:'خلاصة كل وحدة · خريطة القوانين · الأخطاء الشائعة',bank:'تمارين متدرجة لكل وحدة مع الحلول'}[part];
+  h+='<section class="pcover"><div class="pc1">'+(meta.course||'')+'</div><div class="pc2">'+(meta.lec||'')+'</div><div class="pc3">'+(meta.title||'')+'</div><div class="pc6">'+label+'</div><div class="pc4">'+sub+'</div><div class="pc5">إعداد ومراجعة: علي حريصي</div></section>';
+  if(part==='core'){
+    h+='<section class="ptoc"><h2>المحتويات</h2><div class="ptoch"><span>الوحدة</span><em>صفحات ملف الدكتور</em><b>صفحة</b></div><ol>'+L.units.map(function(u,i){return '<li><a href="#pu'+i+'"><span>'+AR(i+1)+'. '+u.title+'</span><em>'+AR(u.src||'')+'</em><b>'+pg(i)+'</b></a></li>'}).join('')
+      +'<li class="tq"><a href="#pmore"><span>ملحق: للتعمق</span><em></em><b>'+pg(L.units.length)+'</b></a></li><li class="tq"><a href="#psol"><span>إجابات التحقق السريع</span><em></em><b>'+pg(L.units.length+1)+'</b></a></li></ol>'
+      +'<p class="pnote">«المحاضرة ص» = من ملف الدكتور بأرقام صفحاته، و«إضافة توضيحية» = شرح إضافي ليس في الملف. المراجعة السريعة وبنك التمارين في ملفين منفصلين.</p></section>';
+    L.units.forEach(function(u,i){
+      h+='<section class="punit" id="pu'+i+'"><div class="phead"><span class="pmark">QQU'+i+'QQ</span><span class="k">الوحدة '+AR(i+1)+' من '+AR(L.units.length)+(u.src?' · المحاضرة ص '+AR(u.src):'')+'</span><h2>'+u.title+'</h2>'+(u.blocks[0].k==='goal'?'<p class="lxgoal">'+u.blocks[0].t+'</p>':'')+'</div>';
+      LX.core(u).forEach(function(b){
+        if(b.k==='goal'||b.k==='sim')return;
+        if(b.more){more.push('<div class="pmorei"><div class="k">من الوحدة '+AR(i+1)+'</div>'+block(b,{open:1})+'</div>');h+='<p class="pref">للتعمق: '+(b.h||'تفاصيل إضافية')+' ← الملحق آخر الملف.</p>';return}
+        if(isPr(b))return ex(b,i,'short');
+        if(b.k==='discover'){h+='<section class="lxb">'+stage(b)+'<h3>'+b.h+'</h3><p>'+b.ask+'</p>'+(b.after||'')+'</section>';return}
+        if(b.k==='predict'){h+='<section class="lxb">'+stage(b)+'<p>'+b.q+'</p><p class="pblank">توقّعك: ............ ثم اقرأ:</p>'+b.why+'</section>';return}
+        if(b.k==='pre'){h+='<section class="lxb pre">'+stage(b)+'<p>'+b.q+' <b>('+b.o[b.a]+')</b></p>'+b.help+'</section>';return}
+        if(b.k==='ex'){h+='<section class="lxb ex">'+stage(b)+exQ(b)+exS(b,false).replace(/^<h3>[^<]*<\/h3>/,'')+'</section>';return}
+        h+=block(b,{open:1})});
+      h+='</section>'});
+    h+='<section class="punit pbreak" id="pmore"><div class="phead"><span class="pmark">QQU'+L.units.length+'QQ</span><h2>ملحق: للتعمق</h2><p class="lxgoal">تفاصيل مفيدة لكنها ليست ضرورية لفهم المسار الأساسي.</p></div>'+more.join('')+'</section>';
+    h+='<section class="punit" id="psol"><div class="phead"><span class="pmark">QQU'+(L.units.length+1)+'QQ</span><h2>إجابات التحقق السريع</h2></div>'+sols.join('')+'</section>';
+  }else if(part==='review'){
+    h+='<section class="punit">'+(L.big?'<section class="lxb goal">'+L.big+'</section>':'')+'<div class="phead"><h2>خريطة القوانين</h2></div>'+L.map.map(function(r){return '<div class="pmap"><span>'+r[0]+' <small>(الوحدة '+AR(r[2]+1)+')</small></span>'+LX.m(r[1])+'</div>'}).join('')
+      +(L.choose?'<div class="phead"><h2>كيف تختار الطريقة في الاختبار؟</h2></div>'+L.choose:'')+'</section>';
+    h+='<section class="punit"><div class="phead"><h2>خلاصة كل وحدة</h2></div>'+L.units.map(function(u,i){var sm=u.blocks.filter(function(b){return b.k==='sum'})[0];return '<div class="psum"><b>'+AR(i+1)+'. '+u.title+'</b>'+(sm?'<ul>'+sm.items.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>':'')+'</div>'}).join('')+'</section>';
+    h+='<section class="punit"><div class="phead"><h2>الأخطاء الشائعة</h2></div>'+errCards(Object.keys(L.errors).map(function(k){var E=L.errors[k];return [E.t,'',E.fix]}))+'</section>';
+  }else{
+    L.units.forEach(function(u,i){var B=LX.bank(u);if(!B.length)return;
+      h+='<section class="punit"><div class="phead"><span class="k">الوحدة '+AR(i+1)+'</span><h2>'+u.title+'</h2></div>';B.forEach(function(b){ex(b,i,'full')});h+='</section>'});
+    h+='<section class="punit pbreak" id="psol"><div class="phead"><h2>الحلول</h2></div>'+sols.join('')+'</section>';
+  }
   return h};
 
 /* ---------- الأوضاع ---------- */
@@ -237,19 +288,25 @@ LX.render=function(id,root){
     ({learn:learn,review:review,practice:practice})[mode](body)}
   ctxGo=function(u){mode='learn';cur=u;var s=load(id);s.mode=mode;s.u=u;s.s=0;store(id,s);shell();window.scrollTo(0,root.offsetTop-70)};
 
-  function slidesOf(U){var out=[];U.blocks.forEach(function(b){if(b.k==='ex'){out.push(Object.assign({},b,{part:1}),Object.assign({},b,{part:2}))}else out.push(b)});return out}
+  function slidesOf(U){var out=[];LX.core(U).forEach(function(b){
+      if(b.k==='goal')return;
+      if(b.k==='ex'){out.push([Object.assign({},b,{part:1})],[Object.assign({},b,{part:2})]);return}
+      var prev=out[out.length-1];
+      if(prev&&(b.more||(b.k==='sum'&&prev[0].k==='errs')||b.k==='fig'&&!b.h)){prev.push(b);return}
+      out.push([b])});return out}
+  function slideHtml(arr){return arr.map(function(b){return block(b)}).join('')}
   function learn(body){
     var U=L.units[cur],SL=slidesOf(U),S0=load(id),view=S0.view||'one',si=Math.min(S0.s||0,SL.length-1);if(si<0)si=SL.length-1;
     var h='<div class="lxunits" role="tablist">'+L.units.map(function(u,i){return '<button title="'+esc(u.title)+'" class="'+(i===cur?'cur ':'')+(mastered(i)?'ok':'')+'" data-u="'+i+'">'+AR(i+1)+'</button>'}).join('')+'</div>'
       +'<div class="lxhead"><div class="lxheadrow"><span class="k">الوحدة '+AR(cur+1)+' من '+AR(L.units.length)+(U.src?' · المحاضرة ص '+AR(U.src):'')+'</span>'
       +'<span class="lxview" role="group" aria-label="طريقة العرض"><button data-v="one" aria-pressed="'+(view==='one')+'">شرائح</button><button data-v="all" aria-pressed="'+(view==='all')+'">عمودي</button>'+(L.pdf?'<a class="dpdf" href="'+L.pdf+'" data-name="'+esc(L.pdfName||L.id)+'">PDF</a>':'')+'</span></div><h2>'+U.title+'</h2>'
-      +(view==='one'?'<div class="lxprog">'+SL.map(function(b,i){return '<i data-s="'+i+'" class="'+(i<si?'d':i===si?'c':'')+'"></i>'}).join('')+'</div>':'')+'</div>';
+      +(U.blocks[0]&&U.blocks[0].k==='goal'?'<p class="lxgoal">'+U.blocks[0].t+'</p>':'')+(view==='one'?'<div class="lxprog">'+SL.map(function(b,i){return '<i data-s="'+i+'" class="'+(i<si?'d':i===si?'c':'')+'"></i>'}).join('')+'</div>':'')+'</div>';
     var last=cur===L.units.length-1;
     if(view==='one'){
-      h+='<div class="lxslide">'+block(SL[si])+'</div>'
+      h+='<div class="lxslide">'+slideHtml(SL[si])+'</div>'
         +'<div class="lxnav"><button class="btn alt" data-p '+(cur===0&&si===0?'disabled':'')+'>→ '+(si===0?'الوحدة السابقة':'السابق')+'</button><span class="cnt">'+AR(si+1)+' / '+AR(SL.length)+'</span><button class="btn" data-n '+(last&&si===SL.length-1?'disabled':'')+'>'+(si===SL.length-1?'الوحدة التالية':'التالي')+' ←</button></div>';
     }else{
-      h+=SL.map(function(b){return block(b)}).join('')
+      h+=SL.map(slideHtml).join('')
         +'<div class="lxnav"><button class="btn alt" data-p '+(cur===0?'disabled':'')+'>→ الوحدة السابقة</button><button class="btn" data-n '+(last?'disabled':'')+'>الوحدة التالية ←</button></div>';
     }
     body.innerHTML=h;
@@ -260,7 +317,7 @@ LX.render=function(id,root){
       body.querySelector('[data-p]').onclick=function(){if(si>0)slide(si-1);else go(cur-1,-1)};
       body.querySelector('[data-n]').onclick=function(){if(si<SL.length-1)slide(si+1);else go(cur+1,0)};
     }else{body.querySelector('[data-p]').onclick=function(){go(cur-1,0)};body.querySelector('[data-n]').onclick=function(){go(cur+1,0)}}
-    body.querySelectorAll('[data-pre]').forEach(function(x){var pre=SL.filter(function(b){return b.k==='pre'})[0];if(pre)x.dataset.a=pre.a});
+    body.querySelectorAll('[data-pre]').forEach(function(x){var pre=U.blocks.filter(function(b){return b.k==='pre'})[0];if(pre)x.dataset.a=pre.a});
     wire(body,L);
     var c=body.querySelector('.lxunits .cur');if(c&&c.scrollIntoView)c.scrollIntoView({inline:'center',block:'nearest'});
     function slide(i){var s=load(id);s.s=i;store(id,s);learn(body);var hd=body.querySelector('.lxhead');window.scrollTo(0,Math.max(0,hd.getBoundingClientRect().top+window.scrollY-70))}}
@@ -269,6 +326,7 @@ LX.render=function(id,root){
   function review(body){
     var s=load(id);var errs=Object.keys(s.e||{}).filter(function(k){return L.errors[k]}).sort(function(a,b){return s.e[b]-s.e[a]});
     var h='';
+    if(L.pdfReview)h+='<p style="text-align:left;margin:0 0 8px"><a class="dpdf" style="display:inline-block;padding:4px 12px;font-size:13px" href="'+L.pdfReview+'" data-name="'+esc((L.pdfName||L.id)+' - مراجعة سريعة')+'">PDF المراجعة</a></p>';
     if(L.big)h+='<section class="lxb goal"><div class="lxst"><b>فكرة المحاضرة في سطرين</b></div>'+L.big+'</section>';
     if(errs.length)h+='<section class="lxb lxnote"><h3>أخطاؤك المتكررة في التدريب</h3><ul>'+errs.slice(0,5).map(function(k){var E=L.errors[k];return '<li><b>'+E.t+'</b> ('+AR(s.e[k])+' مرة) — '+E.fix+(E.unit!=null?' <a href="#" data-go="'+E.unit+'">الوحدة '+AR(E.unit+1)+'</a>':'')+'</li>'}).join('')+'</ul></section>';
     if(L.map)h+='<section class="lxb"><h3>خريطة القوانين: إذا سُئلت عن… استخدم…</h3>'+L.map.map(function(r){return '<div class="lxerr"><div><b>'+r[0]+'</b> <a href="#" data-go="'+r[2]+'" class="lxsrc">الوحدة '+AR(r[2]+1)+'</a></div><div class="o" style="text-align:center">'+LX.m(r[1])+'</div></div>'}).join('')+'</section>';
@@ -281,15 +339,21 @@ LX.render=function(id,root){
 
   function practice(body){
     var s=load(id);var sel=s.ps==null?-1:s.ps;
-    var units=L.units.map(function(u,i){return i}).filter(function(i){return Object.keys(LX.gens).some(function(g){return LX.gens[g].lesson===id&&LX.gens[g].unit===i})});
+    var units=L.units.map(function(u,i){return i}).filter(function(i){return LX.bank(L.units[i]).length});
     function prog(){var s=load(id),m=s.m||{},done=0;units.forEach(function(i){if(m[i]&&m[i].ok>=NEED)done++});return done}
     var d=prog();
-    body.innerHTML='<section class="lxb"><h3>الإتقان</h3><p class="lxhint">الوحدة تُحسب متقنة بعد '+AR(NEED)+' إجابات صحيحة على أسئلة مستقلة بأرقام جديدة. مشاهدة الشرح وحدها لا تُحسب.</p>'
-      +'<div class="lxbar"><i style="width:'+(units.length?100*d/units.length:0)+'%"></i></div><p>'+AR(d)+' من '+AR(units.length)+' وحدات</p></section>'
-      +'<div class="lxchips">'+[-1].concat(units).map(function(i){var m=(s.m||{})[i];return '<button data-s="'+i+'" aria-pressed="'+(sel===i)+'">'+(i<0?'كل الوحدات':AR(i+1)+(m?' ('+AR(Math.min(m.ok,NEED))+'/'+AR(NEED)+')':''))+'</button>'}).join('')+'</div>'
-      +'<section class="lxb"><div class="lxst"><b>'+(sel<0?'سؤال من أي وحدة':'الوحدة '+AR(sel+1)+': '+L.units[sel].title)+'</b></div><div class="lxpq"></div></section>';
+    var h='<section class="lxb"><div class="lxheadrow"><h3>بنك التمارين</h3>'+(L.pdfBank?'<a class="dpdf" style="flex:none;padding:4px 10px;font-size:13px" href="'+L.pdfBank+'" data-name="'+esc((L.pdfName||L.id)+' - بنك التمارين')+'">PDF</a>':'')+'</div><p class="lxhint">التدرج لكل وحدة: حل معي ← حل بنفسك مع تلميح ← أثبت فهمك. الوحدة تُحسب متقنة بعد '+AR(NEED)+' إجابات صحيحة مستقلة.</p>'
+      +'<div class="lxbar"><i style="width:'+(units.length?100*d/units.length:0)+'%"></i></div><p>أتقنت '+AR(d)+' من '+AR(units.length)+' وحدات</p></section>'
+      +'<div class="lxchips">'+[-1].concat(units).map(function(i){var m=(s.m||{})[i];return '<button data-s="'+i+'" aria-pressed="'+(sel===i)+'">'+(i<0?'أسئلة عشوائية':AR(i+1)+(m?' ('+AR(Math.min(m.ok,NEED))+'/'+AR(NEED)+')':''))+'</button>'}).join('')+'</div>';
+    if(sel<0)h+='<section class="lxb"><div class="lxst"><b>سؤال من أي وحدة</b></div><div class="lxpq"></div></section>';
+    else{var U=L.units[sel],exs=U.blocks.filter(function(b){return b.k==='ex'});
+      h+='<div class="lxhead"><span class="k">الوحدة '+AR(sel+1)+'</span><h2>'+U.title+'</h2>'+(exs.length?'<p class="lxhint">شاهدني أحل: الأمثلة المحلولة في <a href="#" data-go="'+sel+'">مسار التعلم</a>.</p>':'')+'</div>'
+        +LX.bank(U).map(function(b){return block(b)}).join('')}
+    body.innerHTML=h;
     body.querySelectorAll('.lxchips button').forEach(function(b){b.onclick=function(){var s=load(id);s.ps=+b.dataset.s;store(id,s);practice(body)}});
-    var pool=Object.keys(LX.gens).filter(function(g){var G=LX.gens[g];return G.lesson===id&&(sel<0||G.unit===sel)});
+    body.querySelectorAll('[data-go]').forEach(function(a){a.onclick=function(e){e.preventDefault();ctxGo(+a.dataset.go)}});
+    if(sel>=0){wire(body,L);return}
+    var pool=Object.keys(LX.gens).filter(function(g){return LX.gens[g].lesson===id});
     var el=body.querySelector('.lxpq');
     (function next(){var g=pool[Math.floor(Math.random()*pool.length)];question(el,L,g,{onDone:function(){}});
       var nb=el.querySelector('[data-new]');nb.textContent='السؤال التالي';nb.onclick=next})()}

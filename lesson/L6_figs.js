@@ -9,7 +9,7 @@ function pl(pts,st,w,fill){return '<polyline points="'+pts.map(function(p){retur
 function ar(id,col){return '<defs><marker id="'+id+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:'+col+'"/></marker></defs>'}
 function axes(x0,y0,x1,y1,xl,yl){return ar('ax',MU)+'<line x1="'+x0+'" y1="'+y0+'" x2="'+x1+'" y2="'+y0+'" style="stroke:'+MU+';stroke-width:1.4" marker-end="url(#ax)"/>'
   +'<line x1="'+x0+'" y1="'+y0+'" x2="'+x0+'" y2="'+y1+'" style="stroke:'+MU+';stroke-width:1.4" marker-end="url(#ax)"/>'
-  +(xl?tx(x1-2,y0+16,xl,{a:'end',c:MU,s:11.5}):'')+(yl?tx(x0+4,y1-4,yl,{a:'start',c:MU,s:11.5}):'')}
+  +(xl?tx(x1-2,y0+30,xl,{a:'end',c:MU,s:11.5}):'')+(yl?tx(x0+4,y1-4,yl,{a:'start',c:MU,s:11.5}):'')}
 
 /* ثلاثة خيارات لطلب 1200 علبة سنوياً: متوسط المخزون مقابل عدد الطلبيات */
 LX.figs.options=function(){
@@ -38,7 +38,7 @@ LX.figs.line=function(a){
   s+=pl([[x0,y0-Q*sy],[x0+T*sx,y0]],C,3)+tx(x0-6,y0-Q*sy+4,'Q',{a:'end',w:800})
    +'<circle cx="'+(x0+T*sx)+'" cy="'+y0+'" r="4.5" style="fill:'+OR+'"/>'+tx(x0+T*sx,y0+18,'t = Q/D',{w:800,c:OR})
    +tx(x0+T*sx*0.55,y0-Q*sy*0.45-10,'I(t) = Q − Dt',{w:800,c:C,a:'start'});
-  return svg(360,176,s,'مستوى المخزون ينخفض بخط مستقيم')};
+  return svg(360,188,s,'مستوى المخزون ينخفض بخط مستقيم')};
 
 /* أسنان المنشار مع المتوسط */
 LX.figs.saw=function(a){
@@ -49,7 +49,7 @@ LX.figs.saw=function(a){
   s+=tx(x0-6,y0-Q*sy+4,'Q',{a:'end',w:800})+tx(x0-6,y0-Q*sy/2+4,'Q/2',{a:'end',c:OR,s:11});
   var lab=['Q/D','2Q/D','3Q/D','4Q/D'];for(i=0;i<n;i++)s+=tx(x0+(i+1)*cw,y0+16,lab[i],{s:11,c:MU});
   if(a.num)s+=tx(x0-6,y0-Q*sy+18,'('+a.num+')',{a:'end',s:10.5,c:MU});
-  return svg(360,176,s,'دورات المخزون ومتوسطه')};
+  return svg(360,188,s,'دورات المخزون ومتوسطه')};
 
 /* منحنيات التكلفة */
 function costPts(D,K,h,qa,qb,X,Y){var o=[],hc=[],t=[];for(var i=0;i<=90;i++){var q=qa+(qb-qa)*i/90;o.push([X(q),Y(K*D/q)]);hc.push([X(q),Y(h*q/2)]);t.push([X(q),Y(K*D/q+h*q/2)])}return [o,hc,t]}
@@ -59,10 +59,10 @@ LX.costChart=function(D,K,h,Qcur){
   var P=costPts(D,K,h,qa,qb,X,Y),s=axes(x0,y0,x1,y1,'كمية الطلبية Q','التكلفة السنوية');
   s+=pl(P[0],OR,2.2)+pl(P[1],GR,2.2)+pl(P[2],PU,3);
   s+=ln(X(qs),y0,X(qs),Y(K*D/qs+h*qs/2),MU,1.2,'4 3')+tx(X(qs),y0+15,'Q*',{w:800});
-  var lg=[['تكلفة الطلب KD/Q',OR],['تكلفة التخزين hQ/2',GR],['المجموع TC',PU]];lg.forEach(function(g,i){var x=348-i*118;s+='<rect x="'+(x-12)+'" y="196" width="12" height="4" rx="2" style="fill:'+g[1]+'"/>'+tx(x-16,201,g[0],{a:'end',c:g[1],s:11,w:800})});
+  var lg=[['تكلفة الطلب KD/Q',OR],['تكلفة التخزين hQ/2',GR],['المجموع TC',PU]];lg.forEach(function(g,i){var x=348-i*118;s+='<rect x="'+(x-12)+'" y="212" width="12" height="4" rx="2" style="fill:'+g[1]+'"/>'+tx(x-16,217,g[0],{a:'end',c:g[1],s:11,w:800})});
   if(Qcur!=null){var q=Math.max(qa,Math.min(qb,Qcur));s+=ln(X(q),y0,X(q),y1+6,C,1.6)+'<circle cx="'+X(q)+'" cy="'+Y(K*D/q+h*q/2)+'" r="5.5" style="fill:'+PU+'"/>'
     +'<circle cx="'+X(q)+'" cy="'+Y(K*D/q)+'" r="4" style="fill:'+OR+'"/><circle cx="'+X(q)+'" cy="'+Y(h*q/2)+'" r="4" style="fill:'+GR+'"/>'}
-  return svg(360,210,s,'منحنيات التكلفة السنوية')};
+  return svg(360,224,s,'منحنيات التكلفة السنوية')};
 LX.figs.cost=function(a){return LX.costChart(a.D||1000,a.K||10,a.h||0.5)};
 
 /* نقطة إعادة الطلب: منشار + لحظة الطلب ولحظة الوصول */
@@ -78,7 +78,7 @@ LX.ropChart=function(D,Q,Lyr){
   s+='<circle cx="'+(x0+arrive*sx)+'" cy="'+y0+'" r="5" style="fill:'+GR+'"/>'+tx(x0+arrive*sx,y0+15,'وصولها',{c:GR,s:11,w:800});
   var yb=y0-Q*sy-12;s+=ar('lt',PU)+'<line x1="'+(x0+place*sx)+'" y1="'+yb+'" x2="'+(x0+arrive*sx)+'" y2="'+yb+'" style="stroke:'+PU+';stroke-width:1.8" marker-end="url(#lt)"/>'+tx(x0+(place+arrive)/2*sx,yb-5,'L',{c:PU,w:800});
   s+=tx(x0-5,y0-Q*sy+4,'Q*',{a:'end',w:800});
-  return {svg:svg(360,180,s,'نقطة إعادة الطلب'),LD:LD,n:n,R:R}};
+  return {svg:svg(360,194,s,'نقطة إعادة الطلب'),LD:LD,n:n,R:R}};
 LX.figs.rop=function(a){return LX.ropChart(a.D,a.Q,a.L).svg};
 
 /* تقسيم LD إلى دورات كاملة + الباقي */
@@ -98,7 +98,7 @@ LX.epqChart=function(p,D,Q,lab){
   s+=pl(pts,C,2.6)+ln(x0,y0-Im*sy,x0+tp*sx,y0-Im*sy,OR,1.2,'4 3')+tx(x0-5,y0-Im*sy+4,lab?'Imax':'',{a:'end',c:OR,w:800});
   s+=tx(x0+tp*sx/2,y0+15,'Q/p',{c:GR,w:800,s:11.5})+tx(x0+T*sx,y0+15,'Q/D',{w:800,s:11.5});
   if(lab){s+=tx(x0+tp*sx/2+4,y0-Im*sy*0.5,'p − D',{a:'start',c:GR,s:11,w:800})+tx(x0+(tp+(T-tp)*0.55)*sx+6,y0-Im*sy*0.45,'− D',{a:'start',c:OR,s:11,w:800})}
-  return svg(360,172,s,'دورة الإنتاج والاستهلاك')};
+  return svg(360,186,s,'دورة الإنتاج والاستهلاك')};
 LX.figs.epq=function(a){return LX.epqChart(a.p||100,a.D||40,a.Q||400,true)};
 
 /* مقارنة EOQ و EPQ */
@@ -109,4 +109,17 @@ LX.figs.vs=function(){
   s+=tx(270,128,'يرتفع فجأة ثم يتناقص',{s:11,c:MU})+tx(90,128,'يرتفع تدريجياً ثم يتناقص',{s:11,c:MU});
   return svg(360,136,s,'مقارنة شكل المخزون في النموذجين')};
 
+/* نشاط اكتشاف: ابحث عن الكمية التي تجعل المجموع أقل ما يمكن (أرقام مثال ١) */
+function vals(arr){return '<div class="lxvals">'+arr.map(function(v){return '<div>'+v[0]+'<b>'+v[1]+'</b></div>'}).join('')+'</div>'}
+LX.sims.eoq=function(el,done){
+  var D=1000,K=10,h=0.5,found=false;
+  el.innerHTML='<label>كمية الطلبية Q: <b class="q"></b></label><input class="rq" type="range" min="40" max="500" step="5" value="60" aria-label="كمية الطلبية"><div class="v"></div><div class="lxmsg"></div>';
+  var rq=el.querySelector('.rq');
+  function up(){var Q=+rq.value,o=K*D/Q,hc=h*Q/2,t=o+hc;
+    el.querySelector('.q').textContent=Q+' جهاز';
+    el.querySelector('.v').innerHTML=vals([['تكلفة الطلب KD/Q','$'+fm(o)],['تكلفة التخزين hQ/2','$'+fm(hc)],['المجموع','$'+fm(t)]]);
+    var m=el.querySelector('.lxmsg');
+    if(Q===200){m.className='lxmsg ok';m.innerHTML='أحسنت! وصلت لأقل مجموع ممكن ($100). لاحظ: التكلفتان متساويتان تماماً هنا.';if(!found){found=true;done()}}
+    else{m.className='lxmsg';m.innerHTML=Q<200?'تكلفة الطلب أكبر من تكلفة التخزين: طلبيات كثيرة. جرّب كمية أكبر.':'تكلفة التخزين أكبر من تكلفة الطلب: مخزون كثير. جرّب كمية أصغر.'}}
+  rq.oninput=up;up()};
 })();
