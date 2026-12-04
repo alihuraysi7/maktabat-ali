@@ -45,7 +45,7 @@ LX.figs.saw=function(a){
   var Q=a.Q||200,n=a.n||3,x0=42,y0=150,x1=338,y1=18,cw=(x1-x0-18)/n,sy=(y0-y1-16)/Q,pts=[[x0,y0-Q*sy]],s=axes(x0,y0,x1,y1,'الزمن','المخزون');
   for(var i=0;i<n;i++){pts.push([x0+(i+1)*cw,y0]);if(i<n-1)pts.push([x0+(i+1)*cw,y0-Q*sy])}
   s+='<polygon points="'+pts.map(function(p){return p.join(',')}).join(' ')+' '+x0+','+y0+'" style="fill:color-mix(in srgb,'+C+' 12%,transparent)"/>'+pl(pts,C,2.4);
-  s+=ln(x0,y0-Q*sy/2,x0+n*cw,y0-Q*sy/2,OR,2,'6 4')+tx(x0+n*cw-2,y0-Q*sy/2-6,'المتوسط = Q/2',{a:'end',c:OR,w:800});
+  s+=ln(x0,y0-Q*sy/2,x0+n*cw,y0-Q*sy/2,OR,2,'6 4')+tx(x0+n*cw/2,y0-Q*sy/2-6,'المتوسط = Q/2',{a:'middle',c:OR,w:800});
   s+=tx(x0-6,y0-Q*sy+4,'Q',{a:'end',w:800})+tx(x0-6,y0-Q*sy/2+4,'Q/2',{a:'end',c:OR,s:11});
   var lab=['Q/D','2Q/D','3Q/D','4Q/D'];for(i=0;i<n;i++)s+=tx(x0+(i+1)*cw,y0+16,lab[i],{s:11,c:MU});
   if(a.num)s+=tx(x0-6,y0-Q*sy+18,'('+a.num+')',{a:'end',s:10.5,c:MU});

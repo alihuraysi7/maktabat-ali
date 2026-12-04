@@ -166,6 +166,27 @@ for (const g in LX.gens) {
         else { const z = v.k === 'dec' ? v.z : stat(); const c = v.dir === 'two' ? zc[v.a].two : zc[v.a].one; const rej = v.dir === 'two' ? Math.abs(z) > c : v.dir === 'right' ? z > c : z < -c;
           okk = (rej ? /نرفض H₀/.test(txt) && !/لا نرفض/.test(txt) : /لا نرفض/.test(txt)) && (v.k === 'dec' || Math.abs(parseFloat(txt.split('=')[1]) - z) < 0.006) }
         expect(g, i, okk, `فروض ${v.k}: ${txt.slice(0, 50)} ${ctx}`); break }
+      case 'seq': { expect(g, i, String(right) === v.S[v.i + 1], `ترتيب ${right}`); break }
+      case 'qprob': { let e; if (v.k === 'space') e = v.a ** v.b; else if (v.k === 'comp') e = 1 - v.p.reduce((s, x) => s + x, 0);
+        else if (v.k === 'or') e = v.a + v.b - v.i; else if (v.k === 'and') e = v.dep ? v.a * v.c : v.a * v.b;
+        expect(g, i, Math.abs(a - e) < 0.0006, `احتمال كمي ${v.k}: ${a} ≠ ${e}`); break }
+      case 'qc': { const n = v.a.length, xb = v.a.reduce((s, x) => s + x, 0) / n, sd = Math.sqrt(v.a.reduce((s, x) => s + (x - xb) ** 2, 0) / (n - 1)); const e = xb + (v.up ? 1 : -1) * v.t2 * sd;
+        expect(g, i, Math.abs(a - e) < 0.006, `حد ضبط ${a} ≠ ${e}`); break }
+      case 'decide': { const txt = String(right).replace(/<[^>]+>/g, ' '); const M = v.M, cost = v.cost; const pickI = (vals, min) => { let b = 0; vals.forEach((x, k) => { if (min ? x < vals[b] : x > vals[b]) b = k }); return b };
+        const reg = () => M.map((r, i) => r.map((x, j) => { const col = M.map(rr => rr[j]); return cost ? x - Math.min(...col) : Math.max(...col) - x }));
+        let k;
+        if (v.k === 'ev') k = pickI(M.map(r => r.reduce((s, x, j) => s + x * v.P[j], 0)), cost);
+        else if (v.k === 'reg') k = pickI(reg().map(r => r.reduce((s, x, j) => s + x * v.P[j], 0)), true);
+        else { const c = v.c; let vals; if (c === 'opt') vals = M.map(r => cost ? Math.min(...r) : Math.max(...r)); else if (c === 'pes') vals = M.map(r => cost ? Math.max(...r) : Math.min(...r)); else if (c === 'lap') vals = M.map(r => r.reduce((s, x) => s + x, 0)); else vals = reg().map(r => Math.max(...r));
+          k = pickI(vals, c === 'sav' ? true : cost) }
+        expect(g, i, txt.trim().indexOf('A' + (k + 1)) === 0, `قرار ${v.k}${v.c || ''}: ${txt.slice(0, 30)} والمتوقع A${k + 1}`); break }
+      case 'lp': { let best = -Infinity; for (let x = 0; x <= 200; x++) for (let y = 0; y <= 200; y++) { if (v.A[0][0] * x + v.A[0][1] * y <= v.b[0] && v.A[1][0] * x + v.A[1][1] * y <= v.b[1]) best = Math.max(best, v.z[0] * x + v.z[1] * y) }
+        const got = Number(String(right).split('=').pop()); expect(g, i, got === best, `برمجة خطية ${got} ≠ ${best} (بحث شبكي)`); break }
+      case 'trans': { const S = [...v.S], D = [...v.D]; let tot = 0;
+        if (v.m === 'nw') { let r = 0, c = 0; while (r < 3 && c < 3) { const q = Math.min(S[r], D[c]); tot += q * v.C[r][c]; S[r] -= q; D[c] -= q; if (S[r] === 0) r++; else c++ } }
+        else { const cells = []; for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) cells.push([v.C[r][c], r, c]); cells.sort((x, y) => x[0] - y[0] || x[1] - y[1] || x[2] - y[2]);
+          for (const [cc, r, c] of cells) { const q = Math.min(S[r], D[c]); if (q > 0) { tot += q * cc; S[r] -= q; D[c] -= q } } }
+        expect(g, i, a === tot && S.every(x => x === 0) && D.every(x => x === 0), `نقل ${v.m}: ${a} ≠ ${tot}`); break }
       case 'jtype': { const e = v.fx.length ? ruleEntry(v.fx) : null; const exp = !e ? 'لا يُسجَّل' : Object.keys(e.dr).length > 1 ? 'من مذكورين' : Object.keys(e.cr).length > 1 ? 'إلى مذكورين' : 'بسيط';
         expect(g, i, right.indexOf(exp) >= 0, `نوع القيد «${right}» والمتوقع ${exp}`); break }
     }
@@ -181,7 +202,7 @@ const EX = [
   ['M5 مثال ١ C′(20)', d1(x => x * x / 5 + 200 * x + 3000, 20), 208], ['M5 مثال ١ R′(20)', d1(x => x * x / 20 + 350 * x, 20), 352],
   ['M5 مثال ٢', argmin(x => -((1000 - 5 * x) * x - (300 * x + 13000)), 0, 200), 70], ['M5 مثال ٣', argmin(x => -((80 - 0.02 * x) * x - (50 * x + 1000)), 0, 4000), 750],
   ['M5 مثال ٤', argmin(x => x * x - 6 * x + 20, 0, 10), 3], ['M5 مثال ٥', argmin(x => 90 / x + x / 40, 1, 500), 60], ['M5 مثال ٦', argmin(x => (x * x + 500 * x + 10000) / x, 1, 1000), 100],
-  ['S4 مثال الطلاب', pearson([1, 2, 3, 4, 5], [2, 1, 4, 3, 5]), 0.8], ['S4 مثال المحاضرة ١', 1 - 6 * 8 / (5 * 24), 0.6], ['S4 مثال المحاضرة ٢', +(1 - 6 * 10 / (10 * 99)).toFixed(2), 0.94], ['S4 الانحدار', 3.26 + 0.36 * 11, 7.22]];
+  ['S4 مثال الطلاب', pearson([1, 2, 3, 4, 5], [2, 1, 4, 3, 5]), 0.8], ['L5 مثال الشمالي الغربي', 8*800+10*400+12*200+5*300+3*700, 16400], ['L5 مثال أدنى تكلفة', 3*700+4*300+10*600+6*500+8*300, 14700], ['L5 تدنئة b', 109*6/7+80*13/7, 242], ['L3 المصنع الكيماوي UCL', 136 + 2.26 * Math.sqrt(572 / 9), 154.01], ['S4 مثال المحاضرة ١', 1 - 6 * 8 / (5 * 24), 0.6], ['S4 مثال المحاضرة ٢', +(1 - 6 * 10 / (10 * 99)).toFixed(2), 0.94], ['S4 الانحدار', 3.26 + 0.36 * 11, 7.22]];
 EX.forEach(([n, got, exp]) => { checked++; if (!close(got, exp, 0.005, 0.01)) fails.push(`${n}: ${got} ≠ ${exp}`) });
 // أمثلة المحاسبة عبر محرك القواعد
 [[['البنك', 500000], ['رأس المال', 500000]], [['الآلات', 45000], ['السيارات', 105000], ['البنك', -150000]], [['مصروف إيجار المبنى', 5000], ['البنك', -5000]], [['الصندوق', 10000], ['إيراد الخدمات', 10000]]]
