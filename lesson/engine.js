@@ -100,7 +100,8 @@ var css=''
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 
 /* ---------- عرض الكتل ---------- */
-function badges(b){return (b.add?'<span class="lxadd">إضافة توضيحية</span>':'')+(b.src?'<span class="lxsrc">المحاضرة ص '+AR(b.src)+'</span>':'')}
+function srcTxt(v){return /^[\d\s–\-،,]+$/.test(String(v))?'المحاضرة ص '+AR(v):AR(v)}
+function badges(b){return (b.add?'<span class="lxadd">إضافة توضيحية</span>':'')+(b.src?'<span class="lxsrc">'+srcTxt(b.src)+'</span>':'')}
 function stage(b,n){if(b.quick)return '<div class="lxst"><b>تحقق سريع</b>'+badges(b)+'</div>';var s=b.k==='ex'?(b.part===1?'شاهدني أحل: السؤال':b.part===2?'شاهدني أحل: الحل':'شاهدني أحل'):b.k==='try'?(b.prove?'أثبت فهمك':b.guided?'حل بنفسك (مع تلميح)':'حل بنفسك'):STAGE[b.k];return s?'<div class="lxst"><b>'+s+'</b>'+badges(b)+'</div>':(badges(b)?'<div class="lxst">'+badges(b)+'</div>':'')}
 function steps(arr){return '<ol class="lxsteps">'+arr.map(function(s){return '<li><div>'+(s[0]?(/^<(div|table)/.test(s[0])?'<div class="lxraw">'+s[0]+'</div>':LX.eq(s[0])):'')+(s[1]?'<span class="lxwhy">'+s[1]+'</span>':'')+'</div></li>'}).join('')+'</ol>'}
 LX.steps=steps;
@@ -249,7 +250,7 @@ LX.renderPrint=function(id,meta,part){
       +'<li class="tq"><a href="#pmore"><span>ملحق: للتعمق</span><em></em><b>'+pg(L.units.length)+'</b></a></li><li class="tq"><a href="#psol"><span>إجابات التحقق السريع</span><em></em><b>'+pg(L.units.length+1)+'</b></a></li></ol>'
       +'<p class="pnote">«المحاضرة ص» = من ملف الدكتور بأرقام صفحاته، و«إضافة توضيحية» = شرح إضافي ليس في الملف. المراجعة السريعة وبنك التمارين في ملفين منفصلين.</p></section>';
     L.units.forEach(function(u,i){
-      h+='<section class="punit" id="pu'+i+'"><div class="phead"><span class="pmark">QQU'+i+'QQ</span><span class="k">الوحدة '+AR(i+1)+' من '+AR(L.units.length)+(u.src?' · المحاضرة ص '+AR(u.src):'')+'</span><h2>'+u.title+'</h2>'+(u.blocks[0].k==='goal'?'<p class="lxgoal">'+u.blocks[0].t+'</p>':'')+'</div>';
+      h+='<section class="punit" id="pu'+i+'"><div class="phead"><span class="pmark">QQU'+i+'QQ</span><span class="k">الوحدة '+AR(i+1)+' من '+AR(L.units.length)+(u.src?' · '+srcTxt(u.src):'')+'</span><h2>'+u.title+'</h2>'+(u.blocks[0].k==='goal'?'<p class="lxgoal">'+u.blocks[0].t+'</p>':'')+'</div>';
       LX.core(u).forEach(function(b){
         if(b.k==='goal'||b.k==='sim')return;
         if(b.more){more.push('<div class="pmorei"><div class="k">من الوحدة '+AR(i+1)+'</div>'+block(b,{open:1})+'</div>');h+='<p class="pref">للتعمق: '+(b.h||'تفاصيل إضافية')+' ← الملحق آخر الملف.</p>';return}
@@ -299,7 +300,7 @@ LX.render=function(id,root){
   function learn(body){
     var U=L.units[cur],SL=slidesOf(U),S0=load(id),view=S0.view||'one',si=Math.min(S0.s||0,SL.length-1);if(si<0)si=SL.length-1;
     var h='<div class="lxunits" role="tablist">'+L.units.map(function(u,i){return '<button title="'+esc(u.title)+'" class="'+(i===cur?'cur ':'')+(mastered(i)?'ok':'')+'" data-u="'+i+'">'+AR(i+1)+'</button>'}).join('')+'</div>'
-      +'<div class="lxhead"><div class="lxheadrow"><span class="k">الوحدة '+AR(cur+1)+' من '+AR(L.units.length)+(U.src?' · المحاضرة ص '+AR(U.src):'')+'</span>'
+      +'<div class="lxhead"><div class="lxheadrow"><span class="k">الوحدة '+AR(cur+1)+' من '+AR(L.units.length)+(U.src?' · '+srcTxt(U.src):'')+'</span>'
       +'<span class="lxview" role="group" aria-label="طريقة العرض"><button data-v="one" aria-pressed="'+(view==='one')+'">شرائح</button><button data-v="all" aria-pressed="'+(view==='all')+'">عمودي</button>'+(L.pdf?'<a class="dpdf" href="'+L.pdf+'" data-name="'+esc(L.pdfName||L.id)+'">PDF</a>':'')+'</span></div><h2>'+U.title+'</h2>'
       +(U.blocks[0]&&U.blocks[0].k==='goal'?'<p class="lxgoal">'+U.blocks[0].t+'</p>':'')+(view==='one'?'<div class="lxprog">'+SL.map(function(b,i){return '<i data-s="'+i+'" class="'+(i<si?'d':i===si?'c':'')+'"></i>'}).join('')+'</div>':'')+'</div>';
     var last=cur===L.units.length-1;

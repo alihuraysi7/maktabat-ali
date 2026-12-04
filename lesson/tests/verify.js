@@ -4,9 +4,16 @@
 global.window = {}; global.localStorage = { getItem() { return null }, setItem() {} };
 global.document = { createElement() { return {} }, head: { appendChild() {} } };
 const dir = __dirname + '/../';
-require(dir + 'engine.js'); require(dir + 'L6_figs.js'); require(dir + 'L6.js'); require(dir + 'M5.js'); require(dir + 'S4.js'); require(dir + 'A6.js');
+require(dir + 'engine.js'); require(dir + 'kit.js'); const fs = require('fs');
+const LESSONS = fs.readdirSync(dir).filter(f => /^[LMSA]\d+\.js$/.test(f)).sort((a, b) => a[0].localeCompare(b[0]) || parseInt(a.slice(1)) - parseInt(b.slice(1)));
+// المحاسبة أولاً لأن A6 يعرّف قاموس أنواع الحسابات المشترك
+LESSONS.sort((a, b) => (a === 'A6.js' ? -1 : b === 'A6.js' ? 1 : 0));
+for (const f of LESSONS) { const fig = dir + f.replace('.js', '_figs.js'); if (fs.existsSync(fig)) require(fig); require(dir + f) }
 const LX = window.LX;
+/* أسماء المولّدات يجب ألا تتكرر بين الدروس (كلها في LX.gens) */
+{ const seen = {}; for (const f of LESSONS) for (const mm of fs.readFileSync(dir + f, 'utf8').matchAll(/^G\.([A-Za-z0-9_]+)=/gm)) { if (seen[mm[1]]) { console.log('اسم مولّد مكرر: ' + mm[1] + ' في ' + seen[mm[1]] + ' و' + f); process.exitCode = 1 } seen[mm[1]] = f } }
 const num = t => { const m = String(t).replace(/<[^>]+>/g, '').replace(/,/g, '').match(/-?\d+(\.\d+)?/); return m ? parseFloat(m[0]) : NaN };
+function fracTxt(t) { const s = String(t).replace(/<\/span><span>/g, '/').replace(/<[^>]+>/g, '').replace(/−/g, '-').replace(/\s/g, ''); const m = s.match(/^(-?)(\d+)\/(\d+)$/); if (m) return [(m[1] ? -1 : 1) * +m[2], +m[3]]; const k = s.match(/^-?\d+$/); return k ? [+s, 1] : null }
 const close = (a, b, rel = 0.012, abs = 0.06) => Math.abs(a - b) <= Math.max(rel * Math.abs(b), abs);
 
 /* ---- حلّالات مستقلة ---- */
@@ -67,6 +74,64 @@ for (const g in LX.gens) {
       case 'je': { if (!v.fx.length) { expect(g, i, right.indexOf('لا يُسجَّل') >= 0, 'عملية غير مالية يجب ألا تُقيَّد'); break }
         const e = ruleEntry(v.fx); expect(g, i, same(e.dr, asMap(v.dr)) && same(e.cr, asMap(v.cr)), `قيد مخالف للقواعد: ${JSON.stringify(e)} vs ${JSON.stringify([v.dr, v.cr])}`);
         const sd = Object.values(e.dr).reduce((s, x) => s + x, 0), sc = Object.values(e.cr).reduce((s, x) => s + x, 0); expect(g, i, sd === sc, 'المدين ≠ الدائن'); break }
+      case 'frac': { const R = (n, d) => { if (d < 0) { n = -n; d = -d } const g = (x, y) => y ? g(y, x % y) : Math.abs(x); const k = g(n, d) || 1; return [n / k, d / k] };
+        const e = v.op === '*' ? [v.a * v.c, v.b * v.d] : v.op === '/' ? [v.a * v.d, v.b * v.c] : v.op === '+' ? [v.a * v.d + v.c * v.b, v.b * v.d] : [v.a * v.d - v.c * v.b, v.b * v.d];
+        const exp = R(e[0], e[1]); const got = fracTxt(right); expect(g, i, got && got[0] === exp[0] && got[1] === exp[1], `كسر ${JSON.stringify(got)} ≠ ${exp} ${ctx}`); break }
+      case 'dec': { const sc = x => { const p = String(x).split('.'); return [BigInt(p[0] + (p[1] || '')), (p[1] || '').length] };
+        let val; if (v.op === '*') { const A = sc(v.a), B = sc(v.b); val = Number(A[0] * B[0]) / 10 ** (A[1] + B[1]) } else if (v.op === '/') val = v.a / v.b;
+        else { const A = sc(v.a), B = sc(v.b), k = Math.max(A[1], B[1]); const Ai = A[0] * 10n ** BigInt(k - A[1]), Bi = B[0] * 10n ** BigInt(k - B[1]); val = Number(v.op === '+' ? Ai + Bi : Ai - Bi) / 10 ** k }
+        expect(g, i, Math.abs(a - val) < 1e-6, `عشري ${a} ≠ ${val} ${ctx}`); break }
+      case 'round': { const val = Math.floor(Number(v.x) * 10 ** v.d + 0.5 + 1e-9) / 10 ** v.d; expect(g, i, Math.abs(a - val) < 1e-9, `تقريب ${right} ≠ ${val} ${ctx}`); break }
+      case 'inv': { const t = fracTxt(right) || [num(right), 1]; const val = t[0] / t[1]; expect(g, i, v.k === 'mul' ? Math.abs(val * v.v - 1) < 1e-9 : Math.abs(val + v.v) < 1e-9, `نظير ${right} ${ctx}`); break }
+      case 'set': { const cls = s => { if (/√|π|^e$/.test(s)) return 'ℚ̄'; const fr = fracTxt(s); const x = fr ? fr[0] / fr[1] : Number(s.replace('−', '-'));
+          if (!Number.isInteger(x)) return 'ℚ'; return x < 0 ? 'ℤ' : x === 0 ? '𝕎' : 'ℕ' };
+        expect(g, i, right.indexOf(cls(v.v)) >= 0, `مجموعة ${v.v}: ${right}`); break }
+      case 'expr': { const val = Function('return ' + v.js)(); expect(g, i, Math.abs(a - val) < 1e-9, `تعبير ${v.js} = ${val} لا ${right}`); break }
+      case 'pct': { let val, txt = String(right).replace(/<[^>]+>/g, '');
+        if (v.k === 'dec') val = v.p / 100; else if (v.k === 'of') val = v.N * v.p / 100;
+        else if (v.k === 'chg') val = v.P * (v.up ? 1 + v.p / 100 : 1 - v.p / 100);
+        else if (v.k === 'two') val = v.P * (v.u1 ? 1 + v.p1 / 100 : 1 - v.p1 / 100) * (v.u2 ? 1 + v.p2 / 100 : 1 - v.p2 / 100);
+        else if (v.k === 'orig') val = v.c * 100 / v.p; else if (v.k === 'save') val = v.n * v.P * v.p / 100;
+        if (v.k === 'frac') { const t = fracTxt(right); expect(g, i, t && Math.abs(t[0] / t[1] - v.p / 100) < 1e-9 && t[1] / v.d === 1, `نسبة ككسر ${right}`); break }
+        if (v.k === 'rate') { const rr = Math.abs(v.b - v.a) / v.a * 100; expect(g, i, close(a, rr, 0.002, 0.02) && txt.indexOf(v.b > v.a ? 'ارتفاع' : 'انخفاض') >= 0, `نسبة تغير ${txt} ≠ ${rr}`); break }
+        expect(g, i, close(a, val, 0.0005, 0.006), `نسبة ${v.k} ${a} ≠ ${val} ${ctx}`); break }
+      case 'mat': { const txt = String(right).replace(/<[^>]+>/g, ' ').replace(/−/g, '-'); const nums = (txt.match(/-?\d+(\.\d+)?/g) || []).map(Number);
+        const A = v.A, det = M => M.length === 2 ? M[0][0] * M[1][1] - M[0][1] * M[1][0] : M[0].reduce((s, x, j) => s + (j % 2 ? -1 : 1) * x * det(M.slice(1).map(r => r.filter((_, k) => k !== j))), 0);
+        const prod = (X, Y) => X.map(r => Y[0].map((_, j) => r.reduce((s, x, k) => s + x * Y[k][j], 0)));
+        let okk;
+        if (v.k === 'rank') okk = txt.replace(/\s/g, '') === A.length + '×' + A[0].length;
+        else if (v.k === 'el') okk = nums[0] === A[v.i - 1][v.j - 1];
+        else if (v.k === 'add') okk = JSON.stringify(nums) === JSON.stringify(A.flatMap((r, i) => r.map((x, j) => x + v.c * v.B[i][j])));
+        else if (v.k === 'mul') okk = JSON.stringify(nums) === JSON.stringify(prod(A, v.B).flat());
+        else if (v.k === 'cond') okk = v.b === v.c ? txt.replace(/\s/g, '') === v.a + '×' + v.d : /لا يمكن/.test(txt);
+        else if (v.k === 'det' || v.k === 'det3') okk = nums[0] === det(A);
+        else if (v.k === 'inv') { const d = det(A); if (d === 0) okk = /لا يوجد/.test(txt); else { const inv = [nums[2] / nums[1], nums[3] / nums[1], nums[4] / nums[1], nums[5] / nums[1]];
+          const I = prod(A, [[inv[0], inv[1]], [inv[2], inv[3]]]); okk = Math.abs(I[0][0] - 1) < 1e-9 && Math.abs(I[1][1] - 1) < 1e-9 && Math.abs(I[0][1]) < 1e-9 && Math.abs(I[1][0]) < 1e-9 } }
+        expect(g, i, okk, `مصفوفة ${v.k}: ${txt.slice(0, 80)} ${ctx}`); break }
+      case 'eq': { const txt = String(right).replace(/<[^>]+>/g, ' ').replace(/−/g, '-'); const nums = (txt.match(/-?\d+(\.\d+)?/g) || []).map(Number); let okk;
+        if (v.k === 'lin') { const x = nums[0]; okk = Math.abs(v.a * x + v.b - (v.c * x + v.d)) < 1e-6 }
+        else if (v.k === 'quad') { const D = v.b * v.b - 4 * v.a * v.c; if (D < 0) okk = /لا توجد/.test(txt); else { const cnt = D === 0 ? 1 : 2; okk = nums.length === cnt && nums.every(r => Math.abs(v.a * r * r + v.b * r + v.c) < 0.01 * Math.max(1, Math.abs(v.c))) } }
+        else if (v.k === 'disc') { const D = v.b * v.b - 4 * v.a * v.c; okk = D > 0 ? /حلان/.test(txt) : D === 0 ? /واحد/.test(txt) : /لا توجد/.test(txt) }
+        else if (v.k === 'sys') { const [x, y] = nums; okk = v.a1 * x + v.b1 * y === v.c1 && v.a2 * x + v.b2 * y === v.c2 }
+        else if (v.k === 'case') { const par = v.a1 * v.b2 === v.a2 * v.b1; const prop = par && v.a1 * v.c2 === v.a2 * v.c1 && v.b1 * v.c2 === v.b2 * v.c1;
+          okk = !par ? /وحيد/.test(txt) : prop ? /لا نهائي/.test(txt) : /مستحيل/.test(txt) }
+        else if (v.k === 'x3') { const M = v.A.map((r, i) => r.concat([v.B[i]])); for (let c = 0; c < 3; c++) { let p = c; while (Math.abs(M[p][c]) < 1e-12) p++; [M[c], M[p]] = [M[p], M[c]];
+            for (let r = 0; r < 3; r++) if (r !== c) { const k = M[r][c] / M[c][c]; for (let j = c; j < 4; j++) M[r][j] -= k * M[c][j] } }
+          okk = Math.abs(nums[0] - M[0][3] / M[0][0]) < 1e-9 }
+        expect(g, i, okk, `معادلة ${v.k}: ${txt.slice(0, 60)} ${ctx}`); break }
+      case 'st': { const txt = String(right).replace(/<[^>]+>/g, ' ').replace(/−/g, '-'); const nums = (txt.match(/-?\d+(\.\d+)?/g) || []).map(Number); let okk;
+        const avg = a => a.reduce((s, x) => s + x, 0) / a.length;
+        if (v.k === 'width') okk = nums[0] === Math.ceil((v.hi - v.lo) / v.c);
+        else if (v.k === 'cum') { let c = 0; v.F.forEach((x, i) => { if (i <= v.j) c += x }); okk = nums[0] === c }
+        else if (v.k === 'angle') okk = Math.abs(nums[0] - v.V[v.j] * 360 / v.V.reduce((s, x) => s + x, 0)) < 0.051;
+        else if (v.k === 'median') { const s2 = [...v.a].sort((p, q) => p - q), L = s2.length; const md = L % 2 ? s2[(L - 1) / 2] : (s2[L / 2 - 1] + s2[L / 2]) / 2; okk = Math.abs(nums[0] - md) < 1e-9 }
+        else if (v.k === 'mean') okk = Math.abs(nums[0] - avg(v.a)) < 0.006;
+        else if (v.k === 'mode') { const cnt = {}; v.a.forEach(x => cnt[x] = (cnt[x] || 0) + 1); const mx = Math.max(...Object.values(cnt)); const md = Object.keys(cnt).filter(k => cnt[k] === mx).map(Number).sort((p, q) => p - q);
+          okk = mx === 1 ? /لا يوجد/.test(txt) : JSON.stringify(nums) === JSON.stringify(md) }
+        else if (v.k === 'var' || v.k === 'sd') { const mu = avg(v.a), vr = v.a.reduce((s, x) => s + (x - mu) ** 2, 0) / v.a.length; okk = Math.abs(nums[0] - (v.k === 'var' ? vr : Math.sqrt(vr))) < 0.006 }
+        else if (v.k === 'cov') { const mx = avg(v.x), my = avg(v.y); okk = Math.abs(nums[0] - v.x.reduce((s, x, k) => s + (x - mx) * (v.y[k] - my), 0) / v.x.length) < 0.006 }
+        else if (v.k === 'skew') { const c = (v.mu - v.mo) / v.sd; okk = Math.abs(nums[0] - c) < 0.006 && (c > 0 ? /يمين/.test(txt) : c < 0 ? /يسار/.test(txt) : /متماثل/.test(txt)) }
+        expect(g, i, okk, `إحصاء ${v.k}: ${txt.slice(0, 60)} ${ctx}`); break }
       case 'jtype': { const e = v.fx.length ? ruleEntry(v.fx) : null; const exp = !e ? 'لا يُسجَّل' : Object.keys(e.dr).length > 1 ? 'من مذكورين' : Object.keys(e.cr).length > 1 ? 'إلى مذكورين' : 'بسيط';
         expect(g, i, right.indexOf(exp) >= 0, `نوع القيد «${right}» والمتوقع ${exp}`); break }
     }

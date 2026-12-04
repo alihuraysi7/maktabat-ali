@@ -1,5 +1,5 @@
 # يبني ثلاثة ملفات PDF للدرس من محرك «تعلّم»: الشرح الأساسي، المراجعة السريعة، بنك التمارين
-import os, sys, mimetypes, subprocess
+import os, sys, re, mimetypes, subprocess
 exec(open('/tmp/mkpdf2.py').read().split("BANK =")[0])
 from playwright.sync_api import sync_playwright
 CFG = {
@@ -9,6 +9,14 @@ CFG = {
  'A6': ('acc', '#/lec/6', {'course': 'مبادئ المحاسبة', 'lec': 'المحاضرة السادسة', 'title': 'النظام المحاسبي ودفتر اليومية'}),
 }
 LID = sys.argv[1] if len(sys.argv) > 1 else 'L6'
+ORD = ['', 'الأولى', 'الثانية', 'الثالثة', 'الرابعة', 'الخامسة', 'السادسة', 'السابعة', 'الثامنة', 'التاسعة', 'العاشرة', 'الحادية عشرة', 'الثانية عشرة', 'الثالثة عشرة', 'الرابعة عشرة', 'الخامسة عشرة']
+if LID not in CFG:  # أي درس جديد: يُستنتج من اسمه، والعنوان من الحقل title في ملف الدرس
+    k, n = LID[0], int(LID[1:]); t = re.search(r"title:'([^']+)'\s*,\s*units", open(f'/home/claude/lesson/{LID}.js').read())
+    title = t.group(1) if t else ''
+    CFG[LID] = {'L': ('quant', f'#lec-{n}', {'course': 'الأساليب الكمية في الإدارة', 'lec': 'المحاضرة ' + ORD[n], 'title': title}),
+                'M': ('math', f'#l{n}', {'course': 'الرياضيات العامة 101', 'lec': 'المحاضرة ' + ORD[n], 'title': title}),
+                'S': ('stats', f'#unit-{n}', {'course': 'مبادئ الإحصاء', 'lec': 'الوحدة ' + ORD[n].replace('الحادية', 'الحادية'), 'title': title}),
+                'A': ('acc', f'#/lec/{n}', {'course': 'مبادئ المحاسبة', 'lec': 'المحاضرة ' + ORD[n], 'title': title})}[k]
 APP, HASH, META = CFG[LID]; root = f'/home/claude/maktabat-ali/{APP}'
 AR = lambda n: ''.join('٠١٢٣٤٥٦٧٨٩'[int(c)] if c.isdigit() else c for c in str(n))
 
