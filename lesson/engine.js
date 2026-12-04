@@ -157,7 +157,7 @@ function near(a,b){return isFinite(a)&&isFinite(b)&&Math.abs(a-b)<=Math.max(0.01
 function question(el,L,gid,opt){
   opt=opt||{};var G=LX.gens[gid];var seed=(Date.now()^(Math.random()*1e9))>>>0;
   function draw(){
-    var R=LX.rng(seed);var Q=G.make(R);var ops=R.shuf(Q.o);var calc=!!G.calc,done=false;
+    var R=LX.rng(seed);var Q=G.make(R);var ops=R.shuf(Q.o);var calc=!!G.calc,done=false,peek=false;
     var h='<div class="lxq"><span class="t">'+(opt.guided?'تمرين بتلميح':opt.prove?'سؤال فهم':'سؤال جديد')+'</span><div>'+Q.q+'</div></div>'
       +(opt.guided&&Q.hint?'<details class="lxsol"><summary>تلميح</summary><p class="lxhint">'+Q.hint+'</p></details>':'')
       +(calc?'<div class="lxnum"><input inputmode="decimal" placeholder="اكتب الناتج" aria-label="الناتج"><button class="btn" data-chk>تحقّق</button></div><button class="lxlink" data-mc>أو اختر من الخيارات</button>':'')
@@ -171,7 +171,7 @@ function question(el,L,gid,opt){
       el.querySelectorAll('.lxopts button').forEach(function(x,i){if(ops[i].ok)x.classList.add('y');if(o&&ops[i]===o&&!o.ok)x.classList.add('n')});
       var ok=o&&o.ok;
       var s=load(L.id);s.m=s.m||{};s.e=s.e||{};var u=G.unit;s.m[u]=s.m[u]||{ok:0,n:0};s.m[u].n++;
-      if(ok){if(!opt.guided)s.m[u].ok++;fb.innerHTML='<div class="lxdiag y"><b>إجابة صحيحة.</b> '+(opt.guided?'جرّب الآن سؤالاً مستقلاً.':(s.m[u].ok>=NEED?'أتقنت هذه الوحدة.':'تقدّمك في الوحدة: '+AR(Math.min(s.m[u].ok,NEED))+' من '+AR(NEED)+'.'))+'</div>'+sol()}
+      var indep=!opt.guided&&!peek;if(ok){if(indep)s.m[u].ok++;fb.innerHTML='<div class="lxdiag y"><b>إجابة صحيحة.</b> '+(peek?'لكنك اطّلعت على الحل قبل الإجابة، فلا تُحسب في الإتقان. جرّب سؤالاً بأرقام جديدة.':opt.guided?'جرّب الآن سؤالاً مستقلاً.':(s.m[u].ok>=NEED?'أتقنت هذه الوحدة.':'تقدّمك في الوحدة: '+AR(Math.min(s.m[u].ok,NEED))+' من '+AR(NEED)+'.'))+'</div>'+sol()}
       else{var E=o&&o.e&&L.errors[o.e];if(E)s.e[o.e]=(s.e[o.e]||0)+1;
         fb.innerHTML='<div class="lxdiag"><b>ليست صحيحة.</b> '+(E?'<b>'+E.t+'.</b> '+E.why+(E.unit!=null?' <a href="#" data-go="'+E.unit+'">راجع الوحدة '+AR(E.unit+1)+'</a>':''):'قارن خطواتك بالحل.')+'</div>'+sol()}
       store(L.id,s);if(opt.onDone)opt.onDone();
@@ -184,7 +184,7 @@ function question(el,L,gid,opt){
       el.querySelector('[data-chk]').onclick=chk;inp.onkeydown=function(e){if(e.key==='Enter')chk()};
       el.querySelector('[data-mc]').onclick=function(){el.querySelector('.lxopts').hidden=false;this.remove()}}
     el.querySelector('[data-new]').onclick=function(){seed=(seed*7+13)>>>0;draw()};
-    el.querySelector('[data-show]').onclick=function(){if(!fb.innerHTML)fb.innerHTML=sol()};
+    el.querySelector('[data-show]').onclick=function(){if(!done){peek=true;fb.innerHTML='<p class="lxhint">عُرض الحل قبل الإجابة، فهذا السؤال لن يُحسب في الإتقان.</p>'+sol()}else if(!fb.querySelector('.lxsol'))fb.insertAdjacentHTML('beforeend',sol())};
   }
   draw()}
 LX.question=question;
