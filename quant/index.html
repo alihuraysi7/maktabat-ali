@@ -375,11 +375,14 @@ document.addEventListener('keydown',function(e){
 
 /* ---------- flashcards ---------- */
 var CARDSEL=null,CD=null;
+function lecPick(id,sel){var all=!sel||!sel.length||sel.length===LECTURES.length;
+  return '<div class="chips" id="'+id+'" role="radiogroup" aria-label="اختر المحاضرة"><label><input type="radio" name="'+id+'" value="" '+(all?'checked':'')+'><span>كل المحاضرات</span></label>'+LECTURES.map(function(l){return '<label class="'+hue(l.no)+'"><input type="radio" name="'+id+'" value="'+l.id+'" '+(!all&&sel.indexOf(l.id)>=0?'checked':'')+'><span>المحاضرة '+AR(l.no)+'</span></label>'}).join('')+'</div>'}
+function lecPicked(id){var v=($$('#'+id+' input:checked')[0]||{}).value;return v?[v]:LECTURES.map(function(l){return l.id})}
 function cards(){
   var sel=CARDSEL&&CARDSEL.length?CARDSEL:LECTURES.map(function(l){return l.id});
-  app.innerHTML='<div class="wrap stack"><h1 class="h-page">بطاقات التعاريف</h1><div class="chips" id="cs">'+LECTURES.map(function(l){return '<label class="'+hue(l.no)+'"><input type="checkbox" value="'+l.id+'" '+(sel.indexOf(l.id)>=0?'checked':'')+'><span>المحاضرة '+AR(l.no)+'</span></label>'}).join('')+'</div>'
+  app.innerHTML='<div class="wrap stack"><h1 class="h-page">بطاقات التعاريف</h1>'+lecPick('cs',sel)
   +'<div class="chips"><label><input type="checkbox" id="onlyNew"><span>المراجعة فقط (غير المحفوظة)</span></label><label><input type="checkbox" id="shufc" checked><span>ترتيب عشوائي</span></label></div><div id="cb"></div></div>';
-  var build=function(){var ids=$$('#cs input:checked').map(function(i){return i.value});CARDSEL=ids;var all=allCards(ids);
+  var build=function(){var ids=lecPicked('cs');CARDSEL=ids;var all=allCards(ids);
     if($('#onlyNew').checked)all=all.filter(function(c){return !ST.known[c.id]});
     CD={list:$('#shufc').checked?shuf(all):all,i:0,flip:false};show()};
   $$('#cs input,#onlyNew,#shufc').forEach(function(e){e.addEventListener('change',build)});build();
@@ -397,14 +400,15 @@ function show(){var b=$('#cb');if(!CD.list.length){b.innerHTML='<div class="card
 }
 
 /* ---------- quiz ---------- */
+var QSEL=null;function byLec(id){return LECTURES.filter(function(l){return l.id===id})[0]||{no:''}}
 function quizSetup(){
-  app.innerHTML='<div class="wrap stack"><h1 class="h-page">اختبار شامل</h1><div class="card stack"><div class="h-sec">اختر المحاضرات</div><div class="chips" id="qs">'+LECTURES.map(function(l){return '<label class="'+hue(l.no)+'"><input type="checkbox" value="'+l.id+'" checked><span>المحاضرة '+AR(l.no)+'</span></label>'}).join('')+'</div>'
+  app.innerHTML='<div class="wrap stack"><h1 class="h-page">اختبار شامل</h1><div class="card stack"><div class="h-sec">اختر المحاضرة</div>'+lecPick('qs',QSEL)
   +'<div class="row"><label class="muted sm" for="qn">عدد الأسئلة</label><select id="qn" class="search" style="width:auto"><option value="10">١٠ أسئلة</option><option value="20" selected>٢٠ سؤالاً</option><option value="40">٤٠ سؤالاً</option><option value="0">كل الأسئلة</option></select></div>'
   +'<div class="row"><button class="btn" id="go">ابدأ الاختبار</button></div></div><div id="qa"></div></div>';
-  $('#go').onclick=function(){var ids=$$('#qs input:checked').map(function(i){return i.value});var pool=[];LECTURES.forEach(function(l){if(ids.indexOf(l.id)>=0)l.quiz.forEach(function(q){pool.push(Object.assign({lec:l.id},q))})});
+  $('#go').onclick=function(){var ids=lecPicked('qs');QSEL=ids;var pool=[];LECTURES.forEach(function(l){if(ids.indexOf(l.id)>=0)l.quiz.forEach(function(q){pool.push(Object.assign({lec:l.id},q))})});
     if(!pool.length){$('#qa').innerHTML='<div class="card err">اختر محاضرة واحدة على الأقل.</div>';return}
     var n=+$('#qn').value;pool=shuf(pool);if(n)pool=pool.slice(0,n);
-    app.innerHTML='<div class="wrap stack"><h1 class="h-page">اختبار شامل</h1><div id="qa"></div></div>';startQuiz($('#qa'),pool,null,'اختبار شامل')}
+    var ttl=ids.length===1?'اختبار المحاضرة '+AR(byLec(ids[0]).no):'اختبار شامل';app.innerHTML='<div class="wrap stack"><h1 class="h-page">'+ttl+'</h1><div id="qa"></div></div>';startQuiz($('#qa'),pool,null,ttl)}
 }
 function startQuiz(box,pool,recId,title){
   var qs=shuf(pool).map(function(q){var idx=q.o.map(function(_,i){return i});var order=q.t==='tf'?idx:shuf(idx);return {q:q,order:order}});
