@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الاختبار الاسترشادي النهائي – الأساليب الكمية</title>
+<meta name="theme-color" content="#0f1a24">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
+<style>
+:root{--bg:#f4f1ea;--surface:#fff;--soft:#f7f4ee;--ink:#1d2530;--muted:#6b7480;--line:#e3ddd2;--brand:#c8432b;--brand-soft:#fbe9e4;--ok:#1f8a5b;--ok-soft:#e3f4ec;--bad:#c2372f;--bad-soft:#fbe6e4;--warn:#b7791f;--warn-soft:#fdf2dc;--font:'Cairo',system-ui,sans-serif;--r:16px}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1a24;--surface:#17232f;--soft:#1d2b38;--ink:#e8edf2;--muted:#98a6b5;--line:#2a3a49;--brand:#f0775f;--brand-soft:#3a221d;--ok:#4cc38a;--ok-soft:#173327;--bad:#f07b72;--bad-soft:#3a1f1e;--warn:#f0b65b;--warn-soft:#352a17}}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.75;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 120px}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .in{max-width:760px;margin:0 auto;padding:10px 14px;display:flex;align-items:center;gap:10px}
+.top h1{font-size:16px;margin:0;flex:1;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);white-space:nowrap}
+.bar{height:4px;background:var(--line)}.bar i{display:block;height:100%;background:var(--brand);transition:width .25s}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:12px 0}
+.hero h2{margin:0 0 4px;font-size:22px;line-height:1.5}.hero p{margin:0;color:var(--muted)}
+.count{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.mode{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:right;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:10px 0}
+.mode:hover,.mode:focus-visible{border-color:var(--brand);outline:none}
+.mode .ic{flex:none;width:42px;height:42px;border-radius:12px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-weight:800;font-size:18px}
+.mode b{display:block;font-size:16px}.mode span{color:var(--muted);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.h{font-size:15px;font-weight:800;margin:18px 0 6px;color:var(--muted)}
+.qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.tag{font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--muted)}
+.tag.k{background:var(--brand-soft);color:var(--brand);border-color:transparent}
+.ctx{background:var(--soft);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:15px}
+.q{font-size:18px;font-weight:700;margin:0 0 12px;line-height:1.8}
+.m{direction:ltr;unicode-bidi:isolate;font-family:Roboto,'Segoe UI',Arial,sans-serif}.m.nw{white-space:nowrap}
+.tw{overflow-x:auto;margin-top:8px}
+table{border-collapse:collapse;margin:0 auto;font-size:15px;min-width:100%;direction:rtl}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:center}td{white-space:nowrap}
+@media (max-width:480px){table{font-size:13.5px}th,td{padding:5px 5px}}th{background:var(--surface);font-weight:700}
+.opts{display:grid;gap:8px}.opts.tf{grid-template-columns:1fr 1fr}
+.opt{display:flex;gap:10px;align-items:center;text-align:right;width:100%;min-height:52px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);font-size:16px;font-weight:600}
+.opt .l{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-weight:800;font-size:14px}
+.opt:hover{border-color:color-mix(in srgb,var(--brand) 55%,var(--line))}
+.opt.sel{border-color:var(--brand);background:var(--brand-soft)}.opt.sel .l{background:var(--brand);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}.opt.right .l{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}.opt.wrong .l{background:var(--bad);color:#fff}
+.opt[disabled]{cursor:default}
+.tf .opt{justify-content:center;font-size:17px}
+.fb{margin-top:12px;border-radius:12px;padding:10px 14px;font-size:15px}
+.fb.ok{background:var(--ok-soft)}.fb.no{background:var(--bad-soft)}.fb b{display:block}
+.fb .why{margin-top:4px}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:6;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.nav .in{max-width:760px;margin:0 auto;display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:8px 16px;border-radius:12px;border:0;background:var(--brand);color:#fff;font-weight:800;font-size:16px;flex:1}
+.btn.alt{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);flex:none}
+.btn:disabled{opacity:.45;cursor:default}
+.flag.on{color:var(--warn);border-color:var(--warn);background:var(--warn-soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin:6px 0 4px}
+.gi{height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-weight:700;font-size:14px;position:relative}
+.gi.done{background:var(--brand-soft);border-color:var(--brand)}.gi.cur{outline:2px solid var(--brand);outline-offset:1px}
+.gi.fl::after{content:'';position:absolute;top:4px;left:4px;width:7px;height:7px;border-radius:50%;background:var(--warn)}
+.gi.right{background:var(--ok-soft);border-color:var(--ok)}.gi.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.score{text-align:center}.score .big{font-size:48px;font-weight:800;line-height:1.2}.score .pct{font-size:18px;color:var(--muted)}
+.tb{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;font-size:14px}
+.tb .bg{height:10px;border-radius:99px;background:var(--line);overflow:hidden}.tb .bg i{display:block;height:100%;background:var(--ok)}
+.rv{border-top:1px solid var(--line);padding:12px 0}.rv:first-child{border-top:0}
+.rv .a{font-size:14px;margin-top:4px}.rv .a .y{color:var(--bad);font-weight:700}.rv .a .c{color:var(--ok);font-weight:700}
+.muted{color:var(--muted)}.sm{font-size:14px}.row{display:flex;gap:8px;flex-wrap:wrap}
+.modal{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+.modal .box{background:var(--surface);width:100%;max-width:760px;max-height:85vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+a{color:var(--brand)}
+.hide{display:none!important}
+#mkHome{display:none!important}.lib{text-decoration:none;color:var(--ink)}
+@media (min-width:700px){.q{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="in"><h1 id="ttl">الاختبار الاسترشادي النهائي</h1><span class="pill hide" id="tmr"></span><a class="pill lib" id="lib" href="../" title="العودة إلى مكتبتي الدراسية">المكتبة</a><span class="pill hide" id="prog"></span></div><div class="bar"><i id="pbar" style="width:0"></i></div></div>
+<main class="wrap" id="app"></main>
+<div class="nav hide" id="nav"><div class="in" id="navin"></div></div>
+<div id="modal"></div>
+<script>
+const DATA={"topics": ["الأساليب الكمية", "نماذج القرار", "مبادئ الاحتمالات", "الضبط الإحصائي للجودة", "نماذج بحوث العمليات", "إدارة المخزون", "صفوف الانتظار ونظرية الألعاب"], "items": [{"k": "tf", "n": 1, "t": 0, "q": "تعتمد الأساليب الكمية في إدارة الأعمال على النماذج الرياضية والإحصائية وبحوث العمليات لتحسين اتخاذ القرارات الإدارية.", "o": ["صح", "خطأ"], "a": 0, "e": "العبارة صحيحة."}, {"k": "tf", "n": 2, "t": 0, "q": "تُستخدم طريقة السمبلكس أو الطريقة البيانية في البرمجة الخطية لتعظيم الأرباح أو تقليل التكاليف في ظل قيود معينة.", "o": ["صح", "خطأ"], "a": 0, "e": "العبارة صحيحة."}, {"k": "tf", "n": 3, "t": 0, "q": "تحليل نقطة التعادل هو تحديد مستوى المبيعات الذي تتساوى عنده الإيرادات مع التكاليف.", "o": ["صح", "خطأ"], "a": 0, "e": "العبارة صحيحة."}, {"k": "tf", "n": 4, "t": 0, "q": "تُستخدم نظرية صفوف الانتظار للتنبؤ بالمبيعات المستقبلية اعتماداً على البيانات التاريخية.", "o": ["صح", "خطأ"], "a": 1, "e": "العبارة خاطئة. التنبؤ بالمبيعات من وظائف نماذج التنبؤ، أما صفوف الانتظار فتحلل وقت انتظار العملاء."}, {"k": "tf", "n": 5, "t": 0, "q": "أولى مراحل تطبيق الأسلوب الكمي هي بناء النموذج الرياضي.", "o": ["صح", "خطأ"], "a": 1, "e": "العبارة خاطئة. أولى المراحل هي تحديد المشكلة بدقة."}, {"k": "tf", "n": 6, "t": 1, "q": "في حالة التأكد التام يكون متخذ القرار على دراية بكل البدائل المتاحة ونتائج كل بديل.", "o": ["صح", "خطأ"], "a": 0, "e": "العبارة صحيحة."}, {"k": "tf", "n": 7, "t": 1, "q": "في حالة المخاطرة يستطيع متخذ القرار التنبؤ باحتمالات حالات الطبيعة الممكنة.", "o": ["صح", "خطأ"], "a": 0, "e": "العبارة صحيحة."}, {"k": "tf", "n": 8, "t": 1, "q": "يختار متخذ القرار وفق معيار التفاؤل (MaxMax) أسوأ النتائج ثم يختار أحسنها.", "o": ["صح", "خطأ"], "a": 1, "e": "العبارة خاطئة. هذا وصف معيار التشاؤم (Wald)، أما التفاؤل MaxMax فيختار أفضل النتائج."}, {"k": "tf", "n": 9, "t": 1, "q": "يفترض معيار لابلاس تساوي احتمالات حالات الطبيعة، أي أن Pi = 1/n.", "o": ["صح", "خطأ"], "a": 0, "e": "العبارة صحيحة."}, {"k": "tf", "n": 10, "t": 1, "q": "في شجرة القرارات يمثل المربع نقطة اتخاذ القرار وتمثل الدائرة حالات الطبيعة.", "o": ["صح", "خطأ"], "a": 0, "e": "العبارة صحيحة."}, {"k": "tf", "n": 11, "t": 2, "q": "فضاء العينة هو مجموع النواتج (العينات) الممكنة للتجربة.", "o": ["صح", "خطأ"], "a": 0, "e": "العبارة صحيحة."}, {"k": "tf", "n": 12, "t": 2, "q": "الحدثان المتنافيان يمكن أن يقعا معاً في الوقت نفسه.", "o": ["صح", "خطأ"], "a": 1, "e": "العبارة خاطئة. الحدثان المتنافيان لا يقعان معاً."}, {"k": "tf", "n": 13, "t": 2, "q": "مجموع احتمالات الأحداث الابتدائية داخل فضاء عينة واحد يساوي واحداً صحيحاً.", "o": ["صح", "خطأ"], "a": 0, "e": "العبارة صحيحة."}, {"k": "tf", "n": 14, "t": 2, "q": "إذا كان الحدثان E1 وE2 مستقلين فإن P(E1 ∩ E2) = P(E1) × P(E2).", "o": ["صح", "خطأ"], "a": 0, "e": "العبارة صحيحة."}, {"k": "tf", "n": 15, "t": 2, "q": "احتمال الحدث المكمل يساوي 1 زائداً احتمال الحدث.", "o": ["صح", "خطأ"], "a": 1, "e": "العبارة خاطئة. احتمال الحدث المكمل = 1 − احتمال الحدث."}, {"k": "tf", "n": 16, "t": 3, "q": "الغرض من خريطة ضبط الجودة مساعدة مفتش الجودة على اكتشاف ما إذا كانت الملاحظات تعني وحدات من نفس المجتمع أو أن المجتمع قد تغير.", "o": ["صح", "خطأ"], "a": 0, "e": "العبارة صحيحة."}, {"k": "tf", "n": 17, "t": 3, "q": "يُرسم حدا التحذير بحيث يُتوقع وقوع 95% من الملاحظات بينهما إذا كانت العملية الإنتاجية مضبوطة.", "o": ["صح", "خطأ"], "a": 0, "e": "العبارة صحيحة."}, {"k": "tf", "n": 18, "t": 3, "q": "إذا وقعت نقطة واحدة خارج حدي التحذير فيجب إيقاف العملية الإنتاجية فوراً.", "o": ["صح", "خطأ"], "a": 1, "e": "العبارة خاطئة. يُجري المفتش ملاحظة أخرى فوراً، وتُوقف العملية عند وقوع ملاحظتين متتاليتين خارج حدي التحذير أو ملاحظة خارج حدي اتخاذ الإجراءات."}, {"k": "tf", "n": 19, "t": 3, "q": "في مثال المصنع الكيماوي (عشر ساعات) بلغ متوسط الإنتاج 136 وحدة في الساعة.", "o": ["صح", "خطأ"], "a": 0, "e": "العبارة صحيحة."}, {"k": "tf", "n": 20, "t": 3, "q": "في المثال نفسه (حدود الضبط من 118 إلى 154)، فإن إنتاج 150 وحدة في ساعة معينة يعني أن العملية الإنتاجية مضبوطة.", "o": ["صح", "خطأ"], "a": 0, "e": "العبارة صحيحة."}, {"k": "tf", "n": 21, "t": 4, "q": "من بين نماذج بحوث العمليات تُعد النماذج الرياضية الأهم والأكثر استخداماً بين سائر أنواع النماذج.", "o": ["صح", "خطأ"], "a": 0, "e": "العبارة صحيحة."}, {"k": "tf", "n": 22, "t": 4, "q": "في حالة التعظيم يكون هدف دالة الهدف تحقيق أكبر ربح ممكن، ويُرمز لها بـ Max Z.", "o": ["صح", "خطأ"], "a": 0, "e": "العبارة صحيحة."}, {"k": "tf", "n": 23, "t": 4, "q": "يعني شرط عدم السلبية أن قيم متغيرات القرار يجب أن تكون أكبر من الصفر أو تساويه.", "o": ["صح", "خطأ"], "a": 0, "e": "العبارة صحيحة."}, {"k": "tf", "n": 24, "t": 4, "q": "تُستخدم الطريقة البيانية في حل نموذج البرمجة الخطية مهما كان عدد المتغيرات.", "o": ["صح", "خطأ"], "a": 1, "e": "العبارة خاطئة. تُستخدم لمتغيرين فقط، ولأكثر من ذلك تُستخدم طريقة السمبلكس."}, {"k": "tf", "n": 25, "t": 4, "q": "في طريقة أدنى تكلفة لنموذج النقل نبدأ التوزيع من الخلية X1Y1.", "o": ["صح", "خطأ"], "a": 1, "e": "العبارة خاطئة. تبدأ طريقة أدنى تكلفة بالخلية الأقل تكلفة (X3Y3)، أما X1Y1 فهي بداية طريقة الركن الشمالي الغربي."}, {"k": "tf", "n": 26, "t": 5, "q": "نموذج الكمية الاقتصادية للطلبية EOQ لا يسمح بنفاد المخزون (العجز).", "o": ["صح", "خطأ"], "a": 0, "e": "العبارة صحيحة."}, {"k": "tf", "n": 27, "t": 5, "q": "تتأثر قيمة الكمية الاقتصادية للطلبية Q* بسعر شراء الوحدة.", "o": ["صح", "خطأ"], "a": 1, "e": "العبارة خاطئة. Q* لا تتأثر بسعر الشراء."}, {"k": "tf", "n": 28, "t": 5, "q": "عند الكمية المثلى EOQ تتساوى التكلفة السنوية للطلبيات مع التكلفة السنوية للتخزين.", "o": ["صح", "خطأ"], "a": 0, "e": "العبارة صحيحة."}, {"k": "tf", "n": 29, "t": 5, "q": "يشترط في نموذج كمية الإنتاج الاقتصادي EPQ أن يكون معدل الإنتاج p أصغر من معدل الاستهلاك D.", "o": ["صح", "خطأ"], "a": 1, "e": "العبارة خاطئة. يشترط أن يكون p أكبر من D أو يساويه."}, {"k": "tf", "n": 30, "t": 5, "q": "يصنف تحليل ABC عناصر المخزون إلى فئات وفق أهمية توفرها وتكلفة حفظها.", "o": ["صح", "خطأ"], "a": 0, "e": "العبارة صحيحة."}, {"k": "tf", "n": 31, "t": 6, "q": "ظهرت نظرية صفوف الانتظار سنة 1909 على يد A.K. Erlang لمعالجة مشكلة ازدحام المكالمات الهاتفية.", "o": ["صح", "خطأ"], "a": 0, "e": "العبارة صحيحة."}, {"k": "tf", "n": 32, "t": 6, "q": "يكون نظام الانتظار في حالة استقرار عندما يكون معدل الوصول λ أكبر من معدل الخدمة μ.", "o": ["صح", "خطأ"], "a": 1, "e": "العبارة خاطئة. الاستقرار يتطلب μ > λ."}, {"k": "tf", "n": 33, "t": 6, "q": "في المباراة ذات المجموع الصفري يكون مكسب اللاعب الأول مساوياً لخسارة اللاعب الثاني.", "o": ["صح", "خطأ"], "a": 0, "e": "العبارة صحيحة."}, {"k": "tf", "n": 34, "t": 6, "q": "توجد نقطة اتزان (ارتكاز) في المباراة الثنائية عندما تتساوى قيمة MinMax مع قيمة MaxMin.", "o": ["صح", "خطأ"], "a": 0, "e": "العبارة صحيحة."}, {"k": "tf", "n": 35, "t": 6, "q": "يُحسب معامل الاستخدام ρ في نموذج صف الانتظار بالقانون ρ = μ / λ.", "o": ["صح", "خطأ"], "a": 1, "e": "العبارة خاطئة. ρ = λ / μ."}, {"k": "mc", "n": 1, "t": 0, "q": "أي مما يلي ليس من الأساليب الكمية المستخدمة في الإدارة؟", "o": ["البرمجة الخطية", "تحليل SWOT", "نماذج المخزون", "نظرية صفوف الانتظار"], "a": 1, "e": ""}, {"k": "mc", "n": 2, "t": 0, "q": "يُستخدم تحليل الشبكات (CPM / PERT) في:", "o": ["جدولة المشاريع وإدارتها", "تحديد حجم الطلبية الاقتصادي", "تحليل وقت انتظار العملاء", "التنبؤ بالطلب المستقبلي"], "a": 0, "e": ""}, {"k": "mc", "n": 3, "t": 0, "q": "تُستخدم سلاسل ماركوف في:", "o": ["تحديد نقطة التعادل", "التنبؤ بالحالات المستقبلية بناءً على الحالات الحالية", "تحديد أفضل طرق النقل", "تحليل التنافس في السوق"], "a": 1, "e": ""}, {"k": "mc", "n": 4, "t": 0, "q": "من مراحل تطبيق الأسلوب الكمي، المرحلة التي تلي بناء النموذج الرياضي مباشرةً هي:", "o": ["تحديد المشكلة بدقة", "تطبيق النتائج ومتابعتها", "حل النموذج واستخراج النتائج", "الحصول على البيانات اللازمة"], "a": 3, "e": "ترتيب المراحل: تحديد المشكلة ← بناء النموذج ← الحصول على البيانات ← الحل ← التطبيق والمتابعة."}, {"k": "mc", "n": 5, "t": 0, "q": "الأسلوب الكمي المستخدم لتحليل التنافس في السوق هو:", "o": ["نظرية الألعاب", "المحاكاة", "صفوف الانتظار", "نماذج النقل والتخصيص"], "a": 0, "e": ""}, {"k": "mc", "n": 6, "t": 1, "q": "في أي حالة يكون متخذ القرار على دراية بكل البدائل المتاحة ونتائج كل بديل؟", "o": ["حالة المخاطرة", "حالة عدم التأكد", "حالة التأكد التام", "حالة التفاؤل"], "a": 2, "e": ""}, {"k": "mc", "n": 7, "t": 1, "q": "القيمة المتوقعة للبديل A1 (السندات) تساوي:", "o": ["4.5", "9.8", "8", "3.2"], "a": 2, "e": "14(0.2) + 8(0.5) + 4(0.3) = 2.8 + 4 + 1.2 = 8", "c": "جدول العوائد للأسئلة 7–10 (الاحتمالات بين القوسين):", "tb": "<table><tr><th>البديل</th><th>النمو الاقتصادي (0.2)</th><th>الركود (0.5)</th><th>التضخم (0.3)</th></tr><tr><td>السندات A1</td><td>14</td><td>8</td><td>4</td></tr><tr><td>الأسهم A2</td><td>16</td><td>5</td><td>−4</td></tr><tr><td>الودائع A3</td><td>9</td><td>10</td><td>10</td></tr></table>"}, {"k": "mc", "n": 8, "t": 1, "q": "وفق معيار التشاؤم (Wald) أي البدائل يُختار؟", "o": ["السندات", "الأسهم", "السندات والأسهم معاً", "الودائع"], "a": 3, "e": "أسوأ ناتج لكل بديل هو 4 و −4 و 9، وأفضلها 9 وهو الودائع.", "c": "جدول العوائد للأسئلة 7–10:", "tb": "<table><tr><th>البديل</th><th>النمو الاقتصادي (0.2)</th><th>الركود (0.5)</th><th>التضخم (0.3)</th></tr><tr><td>السندات A1</td><td>14</td><td>8</td><td>4</td></tr><tr><td>الأسهم A2</td><td>16</td><td>5</td><td>−4</td></tr><tr><td>الودائع A3</td><td>9</td><td>10</td><td>10</td></tr></table>"}, {"k": "mc", "n": 9, "t": 1, "q": "وفق معيار التفاؤل (MaxMax) أي البدائل يُختار؟", "o": ["السندات", "الأسهم", "الودائع", "لا يمكن تحديده"], "a": 1, "e": "أفضل ناتج لكل بديل هو 14 و16 و10، وأكبرها 16 وهو الأسهم.", "c": "جدول العوائد للأسئلة 7–10:", "tb": "<table><tr><th>البديل</th><th>النمو الاقتصادي (0.2)</th><th>الركود (0.5)</th><th>التضخم (0.3)</th></tr><tr><td>السندات A1</td><td>14</td><td>8</td><td>4</td></tr><tr><td>الأسهم A2</td><td>16</td><td>5</td><td>−4</td></tr><tr><td>الودائع A3</td><td>9</td><td>10</td><td>10</td></tr></table>"}, {"k": "mc", "n": 10, "t": 1, "q": "قيمة E(A3) للودائع وفق معيار لابلاس (احتمالات متساوية 1/3):", "o": ["8.66", "5.66", "10", "9.66"], "a": 3, "e": "E(A3) = (9 + 10 + 10) ÷ 3 = 9.67 تقريباً، وأقرب خيار له 9.66.", "c": "جدول العوائد للأسئلة 7–10:", "tb": "<table><tr><th>البديل</th><th>النمو الاقتصادي (0.2)</th><th>الركود (0.5)</th><th>التضخم (0.3)</th></tr><tr><td>السندات A1</td><td>14</td><td>8</td><td>4</td></tr><tr><td>الأسهم A2</td><td>16</td><td>5</td><td>−4</td></tr><tr><td>الودائع A3</td><td>9</td><td>10</td><td>10</td></tr></table>"}, {"k": "mc", "n": 11, "t": 2, "q": "التجربة (Experiment) هي:", "o": ["مجموع النواتج الممكنة", "العملية التي تولد النواتج (العينات)", "الناتج المنفرد للتجربة", "احتمال وقوع الحدث"], "a": 1, "e": ""}, {"k": "mc", "n": 12, "t": 2, "q": "عند اختيار وحدتين من المنتج (كل وحدة جيدة أو رديئة النوعية) يكون عدد الأحداث الابتدائية:", "o": ["2", "3", "4", "9"], "a": 2, "e": "كل وحدة لها ناتجان (جيدة/رديئة)، فعدد الأحداث الابتدائية 2 × 2 = 4: (ج،ج) (ج،ر) (ر،ج) (ر،ر)."}, {"k": "mc", "n": 13, "t": 2, "q": "إذا كانت احتمالات الأحداث الابتدائية e1 و e2 و e3 هي 0.10 و0.30 و0.40 على التوالي، فإن احتمال الحدث المكمل (Ei) يساوي:", "o": ["0.80", "0.40", "1.00", "0.20"], "a": 3, "e": "1 − (0.10 + 0.30 + 0.40) = 0.20<br>المقصود بالحدث المكمل: عدم وقوع أي من الأحداث الثلاثة."}, {"k": "mc", "n": 14, "t": 2, "q": "إذا كان احتمال شراء الخبز 0.60 واحتمال شراء الحليب 0.50 واحتمال شرائهما معاً 0.30، فإن احتمال شراء الخبز أو الحليب أو كليهما يساوي:", "o": ["0.80", "1.10", "0.30", "0.60"], "a": 0, "e": "0.60 + 0.50 − 0.30 = 0.80"}, {"k": "mc", "n": 15, "t": 2, "q": "احتمال زيادة المبيعات باستخدام التلفزيون 0.20 وباستخدام الراديو 0.30. إذا كان الحدثان مستقلين فإن احتمال استخدام الراديو والتلفزيون معاً يساوي:", "o": ["0.50", "0.06", "0.12", "0.08"], "a": 1, "e": "0.20 × 0.30 = 0.06"}, {"k": "mc", "n": 16, "t": 3, "q": "وسط العينة (متوسط الإنتاج) لهذا المصنع يساوي:", "o": ["57.2", "136", "7.56", "1360"], "a": 1, "e": "1360 ÷ 10 = 136", "c": "إنتاج مصنع كيماوي في عشر ساعات متتالية: 136، 132، 148، 131، 145، 134، 121، 142، 131، 140 (المجموع 1360، ومجموع مربعات الانحرافات 572).", "tb": ""}, {"k": "mc", "n": 17, "t": 3, "q": "تباين العينة s² يساوي:", "o": ["136", "7.56", "572", "57.2"], "a": 3, "e": "572 ÷ 10 = 57.2", "c": "إنتاج مصنع كيماوي في عشر ساعات متتالية: 136، 132، 148، 131، 145، 134، 121، 142، 131، 140 (المجموع 1360، ومجموع مربعات الانحرافات 572).", "tb": ""}, {"k": "mc", "n": 18, "t": 3, "q": "الحد الأعلى للضبط (UCL) يساوي:", "o": ["117.99", "136", "154.01", "57.2"], "a": 2, "e": "σ̄ = s × √(n ÷ (n − 1)) = 7.56 × √(10 ÷ 9) ≈ 7.97<br>UCL = 136 + 2.26 × 7.97 ≈ 154.01 (وLCL ≈ 117.99)", "c": "إنتاج مصنع كيماوي في عشر ساعات متتالية: 136، 132، 148، 131، 145، 134، 121، 142، 131، 140 (المجموع 1360، ومجموع مربعات الانحرافات 572). مستوى الثقة 95% و t = 2.26 عند df = 9.", "tb": ""}, {"k": "mc", "n": 19, "t": 3, "q": "النسبة المئوية للملاحظات المتوقع وقوعها بين حدي اتخاذ الإجراءات إذا كانت العملية الإنتاجية مضبوطة هي:", "o": ["99.8%", "95%", "50%", "100%"], "a": 0, "e": "حدا التحذير يحويان 95%، وحدا اتخاذ الإجراءات يحويان 99.8% من الملاحظات."}, {"k": "mc", "n": 20, "t": 3, "q": "إذا أنتج المصنع في إحدى الساعات 160 وحدة (والمدى المسموح من 118 إلى 154) فإن ذلك يدل على:", "o": ["أن العملية الإنتاجية مضبوطة", "انخفاض متوسط الإنتاج", "احتمال قوي لوجود عيب في النظام", "أنه لا دلالة لهذه القيمة"], "a": 2, "e": "160 خارج حد اتخاذ الإجراءات (154)، فهي إشارة قوية لوجود خلل في العملية."}, {"k": "mc", "n": 21, "t": 4, "q": "النماذج التي توجد في عقل الإنسان فقط وتتكون نتيجة تراكم خبراته وتجاربه تسمى:", "o": ["النماذج الفيزيائية", "النماذج الذهنية", "النماذج الرمزية", "النماذج الرياضية"], "a": 1, "e": ""}, {"k": "mc", "n": 22, "t": 4, "q": "مؤسسة تنتج نوعين من الطاولات A و B، وربح الوحدة 3 و6 على التوالي. دالة الهدف لنموذج البرمجة الخطية في حالة التعظيم هي:", "o": ["Max Z = 4x1 + 5x2", "Min Z = 3x1 + 6x2", "Max Z = 10x1 + 6x2", "Max Z = 3x1 + 6x2"], "a": 3, "e": "الربح 3 و6 ← معاملا دالة الهدف، والتعظيم Max."}, {"k": "mc", "n": 23, "t": 4, "q": "مؤسسة تنتج المنتجين A وB، ربح الوحدة منهما 10 و12 على التوالي، ونموذجها Max Z = 10x1 + 12x2 بالقيدين 2x1 + 6x2 ≤ 36 و 10x1 + 4x2 ≤ 50 مع x1, x2 ≥ 0. القيمة المثلى لدالة الهدف *Z عند الحل (x1 = 3, x2 = 5):", "o": ["50", "72", "90", "120"], "a": 2, "e": "10(3) + 12(5) = 90"}, {"k": "mc", "n": 24, "t": 4, "q": "أي مما يلي ليس من طرق إيجاد الحل المبدئي لنموذج النقل؟", "o": ["طريقة الركن الشمالي الغربي", "طريقة أدنى تكلفة", "طريقة فوجل التقريبية", "طريقة السمبلكس"], "a": 3, "e": ""}, {"k": "mc", "n": 25, "t": 4, "q": "لدى شركة ثلاثة مصانع X1 وX2 وX3 بطاقات 800 و600 و1000 وحدة، وثلاث مناطق بيع Y1 وY2 وY3 باحتياجات 1200 و500 و700 وحدة. إجمالي تكلفة النقل بطريقة أدنى تكلفة يساوي:", "o": ["14700", "16400", "2400", "15000"], "a": 0, "e": "نبدأ بأقل تكلفة: X3Y3 (3) ← 700 ، ثم X3Y1 (4) ← 300 ، ثم X1Y2 (6) ← 500 ، ثم X1Y1 (8) ← 300 ، ثم X2Y1 (10) ← 600.<br>3(700) + 4(300) + 6(500) + 8(300) + 10(600) = 14700", "c": "جدول تكاليف نقل الوحدة:", "tb": "<table><tr><th>من \\ إلى</th><th>Y1</th><th>Y2</th><th>Y3</th><th>الطاقة</th></tr><tr><td>X1</td><td>8</td><td>6</td><td>9</td><td>800</td></tr><tr><td>X2</td><td>10</td><td>12</td><td>7</td><td>600</td></tr><tr><td>X3</td><td>4</td><td>5</td><td>3</td><td>1000</td></tr><tr><td>الاحتياج</td><td>1200</td><td>500</td><td>700</td><td>2400</td></tr></table>"}, {"k": "mc", "n": 26, "t": 5, "q": "تستورد شركة 1000 جهاز سنوياً، وتكلفة إعداد الطلبية 10، وتكلفة تخزين الجهاز سنوياً 0.5. الكمية الاقتصادية المثلى للطلبية EOQ تساوي:", "o": ["200", "100", "500", "1000"], "a": 0, "e": "Q* = √(2 × 10 × 1000 ÷ 0.5) = √40000 = 200"}, {"k": "mc", "n": 27, "t": 5, "q": "تستورد شركة 500 قطعة سنوياً، وتكلفة إعداد الطلبية 5، وسعر شراء القطعة 10، وتكلفة التخزين السنوية للقطعة 2 (وكمية الطلبية المثلى Q* = 50). إجمالي التكاليف السنوية للمخزون يساوي:", "o": ["5000", "5100", "250", "50"], "a": 1, "e": "(5 × 500 ÷ 50) + (2 × 50 ÷ 2) + (10 × 500) = 50 + 50 + 5000 = 5100"}, {"k": "mc", "n": 28, "t": 5, "q": "محل يبيع شهرياً 800 طابعة، وتكلفة إعداد الطلبية 75، وسعر الشراء 80 للطابعة، وتكلفة التخزين السنوية 20% من سعر الشراء. الكمية المثلى للطلبية تساوي:", "o": ["150", "32", "9600", "300"], "a": 3, "e": "h = 80 × 0.2 = 16 ، D = 800 × 12 = 9600 ، Q* = √(2 × 75 × 9600 ÷ 16) = 300"}, {"k": "mc", "n": 29, "t": 5, "q": "شركة تحتاج سنوياً 10000 جهاز، وقدرتها الإنتاجية 25000 جهاز سنوياً، وتكلفة تحضير بدء الإنتاج 200، وتكلفة التخزين السنوية للجهاز 500. كمية الإنتاج المثلى (EPQ) تساوي تقريباً:", "o": ["115.47", "89.44", "86.6", "200"], "a": 0, "e": "Q* = √(2 × 200 × 10000 ÷ 500) × √(25000 ÷ (25000 − 10000)) = 89.44 × 1.29 ≈ 115.47"}, {"k": "mc", "n": 30, "t": 5, "q": "في نموذج EOQ إذا كانت D = 500 وحدة سنوياً، و Q* = 100، وفترة التوريد L = 1/6 سنة، فإن نقطة إعادة الطلب R تساوي:", "o": ["100", "125", "83.33", "صفر"], "a": 2, "e": "D × L = 500 ÷ 6 = 83.33 وهي أقل من Q* = 100، فتكون R = 83.33"}, {"k": "mc", "n": 31, "t": 6, "q": "مدير بنك يصل إلى صندوقه 9 زبائن كل 5 دقائق، ويستطيع أمين الصندوق خدمة 10 زبائن في المدة نفسها (وصول بواسوني وخدمة بتوزيع أسي). متوسط عدد الزبائن في النظام Ls يساوي:", "o": ["0.9", "8.1", "9", "5"], "a": 2, "e": "نوحّد الوحدة بالدقيقة: λ = 9 ÷ 5 = 1.8 ، μ = 10 ÷ 5 = 2.<br>Ls = λ ÷ (μ − λ) = 1.8 ÷ 0.2 = 9"}, {"k": "mc", "n": 32, "t": 6, "q": "في مول تجاري معدل وصول العملاء إلى الكاشير λ = 0.75 عميل في الدقيقة ومعدل الخدمة μ = 1 عميل في الدقيقة. متوسط عدد العملاء المنتظرين في الصف Lq يساوي:", "o": ["3", "2.25", "0.75", "4"], "a": 1, "e": "Lq = λ² ÷ [μ(μ − λ)] = 0.75² ÷ [1 × 0.25] = 2.25"}, {"k": "mc", "n": 33, "t": 6, "q": "متوسط الزمن الذي يقضيه العميل في النظام Ws يساوي:", "o": ["4 دقائق", "3 دقائق", "0.75 دقيقة", "دقيقة واحدة"], "a": 0, "e": "Ws = 1 ÷ (μ − λ) = 1 ÷ 0.25 = 4 دقائق", "c": "مول تجاري: معدل وصول العملاء إلى الكاشير λ = 0.75 عميل في الدقيقة، ومعدل الخدمة μ = 1 عميل في الدقيقة.", "tb": ""}, {"k": "mc", "n": 34, "t": 6, "q": "قيمة المباراة تساوي:", "o": ["2", "8", "18", "5"], "a": 3, "e": "أصغر قيمة في كل صف: 2 ، 5 ، −4 ← أكبرها 5 (MaxMin).<br>أكبر قيمة في كل عمود: 18 ، 9 ، 5 ، 8 ← أصغرها 5 (MinMax).<br>تساويا عند (A2, B3)، فقيمة المباراة 5.", "c": "مصفوفة المباراة (أرباح اللاعب A):", "tb": "<table><tr><th></th><th>B1</th><th>B2</th><th>B3</th><th>B4</th></tr><tr><th>A1</th><td>5</td><td>9</td><td>2</td><td>8</td></tr><tr><th>A2</th><td>18</td><td>7</td><td>5</td><td>6</td></tr><tr><th>A3</th><td>10</td><td>−4</td><td>3</td><td>7</td></tr></table>"}, {"k": "mc", "n": 35, "t": 6, "q": "المباراة التي يكون فيها مكسب اللاعب الأول مساوياً لخسارة اللاعب الثاني تسمى:", "o": ["مباراة ذات مجموع غير صفري", "مباراة ذات استراتيجيات مختلطة", "مباراة ذات مجموع صفري", "نقطة اتزان"], "a": 2, "e": ""}]};
+(function(){
+const T=DATA.topics,ITEMS=DATA.items.map((x,i)=>Object.assign({id:i},x));
+const L='أبجد',EXAM=new Date('2026-12-20T09:00:00+03:00');
+const $=s=>document.querySelector(s),app=$('#app'),nav=$('#nav'),navin=$('#navin');
+const KEY='qfinal-v1';
+let ST=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(_){return{}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(_){}}
+const lab=it=>(it.k==='tf'?'صح/خطأ':'اختيار')+' · س'+it.n;
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+// ضع المعادلات والرموز اللاتينية في اتجاه يسار-يمين حتى لا تنقلب
+const RE=/[*A-Za-z0-9λμρσ√(\[−][A-Za-z0-9λμρσ√*∩∪≤≥()\[\]²′\/.\s=+×÷−,|:%-]*[A-Za-z0-9)\]²′*%]|[A-Za-z0-9λμρ]/g;
+function fmt(h){return String(h).split(/(<[^>]+>)/).map(p=>p[0]==='<'?p:p.replace(RE,m=>{let pre='',post='';const c=ch=>(m.split(ch).length-1);while(m.endsWith(')')&&c(')')>c('(')){m=m.slice(0,-1);post=')'+post}while(m.startsWith('(')&&c('(')>c(')')){m=m.slice(1);pre+='('}m=m.replace(/\s+$/,'');return pre+(m?'<span class="m'+(m.length<=26?' nw':'')+'">'+m+'</span>':'')+post})).join('')}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let S=null,timer=null;
+function setTop(t,showProg){$('#ttl').textContent=t;$('#prog').classList.toggle('hide',!showProg)}
+function daysLeft(){const d=Math.ceil((EXAM-new Date())/864e5);return d>1?'باقي '+d+' أيام على الاختبار (الأحد 20 ديسمبر)':d===1?'الاختبار غداً':d===0?'الاختبار اليوم، بالتوفيق':''}
+/* ---------- الصفحة الرئيسية ---------- */
+function home(){
+  stopTimer();S=null;nav.classList.add('hide');setTop('الاختبار الاسترشادي النهائي',false);$('#tmr').classList.add('hide');$('#pbar').style.width='0';
+  const wrong=Object.keys(ST.wrong||{}).length,res=ST.resume&&ST.resume.ids&&ST.resume.ids.length?ST.resume:null,best=ST.best;
+  app.innerHTML=`<section class="card hero"><h2>الأسئلة الاسترشادية للاختبار النهائي</h2><p>مقرر الأساليب الكمية في الإدارة · ٧٠ سؤالاً من دليل الدكتور: ٣٥ صح/خطأ و٣٥ اختياراً، بالترتيب والأرقام نفسها.</p>
+   <div class="count"><span class="pill">${daysLeft()||'الاختبار النهائي'}</span>${best!=null?`<span class="pill">أفضل نتيجة في الكامل: ${best}/70</span>`:''}</div></section>
+   ${res?`<button class="mode" id="mRes"><span class="ic">↺</span><span><b>أكمل من حيث توقفت</b><span>${res.title} · أجبت ${Object.keys(res.ans||{}).length} من ${res.ids.length}</span></span></button>`:''}
+   <div class="h">اختر طريقة الحل</div>
+   <button class="mode" data-m="full"><span class="ic">٧٠</span><span><b>الاختبار الكامل</b><span>كل الأسئلة بترتيب الدكتور. تجيب على الكل ثم «إنهاء وتصحيح» وترى الدرجة والتعليل.</span></span></button>
+   <button class="mode" data-m="short"><span class="ic">٢٠</span><span><b>نموذج قصير بوقت</b><span>١٠ صح/خطأ و١٠ اختيار عشوائية، ٢٥ دقيقة، مثل جو الاختبار.</span></span></button>
+   <button class="mode" data-m="train"><span class="ic">✓</span><span><b>تدريب فوري</b><span>التصحيح والتعليل بعد كل سؤال مباشرة، الأسئلة بالترتيب.</span></span></button>
+   <button class="mode" data-m="topic"><span class="ic">#</span><span><b>حسب الموضوع</b><span>اختر محاضرة أو أكثر وتدرب على أسئلتها بتصحيح فوري.</span></span></button>
+   <div id="topics" class="card hide"><div class="chips">${T.map((t,i)=>`<button class="chip" data-t="${i}">${t} (${ITEMS.filter(x=>x.t===i).length})</button>`).join('')}</div><button class="btn" id="goT" disabled>ابدأ</button></div>
+   <button class="mode" data-m="wrong" ${wrong?'':'disabled style="opacity:.5"'}><span class="ic">!</span><span><b>أخطائي</b><span>${wrong?wrong+' سؤالاً أخطأت فيها سابقاً، تُحذف من القائمة عندما تجيبها صح':'لا توجد أخطاء محفوظة بعد'}</span></span></button>
+   <p class="muted sm">تُحفظ إجاباتك ونتائجك على هذا الجهاز. <a href="../quant/pdf/doctor-guide.pdf" target="_blank" rel="noopener">نسخة PDF من الأسئلة</a></p>`;
+  app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=b.dataset.m;
+    if(m==='full')start('full','الاختبار الكامل',ITEMS.map(x=>x.id),{exam:1});
+    if(m==='short')start('short','نموذج قصير',shuffle(ITEMS.filter(x=>x.k==='tf')).slice(0,10).sort((a,b)=>a.n-b.n).map(x=>x.id).concat(shuffle(ITEMS.filter(x=>x.k==='mc')).slice(0,10).sort((a,b)=>a.n-b.n).map(x=>x.id)),{exam:1,secs:25*60});
+    if(m==='train')start('train','تدريب فوري',ITEMS.map(x=>x.id),{});
+    if(m==='topic'){$('#topics').classList.toggle('hide')}
+    if(m==='wrong')start('wrong','أخطائي',ITEMS.filter(x=>ST.wrong&&ST.wrong[x.id]).map(x=>x.id),{});
+  });
+  const sel=new Set();
+  app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const t=+b.dataset.t;sel.has(t)?sel.delete(t):sel.add(t);b.classList.toggle('on');$('#goT').disabled=!sel.size});
+  const gT=$('#goT');if(gT)gT.onclick=()=>start('topic',sel.size===1?T[[...sel][0]]:'تدريب حسب الموضوع',ITEMS.filter(x=>sel.has(x.t)).map(x=>x.id),{});
+  const r=$('#mRes');if(r)r.onclick=()=>{S=ST.resume;S.i=S.i||0;run()};
+  window.scrollTo(0,0);
+}
+/* ---------- الجلسة ---------- */
+function start(mode,title,ids,o){
+  if(!ids.length)return;
+  S={mode,title,ids,i:0,ans:{},flag:{},exam:!!o.exam,secs:o.secs||0,t0:Date.now(),spent:0};
+  if(S.exam){ST.resume=S;save()}else{ST.resume=null;save()}
+  run();
+}
+function run(){setTop(S.title,true);nav.classList.remove('hide');if(S.secs)startTimer();else $('#tmr').classList.add('hide');show()}
+function startTimer(){stopTimer();const el=$('#tmr');el.classList.remove('hide');const tick=()=>{const left=Math.max(0,S.secs-Math.floor((Date.now()-S.t0)/1000));el.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');el.style.color=left<120?'var(--bad)':'';if(!left){stopTimer();finish(true)}};tick();timer=setInterval(tick,1000)}
+function stopTimer(){if(timer)clearInterval(timer);timer=null}
+function it(){return ITEMS[S.ids[S.i]]}
+function show(){
+  const x=it(),a=S.ans[x.id],done=!S.exam&&a!=null;
+  const answered=Object.keys(S.ans).length;
+  $('#prog').textContent=(S.i+1)+' / '+S.ids.length;$('#pbar').style.width=(answered/S.ids.length*100)+'%';
+  const opts=x.o.map((t,k)=>{let c='opt';if(a===k)c+=' sel';if(done){if(k===x.a)c+=' right';else if(a===k)c+=' wrong'}
+    return `<button class="${c}" data-k="${k}" ${done?'disabled':''}>${x.k==='mc'?`<span class="l">${L[k]}</span>`:''}<span>${fmt(esc(t))}</span></button>`}).join('');
+  app.innerHTML=`<section class="card"><div class="qhead"><span class="tag k">${lab(x)}</span><span class="tag">${T[x.t]}</span></div>
+    ${x.c||x.tb?`<div class="ctx">${x.c?fmt(esc(x.c)):''}${x.tb?`<div class="tw">${x.tb}</div>`:''}</div>`:''}
+    <p class="q">${fmt(esc(x.q))}</p><div class="opts ${x.k}">${opts}</div>${done?fb(x,a):''}</section>
+    ${S.exam?`<div class="row"><button class="btn ghost flag ${S.flag[x.id]?'on':''}" id="fl">${S.flag[x.id]?'★ معلَّم للمراجعة':'☆ علّمه للمراجعة'}</button><button class="btn ghost" id="gr">قائمة الأسئلة</button></div>`:''}`;
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+  const f=$('#fl');if(f)f.onclick=()=>{S.flag[x.id]=!S.flag[x.id];save();show()};
+  const g=$('#gr');if(g)g.onclick=grid;
+  const last=S.i===S.ids.length-1;
+  navin.innerHTML=`<button class="btn alt" id="pv" ${S.i?'':'disabled'}>→ السابق</button>`+
+    (S.exam?(last?`<button class="btn" id="fin">إنهاء وتصحيح</button>`:`<button class="btn" id="nx">التالي ←</button>`):
+      (last?`<button class="btn" id="fin" ${done?'':'disabled'}>النتيجة</button>`:`<button class="btn" id="nx">${done?'التالي ←':'تخطَّ ←'}</button>`))+
+    `<button class="btn ghost" id="ex" title="خروج" aria-label="خروج">✕</button>`;
+  $('#pv').onclick=()=>{S.i--;show()};const n=$('#nx');if(n)n.onclick=()=>{S.i++;persist();show()};
+  const fi=$('#fin');if(fi)fi.onclick=()=>S.exam?confirmFinish():finish();
+  $('#ex').onclick=()=>{persist();home()};
+  window.scrollTo(0,0);
+}
+function fb(x,a){const ok=a===x.a;return `<div class="fb ${ok?'ok':'no'}"><b>${ok?'إجابة صحيحة':'الإجابة الصحيحة: '+(x.k==='mc'?L[x.a]+') ':'')+fmt(esc(x.o[x.a]))}</b>${x.e&&!(x.k==='tf'&&ok&&x.e==='العبارة صحيحة.')?`<div class="why">${fmt(x.e)}</div>`:''}</div>`}
+function pick(k){const x=it();if(!S.exam&&S.ans[x.id]!=null)return;S.ans[x.id]=k;
+  if(!S.exam){ST.wrong=ST.wrong||{};if(k===x.a)delete ST.wrong[x.id];else ST.wrong[x.id]=1;save()}
+  persist();show();
+  if(S.exam&&S.i<S.ids.length-1)setTimeout(()=>{if(S&&it().id===x.id){S.i++;persist();show()}},260)}
+function persist(){if(S&&S.exam){ST.resume=S;save()}}
+function grid(){const m=$('#modal');
+  m.innerHTML=`<div class="modal"><div class="box"><b>قائمة الأسئلة</b><div class="legend"><span>■ مجاب</span><span style="color:var(--warn)">● معلَّم</span></div>
+   ${['tf','mc'].map(k=>{const xs=S.ids.map((id,i)=>[ITEMS[id],i]).filter(p=>p[0].k===k);return xs.length?`<div class="h">${k==='tf'?'صح / خطأ':'اختيار من متعدد'}</div><div class="grid">${xs.map(([x,i])=>`<button class="gi ${S.ans[x.id]!=null?'done':''} ${S.flag[x.id]?'fl':''} ${i===S.i?'cur':''}" data-i="${i}">${x.n}</button>`).join('')}</div>`:''}).join('')}
+   <div class="row" style="margin-top:12px"><button class="btn alt" id="cl">إغلاق</button><button class="btn" id="cf">إنهاء وتصحيح</button></div></div></div>`;
+  m.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{S.i=+b.dataset.i;m.innerHTML='';show()});
+  $('#cl').onclick=()=>m.innerHTML='';$('#cf').onclick=()=>{m.innerHTML='';confirmFinish()};
+  m.querySelector('.modal').onclick=e=>{if(e.target.classList.contains('modal'))m.innerHTML=''};
+}
+function confirmFinish(){const left=S.ids.length-Object.keys(S.ans).length,fl=Object.values(S.flag).filter(Boolean).length;
+  if(!left&&!fl)return finish();
+  const m=$('#modal');m.innerHTML=`<div class="modal"><div class="box"><b>إنهاء الاختبار؟</b><p>${left?`بقي <b>${left}</b> سؤالاً بلا إجابة وتُحسب خطأ.`:''} ${fl?`لديك ${fl} سؤالاً معلَّماً للمراجعة.`:''}</p>
+   <div class="row"><button class="btn alt" id="bk">رجوع</button><button class="btn" id="ok">إنهاء وتصحيح</button></div></div></div>`;
+  $('#bk').onclick=()=>{m.innerHTML='';grid()};$('#ok').onclick=()=>{m.innerHTML='';finish()}}
+/* ---------- النتيجة ---------- */
+function finish(timeUp){
+  stopTimer();const xs=S.ids.map(id=>ITEMS[id]);let sc=0;const per={};
+  ST.wrong=ST.wrong||{};
+  xs.forEach(x=>{const ok=S.ans[x.id]===x.a;if(ok){sc++;delete ST.wrong[x.id]}else ST.wrong[x.id]=1;(per[x.t]=per[x.t]||[0,0])[1]++;if(ok)per[x.t][0]++});
+  if(S.mode==='full'&&(ST.best==null||sc>ST.best))ST.best=sc;
+  ST.hist=(ST.hist||[]).concat([{m:S.title,s:sc,n:xs.length,d:Date.now()}]).slice(-20);
+  const R=S;ST.resume=null;save();
+  nav.classList.remove('hide');setTop('النتيجة · '+R.title,false);$('#tmr').classList.add('hide');$('#pbar').style.width='100%';
+  const pct=Math.round(sc/xs.length*100),msg=pct>=90?'ممتاز، جاهز للاختبار':pct>=75?'جيد جداً، راجع الأخطاء القليلة':pct>=60?'جيد، ركّز على المواضيع الأضعف':'تحتاج مراجعة، ابدأ بالمواضيع الأضعف بالتدريب الفوري';
+  const wrongs=xs.filter(x=>S.ans[x.id]!==x.a);
+  app.innerHTML=`<section class="card score">${timeUp?'<p class="muted">انتهى الوقت وصُحّح ما أجبت عنه.</p>':''}<div class="big">${sc} / ${xs.length}</div><div class="pct">${pct}% · ${msg}</div></section>
+   <section class="card"><b>حسب الموضوع</b><div class="tb" style="margin-top:8px">${Object.keys(per).sort((a,b)=>a-b).map(t=>{const[p,n]=per[t];return `<span>${T[t]}</span><span class="bg"><i style="width:${p/n*100}%;background:${p/n>=.75?'var(--ok)':p/n>=.5?'var(--warn)':'var(--bad)'}"></i></span><span>${p}/${n}</span>`}).join('')}</div></section>
+   <section class="card"><div class="row" style="justify-content:space-between;align-items:center"><b>مراجعة الإجابات</b><div class="chips"><button class="chip on" data-f="w">الخاطئة (${wrongs.length})</button><button class="chip" data-f="a">الكل</button></div></div><div id="rvl"></div></section>`;
+  const rv=f=>{$('#rvl').innerHTML=(f==='w'?wrongs:xs).map(x=>{const a=S.ans[x.id],ok=a===x.a;return `<div class="rv"><div class="qhead"><span class="tag k">${lab(x)}</span><span class="tag">${T[x.t]}</span><span>${ok?'✅':'❌'}</span></div>
+     ${x.c||x.tb?`<div class="ctx">${x.c?fmt(esc(x.c)):''}${x.tb?`<div class="tw">${x.tb}</div>`:''}</div>`:''}<div>${fmt(esc(x.q))}</div>
+     <div class="a">${ok?'':`إجابتك: <span class="y">${a==null?'لم تُجب':(x.k==='mc'?L[a]+') ':'')+fmt(esc(x.o[a]))}</span> · `}الصحيحة: <span class="c">${(x.k==='mc'?L[x.a]+') ':'')+fmt(esc(x.o[x.a]))}</span></div>
+     ${x.e&&x.e!=='العبارة صحيحة.'?`<div class="a muted">${fmt(x.e)}</div>`:''}</div>`}).join('')||'<p class="muted">لا أخطاء، أحسنت.</p>'};
+  rv('w');app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{app.querySelectorAll('[data-f]').forEach(c=>c.classList.remove('on'));b.classList.add('on');rv(b.dataset.f)});
+  navin.innerHTML=(wrongs.length?`<button class="btn" id="rw">أعد الخاطئة (${wrongs.length})</button>`:'')+`<button class="btn alt" id="hm">الرئيسية</button>`;
+  const w=$('#rw');if(w)w.onclick=()=>start('wrong','إعادة الخاطئة',wrongs.map(x=>x.id),{});
+  $('#hm').onclick=home;window.scrollTo(0,0);
+}
+document.addEventListener('keydown',e=>{if(!S||$('#modal').innerHTML||!app.querySelector('.opt'))return;const k='1234'.indexOf(e.key);if(k>=0&&k<it().o.length)pick(k);if(e.key==='ArrowLeft'&&S.i<S.ids.length-1){S.i++;show()}if(e.key==='ArrowRight'&&S.i){S.i--;show()}});
+home();
+})();
+</script>
+<!--HOME-BEGIN--><style>#mkHome{position:fixed;left:12px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:2147483000;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#0f4c5c;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.28);text-decoration:none;opacity:.92;-webkit-tap-highlight-color:transparent}#mkHome:hover{opacity:1}#mkHome svg{width:24px;height:24px}@media print{#mkHome{display:none!important}}</style><a id="mkHome" href="../" title="العودة إلى مكتبتي الدراسية" aria-label="العودة إلى مكتبتي الدراسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M6 21h13v-3"/><path d="M9 7h7M9 10.5h5"/></svg></a><script>(function(){var a=document.getElementById('mkHome');if(!a)return;var h=location.hostname;if(!/github\.io$|^localhost$|^127\./.test(h)){a.href='https://claude.ai/artifact/KL6dThePxsGpMRT8PGNBZS';a.target='_top';a.addEventListener('click',function(e){try{window.top.location.href='https://claude.ai/artifact/KL6dThePxsGpMRT8PGNBZS';e.preventDefault()}catch(_){}})}})()</script><!--HOME-END--></body>
+</html>
