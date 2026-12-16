@@ -88,9 +88,10 @@ G.l2comp={lesson:'L2',unit:2,make:function(R){var p=[R.int(1,4)/10,R.int(1,4)/10
 G.l2or={lesson:'L2',unit:3,make:function(R){var a=R.int(3,7)/10,b=R.int(2,6)/10,i=Math.round(R.int(1,Math.min(a,b)*10-0)/10*100)/100;if(a+b-i>1)i=Math.round((a+b-0.9)*10)/10;var v=Math.round((a+b-i)*100)/100;
   return {vk:{t:'qprob',k:'or',a:a,b:b,i:i},q:'احتمال أن يشتري العميل المنتج A هو '+a+'، والمنتج B هو '+b+'، والاثنين معاً '+i+'. ما احتمال أن يشتري A أو B؟',hint:'اجمع واطرح التقاطع.',
    o:distinct([opt(fm(v,2)),opt(fm(a+b,2),'inter'),opt(fm(a*b,2),'cond'),opt(fm(a+b-2*i,2),'inter')]),steps:[['',a+' + '+b+' − '+i+' = '+fm(v,2)]],ans:fm(v,2),parts:[pt('المجموع قبل الطرح',a+b,''),pt('الاحتمال',v,'− التقاطع')]}}};
-G.l2and={lesson:'L2',unit:4,make:function(R){var a=R.int(1,6)/10,b=R.int(1,6)/10,c=R.int(2,8)/10,dep=R.r()<0.5;var v=Math.round((dep?a*c:a*b)*10000)/10000;
+G.l2and={lesson:'L2',unit:4,make:function(R){var a=R.int(1,6)/10,b=R.int(1,6)/10,c=R.int(2,8)/10,dep=R.r()<0.5;if(dep){for(var t=0;t<50&&(c===b||a*c>b-0.05);t++){c=R.int(1,8)/10;b=R.int(1,6)/10}}var v=Math.round((dep?a*c:a*b)*10000)/10000;
   return {vk:{t:'qprob',k:'and',a:a,b:b,c:c,dep:dep},q:'P(E1) = '+a+' ، P(E2) = '+b+(dep?' ، والاحتمال الشرطي P(E2 | E1) = '+c+'. الحدثان معتمدان.':'. الحدثان مستقلان.')+' ما احتمال وقوعهما معاً؟',hint:dep?'P(E1) × P(E2 | E1)':'P(E1) × P(E2)',
-   o:distinct([opt(fm(v,4)),opt(fm(dep?a*b:a*c,4),'cond'),opt(fm(a+b,4),'cond'),opt(fm(dep?b*c:a+b-a*b,4),'cond')]),steps:[['',dep?a+' × '+c+' = '+fm(v,4):a+' × '+b+' = '+fm(v,4)]],ans:fm(v,4)}}};
+   o:distinct([opt(fm(v,4)),opt(fm(dep?a*b:a*c,4),'cond'),opt(fm(a+b,4),'cond'),opt(fm(dep?b*c:a+b-a*b,4),'cond')]),steps:[['',dep?a+' × '+c+' = '+fm(v,4):a+' × '+b+' = '+fm(v,4)]],ans:fm(v,4),
+   parts:[{q:'الحدثان '+(dep?'معتمدان':'مستقلان')+'؛ أي قانون نستخدم؟',o:['P(E1) × P(E2 | E1)','P(E1) × P(E2)'],a:dep?0:1,how:dep?'معتمدان: نضرب في الاحتمال الشرطي':'مستقلان: الشرط لا يضيف شيئاً',show:''},pt('احتمال وقوعهما معاً',v,dep?a+' × '+c:a+' × '+b,4)]}}};
 G.l2bank={lesson:'L2',unit:4,make:function(R){return K.bank(R,BANK)}};
 ['l2space','l2comp','l2or','l2and'].forEach(function(g){G[g].calc=1});
 

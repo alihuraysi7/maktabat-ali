@@ -109,7 +109,8 @@ G.s5p={lesson:'S5',unit:0,make:function(R){var N=R.pick([20,40,50,100,200,1000])
 G.s5or={lesson:'S5',unit:1,make:function(R){var S=R.pick([[[2,4,6],[3,6],'زوجي','قابل للقسمة على 3'],[[2,4,6],[3,4,5,6],'زوجي','أكبر من 2'],[[1,2,3],[5,6],'أقل من 4','أكبر من 4'],[[1,3,5],[1,2],'فردي','أقل من 3'],[[4,5,6],[2,3,5],'أكبر من 3','عدد أولي']]);
   var A=S[0],B=S[1],I=A.filter(function(x){return B.indexOf(x)>=0}).length,U2=A.length+B.length-I;
   return {vk:{t:'prob',k:'or',A:A,B:B},q:'رمية زهرة نرد. ما احتمال أن يكون العدد '+S[2]+' أو '+S[3]+'؟',hint:'A = {'+A.join(' ، ')+'} و B = {'+B.join(' ، ')+'}. هل بينهما مشترك؟',
-   o:distinct([opt(m(F(U2,6))),opt(m(F(A.length+B.length,6)),I?'inter':'x'),opt(m(F(I||1,6)),'oran'),opt(m(F(A.length*B.length,36)),'oran')]),steps:[['','P = '+A.length+'/6 + '+B.length+'/6'+(I?' − '+I+'/6':'')+' = '+U2+'/6'+(I?' (المشترك حُسب مرتين)':' (مانعان)')]],ans:m(F(U2,6))}}};
+   o:distinct([opt(m(F(U2,6))),opt(m(F(A.length+B.length,6)),I?'inter':'x'),opt(m(F(I||1,6)),'oran'),opt(m(F(A.length*B.length,36)),'oran')]),steps:[['','P = '+A.length+'/6 + '+B.length+'/6'+(I?' − '+I+'/6':'')+' = '+U2+'/6'+(I?' (المشترك حُسب مرتين)':' (مانعان)')]],ans:m(F(U2,6)),
+   parts:[pt('عدد نواتج «'+S[2]+'»',A.length,'{'+A.join(' ، ')+'}',0),pt('عدد نواتج «'+S[3]+'»',B.length,'{'+B.join(' ، ')+'}',0),pt('عدد النواتج المشتركة بينهما',I,I?'تُطرح مرة واحدة':'لا مشترك: مانعان',0),pt('عدد النواتج في «أو» (البسط من 6)',U2,A.length+' + '+B.length+' − '+I,0)]}}};
 G.s5and={lesson:'S5',unit:1,make:function(R){var r=R.int(2,5),b=R.int(3,6),kind=R.pick(['bb','br','mix']),N=r+b;var v,txt;
   if(kind==='bb'){v=[b*(b-1),N*(N-1)];txt='سوداوين'}else if(kind==='br'){v=[b*r,N*(N-1)];txt='الأولى سوداء والثانية حمراء'}else{v=[2*b*r,N*(N-1)];txt='إحداهما حمراء والأخرى سوداء'}
   var wrong=kind==='bb'?[b*b,N*N]:kind==='br'?[b*r,N*N]:[b*r,N*(N-1)];

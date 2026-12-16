@@ -113,7 +113,8 @@ G.l4crit={lesson:'L4',unit:3,make:function(R){var cost=R.r()<0.35,M,c=R.pick(['o
   var name={opt:'التفاؤل',pes:'التشاؤم (Wald)',lap:'الواقعية (Laplace)',sav:'الندم (Savage)'}[c];var others=['opt','pes','lap','sav'].filter(function(x){return x!==c});
   var o=[opt(AL[res.k])];AL.forEach(function(a,i){if(i!==res.k)o.push(opt(a,'crit'))});
   return {vk:{t:'decide',k:'crit',M:M,cost:cost,c:c},q:'في حالة عدم التأكد، جدول '+(cost?'تكاليف':'أرباح')+':'+pay(M,null,AL,SS)+'أي بديل نختار بمعيار '+name+'؟',hint:{opt:cost?'أقل تكلفة لكل بديل ثم الأقل (MinMin).':'أكبر ربح لكل بديل ثم الأكبر (MaxMax).',pes:cost?'أكبر تكلفة لكل بديل ثم الأقل (MinMax).':'أقل ربح لكل بديل ثم الأكبر (MaxMin).',lap:'المتوسط لكل بديل ثم '+(cost?'الأقل.':'الأكبر.'),sav:'مصفوفة الندم، ثم أكبر ندم لكل بديل، ثم الأقل.'}[c],
-   o:o,steps:[['',AL.map(function(a,i){return a+': '+fm(res.v[i],2)}).join(' ، ')],['','نختار '+AL[res.k]+'.']],ans:AL[res.k]}}};
+   o:o,steps:[['',AL.map(function(a,i){return a+': '+fm(res.v[i],2)}).join(' ، ')],['','نختار '+AL[res.k]+'.']],ans:AL[res.k],
+   parts:AL.map(function(a,i){return pt('قيمة معيار '+name+' للبديل '+a,res.v[i],'',2)}).concat([{q:'البديل المختار:',o:AL.slice(),a:res.k,how:(c==='sav'||cost?'الأقل':'الأكبر'),show:AL[res.k]}])}}};
 G.l4tree={lesson:'L4',unit:4,make:function(R){return pick(R,[
   ['في شجرة القرار، المربع يمثل:',['نقطة اتخاذ القرار','حالات الطبيعة','النتيجة النهائية'],'tree',''],
   ['في شجرة القرار، الدائرة تمثل:',['حالات الطبيعة (الاحتمالات)','نقطة القرار','الفرع المرفوض'],'tree',''],

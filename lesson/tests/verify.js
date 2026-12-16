@@ -167,7 +167,7 @@ for (const g in LX.gens) {
         expect(g, i, okk, `فروض ${v.k}: ${txt.slice(0, 50)} ${ctx}`); break }
       case 'seq': { expect(g, i, String(right) === v.S[v.i + 1], `ترتيب ${right}`); break }
       case 'qprob': { let e; if (v.k === 'space') e = v.a ** v.b; else if (v.k === 'comp') e = 1 - v.p.reduce((s, x) => s + x, 0);
-        else if (v.k === 'or') e = v.a + v.b - v.i; else if (v.k === 'and') e = v.dep ? v.a * v.c : v.a * v.b;
+        else if (v.k === 'or') e = v.a + v.b - v.i; else if (v.k === 'and') { e = v.dep ? v.a * v.c : v.a * v.b; if (v.dep) expect(g, i, v.c !== v.b && v.a * v.c < v.b, `معطيات متناقضة: P(E2|E1)=${v.c} و P(E2)=${v.b}`) }
         expect(g, i, Math.abs(a - e) < 0.0006, `احتمال كمي ${v.k}: ${a} ≠ ${e}`); break }
       case 'qc': { const n = v.a.length, xb = v.a.reduce((s, x) => s + x, 0) / n, sd = Math.sqrt(v.a.reduce((s, x) => s + (x - xb) ** 2, 0) / (n - 1)); const e = xb + (v.up ? 1 : -1) * v.t2 * sd;
         expect(g, i, Math.abs(a - e) < 0.006, `حد ضبط ${a} ≠ ${e}`); break }
@@ -232,5 +232,10 @@ EX.forEach(([n, got, exp]) => { checked++; if (!close(got, exp, 0.005, 0.01)) fa
   .forEach((fx, k) => { checked++; const e = ruleEntry(fx); const sd = Object.values(e.dr).reduce((s, x) => s + x, 0), sc = Object.values(e.cr).reduce((s, x) => s + x, 0); if (sd !== sc) fails.push('A6 مثال ' + k) });
 // قاعدة المستويات: «للتعمق» لا يُخفي محتوى الدكتور (فقط إضافات توضيحية أو أشكال)
 for (const id in LX.lessons) LX.lessons[id].units.forEach((u, i) => u.blocks.forEach(b => { if (b.more) { checked++; if (!(b.add || b.k === 'fig')) fails.push(`${id} الوحدة ${i + 1}: «للتعمق» يحتوي محتوى من المحاضرة`) } }));
+// «حل معي» يحتاج خطوات (parts) صالحة، وإلا ظهر السؤال بلا مكان للحل
+for (const id in LX.lessons) LX.lessons[id].units.forEach((u, ui) => u.blocks.forEach(b => { if (b.k !== 'withme') return; const G = LX.gens[b.gen];
+  for (let k = 0; k < 30; k++) { checked++; const Q = G.make(LX.rng(9000 + k)); const P = Q.parts && Q.parts.length ? Q.parts : (Q.o && Q.o.filter(x => x.ok).length === 1 ? [{ o: Q.o, a: 0 }] : []);
+    const bad = !P.length ? 'بلا خطوات' : P.findIndex(p => p.o ? !(p.a >= 0 && p.a < p.o.length) : !isFinite(+p.v)) >= 0 ? 'خطوة غير صالحة' : '';
+    if (bad) { fails.push(`${id} الوحدة ${ui + 1}: «حل معي» ${b.gen} ${bad}`); break } } }));
 console.log(`فُحص ${checked} إجابة. أخطاء: ${fails.length}`); fails.slice(0, 25).forEach(f => console.log(' ✗', f));
 process.exit(fails.length ? 1 : 0);

@@ -51,7 +51,8 @@ G.a13je={lesson:'A13',unit:1,make:function(R){var A=R.pick([6,10,20,24,48,64,90,
   ['العميل رد بضاعة مباعة له على الحساب قيمتها '+n(A/10)+'.',[['مردودات ومسموحات المبيعات',A/10],['المدينون',-A/10]]]];
   var t=R.pick(L),e=AC.entryOf(t[1]),right=AC.entryTxt(e.dr,e.cr);var bad=AC.entryTxt(e.dr.map(function(x){return [/المشتريات|المبيعات/.test(x[0])&&!/مردودات/.test(x[0])?'البضاعة':x[0],x[1]]}),e.cr.map(function(x){return [/^(المشتريات|المبيعات)$/.test(x[0])?'البضاعة':x[0],x[1]]}));
   return {vk:{t:'je',fx:t[1],dr:e.dr,cr:e.cr},q:'«'+t[0]+'» ما القيد؟',hint:'المشتريات ومردودات المبيعات مدينة بطبيعتها، والمبيعات ومردودات المشتريات دائنة.',
-   o:distinct([opt(right),opt(AC.entryTxt(e.cr,e.dr),'ret'),opt(bad===right?'لا يُسجَّل قيد':bad,'goods')]),steps:[[AC.journal([{dr:e.dr,cr:e.cr,memo:''}]),'']],ans:right}}};
+   o:distinct([opt(right),opt(AC.entryTxt(e.cr,e.dr),'ret'),opt(bad===right?'لا يُسجَّل قيد':bad,'goods')]),steps:[[AC.journal([{dr:e.dr,cr:e.cr,memo:''}]),'']],ans:right,
+   parts:[{q:'الحساب المدين',o:R.shuf([e.dr[0][0],e.cr[0][0]]),a:0,how:'',show:''},{q:'الحساب الدائن',o:R.shuf([e.dr[0][0],e.cr[0][0]]),a:0,how:'',show:''}].map(function(p,k){p.a=p.o.indexOf(k?e.cr[0][0]:e.dr[0][0]);p.how=k?'الدائن: '+e.cr[0][0]:'المدين: '+e.dr[0][0];return p})}}};
 G.a13disc={lesson:'A13',unit:2,make:function(R){var A=R.pick([20,24,40,64,80,100])*1000,p=R.pick([2,3,5]);var buyer=R.r()<0.5;var d=A*p/100;var fx=buyer?[['الدائنون',-A],['البنك',-(A-d)],['الخصم المكتسب',d]]:[['البنك',A-d],['الخصم المسموح به',d],['المدينون',-A]];var e=AC.entryOf(fx),right=AC.entryTxt(e.dr,e.cr);
   var q=buyer?'سددت المنشأة لمورد مبلغ '+n(A)+' بشيك خلال فترة الخصم بشروط '+p+'/10 ن/30.':'حصّلت المنشأة من عميل مبلغ '+n(A)+' بشيك خلال فترة الخصم بشروط '+p+'/10 ن/30.';
   var wrong=buyer?AC.entryTxt([['الدائنون',A]],[['البنك',A-d],['الخصم المسموح به',d]]):AC.entryTxt([['البنك',A-d],['الخصم المكتسب',d]],[['المدينون',A]]);
