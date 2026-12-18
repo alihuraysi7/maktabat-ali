@@ -104,6 +104,15 @@ var st=document.createElement('style');st.textContent=css;document.head.appendCh
 function srcTxt(v){return /^[\d\s–\-،,]+$/.test(String(v))?'المحاضرة ص '+AR(v):AR(v)}
 function badges(b){return (b.add?'<span class="lxadd">إضافة توضيحية</span>':'')+(b.src?'<span class="lxsrc">'+srcTxt(b.src)+'</span>':'')}
 function stage(b,n){if(b.quick)return '<div class="lxst"><b>تحقق سريع</b>'+badges(b)+'</div>';var s=b.k==='ex'?(b.part===1?'شاهدني أحل: السؤال':b.part===2?'شاهدني أحل: الحل':'شاهدني أحل'):b.k==='try'?(b.prove?'أثبت فهمك':b.guided?'حل بنفسك (مع تلميح)':'حل بنفسك'):STAGE[b.k];return s?'<div class="lxst"><b>'+s+'</b>'+badges(b)+'</div>':(badges(b)?'<div class="lxst">'+badges(b)+'</div>':'')}
+/* الأزواج المرتبة مثل (0 , 4) تنقلب إلى (4 , 0) داخل النص العربي؛ نعزلها باتجاه يسار-يمين في كل الصفحة */
+(function(){var RX=/[(\[]\s*[−-]?\d[\d.]*\s*[,،]\s*[−-]?\d[\d.]*\s*[)\]]/g;
+ function fix(root){if(!root||root.nodeType!==1&&root.nodeType!==3)return;var w=document.createTreeWalker(root.nodeType===3?root.parentNode:root,NodeFilter.SHOW_TEXT,null),ns=[],n;
+  while((n=w.nextNode())){if(RX.test(n.nodeValue)&&!(n.parentNode.closest&&n.parentNode.closest('.lxtup,script,style,textarea')))ns.push(n);RX.lastIndex=0}
+  ns.forEach(function(t){var v=t.nodeValue,f=document.createDocumentFragment(),i=0,m;RX.lastIndex=0;while((m=RX.exec(v))){f.appendChild(document.createTextNode(v.slice(i,m.index)));var sp=document.createElement('span');sp.className='lxtup';sp.dir='ltr';sp.style.unicodeBidi='isolate';sp.textContent=m[0];f.appendChild(sp);i=m.index+m[0].length}
+   f.appendChild(document.createTextNode(v.slice(i)));t.parentNode.replaceChild(f,t)})}
+ LX.bidiFix=fix;
+ function go(){fix(document.body);new MutationObserver(function(ms){ms.forEach(function(mu){mu.addedNodes.forEach(function(x){fix(x)});if(mu.type==='characterData')fix(mu.target)})}).observe(document.body,{childList:true,subtree:true,characterData:true})}
+ if(typeof document!=='undefined'&&typeof MutationObserver!=='undefined'){if(document.body)go();else document.addEventListener('DOMContentLoaded',go)}})();
 function hasAr(x){return /[\u0621-\u064A]/.test(String(x).replace(/<[^>]+>/g,''))}
 function steps(arr){return '<ol class="lxsteps">'+arr.map(function(s){return '<li><div>'+(s[0]?(/^<(div|table)/.test(s[0])?'<div class="lxraw">'+s[0]+'</div>':hasAr(s[0])?'<div class="lxeb lxar"><span class="lxe" dir="rtl">'+s[0]+'</span></div>':LX.eq(s[0])):'')+(s[1]?'<span class="lxwhy">'+s[1]+'</span>':'')+'</div></li>'}).join('')+'</ol>'}
 LX.steps=steps;

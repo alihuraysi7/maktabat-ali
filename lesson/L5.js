@@ -102,17 +102,17 @@ G.l5elem={lesson:'L5',unit:1,make:function(R){return pick(R,[
   ['في القيد 4x1 + 5x2 ≤ 70، الرقم 4 يمثل:',['المعامل التقني: حاجة وحدة x1 من المورد','ربح الوحدة','عدد الوحدات'],'elem',''],
   ['شرط xj ≥ 0 يسمى:',['شرط عدم السلبية','دالة الهدف','القيد التقني'],'elem',''],
   ['«خطية» تعني أن المتغيرات:',['بأس واحد فقط','مربعة','مضروبة في بعضها'],'elem','']])}};
-G.l5form={lesson:'L5',unit:2,make:function(R){var a=R.int(2,8),b=R.int(2,8),c=R.pick([40,60,70,80,100,120]);var kind=R.pick(['le','ge']);
+G.l5form={lesson:'L5',unit:2,make:function(R){var a=R.int(2,8),b=R.int(2,8);while(b===a)b=R.int(2,8);var c=R.pick([40,60,70,80,100,120]);var kind=R.pick(['le','ge']);
   var txt=kind==='le'?'المنتج الأول يحتاج '+a+' ساعات والثاني '+b+' ساعات، والساعات المتاحة '+c+'.':'النوع الأول يعطي '+a+' وحدات من الفيتامين والثاني '+b+'، والمطلوب '+c+' وحدة على الأقل.';
   var right=a+'x1 + '+b+'x2 '+(kind==='le'?'≤':'≥')+' '+c;
-  return {q:'اكتب القيد: «'+txt+'»',o:[opt(right),opt(a+'x1 + '+b+'x2 '+(kind==='le'?'≥':'≤')+' '+c,'ineq'),opt(b+'x1 + '+a+'x2 '+(kind==='le'?'≤':'≥')+' '+c,'coef'),opt(c+'x1 + '+c+'x2 '+(kind==='le'?'≤':'≥')+' '+(a+b),'coef')],steps:[['',kind==='le'?'«متاح» ← ≤':'«على الأقل» ← ≥']],ans:right}}};
+  return {q:'اكتب القيد: «'+txt+'»',o:distinct([opt(right),opt(a+'x1 + '+b+'x2 '+(kind==='le'?'≥':'≤')+' '+c,'ineq'),opt(b+'x1 + '+a+'x2 '+(kind==='le'?'≤':'≥')+' '+c,'coef'),opt(c+'x1 + '+c+'x2 '+(kind==='le'?'≤':'≥')+' '+(a+b),'coef')]),steps:[['',kind==='le'?'«متاح» ← ≤':'«على الأقل» ← ≥']],ans:right}}};
 /* برنامج خطي بمتغيرين: رؤوس صحيحة، ونختار الأمثل */
 G.l5lp={lesson:'L5',unit:3,make:function(R){var P,a1,b1,a2,b2,c1,c2,V;for(var t=0;t<200;t++){var px=R.int(1,5),py=R.int(1,5);a1=R.int(1,4);b1=R.int(2,6);a2=R.int(3,8);b2=R.int(1,4);if(a1*b2-a2*b1===0)continue;c1=a1*px+b1*py;c2=a2*px+b2*py;
     if(c1%b1||c2%a2)continue;V=[[0,0],[0,c1/b1],[px,py],[c2/a2,0]];if(c1/a1<=c2/a2||c2/b2<=c1/b1)continue;P=[px,py];break}
-  var z1=R.int(2,12),z2=R.int(2,12);var Z=V.map(function(v){return z1*v[0]+z2*v[1]});var k=0;Z.forEach(function(z,i){if(z>Z[k])k=i});
+  var z1,z2,Z,k;for(var u=0;u<100;u++){z1=R.int(2,12);z2=R.int(2,12);Z=V.map(function(v){return z1*v[0]+z2*v[1]});k=0;Z.forEach(function(z,i){if(z>Z[k])k=i});if(Z.filter(function(z){return z===Z[k]}).length===1)break}
   var lbl=V.map(function(v){return '('+v[0]+' , '+v[1]+')'});
   return {vk:{t:'lp',z:[z1,z2],A:[[a1,b1],[a2,b2]],b:[c1,c2]},q:'Max Z = '+z1+'x1 + '+z2+'x2 بالقيدين '+a1+'x1 + '+b1+'x2 ≤ '+c1+' و '+a2+'x1 + '+b2+'x2 ≤ '+c2+' و x1 , x2 ≥ 0. ما الحل الأمثل؟',hint:'الرؤوس: (0,0)، تقاطع كل مستقيم مع المحورين، وتقاطع المستقيمين.',
-   o:distinct([opt(lbl[k]+' ، Z* = '+Z[k])].concat(V.map(function(v,i){return opt(lbl[i]+' ، Z = '+Z[i],'vert')}))).slice(0,4),
+   o:distinct([opt(lbl[k]+' ، Z* = '+Z[k])].concat(V.map(function(v,i){return i===k?null:opt(lbl[i]+' ، Z = '+Z[i],'vert')}).filter(Boolean))).slice(0,4),
    steps:[['تقاطع المستقيمين: ('+P[0]+' , '+P[1]+')',''],[V.map(function(v,i){return lbl[i]+' → '+Z[i]}).join(' ، '),''],['الأكبر: '+lbl[k]+' ، Z* = '+Z[k],'']],ans:lbl[k]+' ، Z* = '+Z[k],
    parts:[pt('x1 عند تقاطع المستقيمين',P[0],'',0),pt('x2 عند التقاطع',P[1],'',0),pt('Z عند التقاطع',Z[2],'',0),pt('Z* (أكبر قيمة بين الرؤوس)',Z[k],'',0)]}}};
 function nwc(S,D){S=S.slice();D=D.slice();var a=[],i=0,j=0;while(i<S.length&&j<D.length){var q=Math.min(S[i],D[j]);a.push([i,j,q]);S[i]-=q;D[j]-=q;if(S[i]===0)i++;else j++}return a}

@@ -1485,6 +1485,7 @@ tf('قيمة المباراة المختلطة تقع بين max-min وmin-max.'
 
 
 
+
 /*LX-BEGIN*/
 /* محرك الدرس الموحّد — مكتبتي الدراسية
    درس واحد = وحدات مفاهيمية، وكل وحدة تمر بنفس المسار:
@@ -1591,6 +1592,15 @@ var st=document.createElement('style');st.textContent=css;document.head.appendCh
 function srcTxt(v){return /^[\d\s–\-،,]+$/.test(String(v))?'المحاضرة ص '+AR(v):AR(v)}
 function badges(b){return (b.add?'<span class="lxadd">إضافة توضيحية</span>':'')+(b.src?'<span class="lxsrc">'+srcTxt(b.src)+'</span>':'')}
 function stage(b,n){if(b.quick)return '<div class="lxst"><b>تحقق سريع</b>'+badges(b)+'</div>';var s=b.k==='ex'?(b.part===1?'شاهدني أحل: السؤال':b.part===2?'شاهدني أحل: الحل':'شاهدني أحل'):b.k==='try'?(b.prove?'أثبت فهمك':b.guided?'حل بنفسك (مع تلميح)':'حل بنفسك'):STAGE[b.k];return s?'<div class="lxst"><b>'+s+'</b>'+badges(b)+'</div>':(badges(b)?'<div class="lxst">'+badges(b)+'</div>':'')}
+/* الأزواج المرتبة مثل (0 , 4) تنقلب إلى (4 , 0) داخل النص العربي؛ نعزلها باتجاه يسار-يمين في كل الصفحة */
+(function(){var RX=/[(\[]\s*[−-]?\d[\d.]*\s*[,،]\s*[−-]?\d[\d.]*\s*[)\]]/g;
+ function fix(root){if(!root||root.nodeType!==1&&root.nodeType!==3)return;var w=document.createTreeWalker(root.nodeType===3?root.parentNode:root,NodeFilter.SHOW_TEXT,null),ns=[],n;
+  while((n=w.nextNode())){if(RX.test(n.nodeValue)&&!(n.parentNode.closest&&n.parentNode.closest('.lxtup,script,style,textarea')))ns.push(n);RX.lastIndex=0}
+  ns.forEach(function(t){var v=t.nodeValue,f=document.createDocumentFragment(),i=0,m;RX.lastIndex=0;while((m=RX.exec(v))){f.appendChild(document.createTextNode(v.slice(i,m.index)));var sp=document.createElement('span');sp.className='lxtup';sp.dir='ltr';sp.style.unicodeBidi='isolate';sp.textContent=m[0];f.appendChild(sp);i=m.index+m[0].length}
+   f.appendChild(document.createTextNode(v.slice(i)));t.parentNode.replaceChild(f,t)})}
+ LX.bidiFix=fix;
+ function go(){fix(document.body);new MutationObserver(function(ms){ms.forEach(function(mu){mu.addedNodes.forEach(function(x){fix(x)});if(mu.type==='characterData')fix(mu.target)})}).observe(document.body,{childList:true,subtree:true,characterData:true})}
+ if(typeof document!=='undefined'&&typeof MutationObserver!=='undefined'){if(document.body)go();else document.addEventListener('DOMContentLoaded',go)}})();
 function hasAr(x){return /[\u0621-\u064A]/.test(String(x).replace(/<[^>]+>/g,''))}
 function steps(arr){return '<ol class="lxsteps">'+arr.map(function(s){return '<li><div>'+(s[0]?(/^<(div|table)/.test(s[0])?'<div class="lxraw">'+s[0]+'</div>':hasAr(s[0])?'<div class="lxeb lxar"><span class="lxe" dir="rtl">'+s[0]+'</span></div>':LX.eq(s[0])):'')+(s[1]?'<span class="lxwhy">'+s[1]+'</span>':'')+'</div></li>'}).join('')+'</ol>'}
 LX.steps=steps;
@@ -2371,17 +2381,17 @@ G.l5elem={lesson:'L5',unit:1,make:function(R){return pick(R,[
   ['في القيد 4x1 + 5x2 ≤ 70، الرقم 4 يمثل:',['المعامل التقني: حاجة وحدة x1 من المورد','ربح الوحدة','عدد الوحدات'],'elem',''],
   ['شرط xj ≥ 0 يسمى:',['شرط عدم السلبية','دالة الهدف','القيد التقني'],'elem',''],
   ['«خطية» تعني أن المتغيرات:',['بأس واحد فقط','مربعة','مضروبة في بعضها'],'elem','']])}};
-G.l5form={lesson:'L5',unit:2,make:function(R){var a=R.int(2,8),b=R.int(2,8),c=R.pick([40,60,70,80,100,120]);var kind=R.pick(['le','ge']);
+G.l5form={lesson:'L5',unit:2,make:function(R){var a=R.int(2,8),b=R.int(2,8);while(b===a)b=R.int(2,8);var c=R.pick([40,60,70,80,100,120]);var kind=R.pick(['le','ge']);
   var txt=kind==='le'?'المنتج الأول يحتاج '+a+' ساعات والثاني '+b+' ساعات، والساعات المتاحة '+c+'.':'النوع الأول يعطي '+a+' وحدات من الفيتامين والثاني '+b+'، والمطلوب '+c+' وحدة على الأقل.';
   var right=a+'x1 + '+b+'x2 '+(kind==='le'?'≤':'≥')+' '+c;
-  return {q:'اكتب القيد: «'+txt+'»',o:[opt(right),opt(a+'x1 + '+b+'x2 '+(kind==='le'?'≥':'≤')+' '+c,'ineq'),opt(b+'x1 + '+a+'x2 '+(kind==='le'?'≤':'≥')+' '+c,'coef'),opt(c+'x1 + '+c+'x2 '+(kind==='le'?'≤':'≥')+' '+(a+b),'coef')],steps:[['',kind==='le'?'«متاح» ← ≤':'«على الأقل» ← ≥']],ans:right}}};
+  return {q:'اكتب القيد: «'+txt+'»',o:distinct([opt(right),opt(a+'x1 + '+b+'x2 '+(kind==='le'?'≥':'≤')+' '+c,'ineq'),opt(b+'x1 + '+a+'x2 '+(kind==='le'?'≤':'≥')+' '+c,'coef'),opt(c+'x1 + '+c+'x2 '+(kind==='le'?'≤':'≥')+' '+(a+b),'coef')]),steps:[['',kind==='le'?'«متاح» ← ≤':'«على الأقل» ← ≥']],ans:right}}};
 /* برنامج خطي بمتغيرين: رؤوس صحيحة، ونختار الأمثل */
 G.l5lp={lesson:'L5',unit:3,make:function(R){var P,a1,b1,a2,b2,c1,c2,V;for(var t=0;t<200;t++){var px=R.int(1,5),py=R.int(1,5);a1=R.int(1,4);b1=R.int(2,6);a2=R.int(3,8);b2=R.int(1,4);if(a1*b2-a2*b1===0)continue;c1=a1*px+b1*py;c2=a2*px+b2*py;
     if(c1%b1||c2%a2)continue;V=[[0,0],[0,c1/b1],[px,py],[c2/a2,0]];if(c1/a1<=c2/a2||c2/b2<=c1/b1)continue;P=[px,py];break}
-  var z1=R.int(2,12),z2=R.int(2,12);var Z=V.map(function(v){return z1*v[0]+z2*v[1]});var k=0;Z.forEach(function(z,i){if(z>Z[k])k=i});
+  var z1,z2,Z,k;for(var u=0;u<100;u++){z1=R.int(2,12);z2=R.int(2,12);Z=V.map(function(v){return z1*v[0]+z2*v[1]});k=0;Z.forEach(function(z,i){if(z>Z[k])k=i});if(Z.filter(function(z){return z===Z[k]}).length===1)break}
   var lbl=V.map(function(v){return '('+v[0]+' , '+v[1]+')'});
   return {vk:{t:'lp',z:[z1,z2],A:[[a1,b1],[a2,b2]],b:[c1,c2]},q:'Max Z = '+z1+'x1 + '+z2+'x2 بالقيدين '+a1+'x1 + '+b1+'x2 ≤ '+c1+' و '+a2+'x1 + '+b2+'x2 ≤ '+c2+' و x1 , x2 ≥ 0. ما الحل الأمثل؟',hint:'الرؤوس: (0,0)، تقاطع كل مستقيم مع المحورين، وتقاطع المستقيمين.',
-   o:distinct([opt(lbl[k]+' ، Z* = '+Z[k])].concat(V.map(function(v,i){return opt(lbl[i]+' ، Z = '+Z[i],'vert')}))).slice(0,4),
+   o:distinct([opt(lbl[k]+' ، Z* = '+Z[k])].concat(V.map(function(v,i){return i===k?null:opt(lbl[i]+' ، Z = '+Z[i],'vert')}).filter(Boolean))).slice(0,4),
    steps:[['تقاطع المستقيمين: ('+P[0]+' , '+P[1]+')',''],[V.map(function(v,i){return lbl[i]+' → '+Z[i]}).join(' ، '),''],['الأكبر: '+lbl[k]+' ، Z* = '+Z[k],'']],ans:lbl[k]+' ، Z* = '+Z[k],
    parts:[pt('x1 عند تقاطع المستقيمين',P[0],'',0),pt('x2 عند التقاطع',P[1],'',0),pt('Z عند التقاطع',Z[2],'',0),pt('Z* (أكبر قيمة بين الرؤوس)',Z[k],'',0)]}}};
 function nwc(S,D){S=S.slice();D=D.slice();var a=[],i=0,j=0;while(i<S.length&&j<D.length){var q=Math.min(S[i],D[j]);a.push([i,j,q]);S[i]-=q;D[j]-=q;if(S[i]===0)i++;else j++}return a}

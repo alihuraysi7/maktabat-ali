@@ -232,6 +232,11 @@ EX.forEach(([n, got, exp]) => { checked++; if (!close(got, exp, 0.005, 0.01)) fa
   .forEach((fx, k) => { checked++; const e = ruleEntry(fx); const sd = Object.values(e.dr).reduce((s, x) => s + x, 0), sc = Object.values(e.cr).reduce((s, x) => s + x, 0); if (sd !== sc) fails.push('A6 مثال ' + k) });
 // قاعدة المستويات: «للتعمق» لا يُخفي محتوى الدكتور (فقط إضافات توضيحية أو أشكال)
 for (const id in LX.lessons) LX.lessons[id].units.forEach((u, i) => u.blocks.forEach(b => { if (b.more) { checked++; if (!(b.add || b.k === 'fig')) fails.push(`${id} الوحدة ${i + 1}: «للتعمق» يحتوي محتوى من المحاضرة`) } }));
+// الخيارات: لا تكرار (حتى بعد حذف الوسوم والمسافات و*)، وخيار صحيح واحد فقط
+for (const g in LX.gens) { const G = LX.gens[g]; for (let k = 0; k < 60; k++) { const Q = G.make(LX.rng(7000 + k)); if (!Q.o) continue; checked++;
+  const norm = t => String(t).replace(/<[^>]+>/g, '').replace(/[\s*]/g, '').replace(/Z\*?=/g, 'Z=');
+  const ks = Q.o.map(o => norm(o.t)); const dup = ks.find((x, i) => ks.indexOf(x) !== i); const oks = Q.o.filter(o => o.ok).length;
+  if (dup !== undefined || oks !== 1) { fails.push(`${g}: ${dup !== undefined ? 'خيار مكرر «' + dup + '»' : 'عدد الصحيح ' + oks}`); break } } }
 // «حل معي» يحتاج خطوات (parts) صالحة، وإلا ظهر السؤال بلا مكان للحل
 for (const id in LX.lessons) LX.lessons[id].units.forEach((u, ui) => u.blocks.forEach(b => { if (b.k !== 'withme') return; const G = LX.gens[b.gen];
   for (let k = 0; k < 30; k++) { checked++; const Q = G.make(LX.rng(9000 + k)); const P = Q.parts && Q.parts.length ? Q.parts : (Q.o && Q.o.filter(x => x.ok).length === 1 ? [{ o: Q.o, a: 0 }] : []);
