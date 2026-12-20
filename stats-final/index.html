@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>بنك الاختبار النهائي – مبادئ الإحصاء</title>
+<meta name="theme-color" content="#0f1a24">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
+<style>
+:root{--bg:#f4f1ea;--surface:#fff;--soft:#f7f4ee;--ink:#1d2530;--muted:#6b7480;--line:#e3ddd2;--brand:#b97a0e;--brand-soft:#fbefd5;--ok:#1f8a5b;--ok-soft:#e3f4ec;--bad:#c2372f;--bad-soft:#fbe6e4;--warn:#b7791f;--warn-soft:#fdf2dc;--font:'Cairo',system-ui,sans-serif;--r:16px}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1a24;--surface:#17232f;--soft:#1d2b38;--ink:#e8edf2;--muted:#98a6b5;--line:#2a3a49;--brand:#f0b65b;--brand-soft:#3a2f14;--ok:#4cc38a;--ok-soft:#173327;--bad:#f07b72;--bad-soft:#3a1f1e;--warn:#f0b65b;--warn-soft:#352a17}}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.75;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 120px}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .in{max-width:760px;margin:0 auto;padding:10px 14px;display:flex;align-items:center;gap:10px}
+.top h1{font-size:16px;margin:0;flex:1;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);white-space:nowrap}
+.bar{height:4px;background:var(--line)}.bar i{display:block;height:100%;background:var(--brand);transition:width .25s}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:12px 0}
+.hero h2{margin:0 0 4px;font-size:22px;line-height:1.5}.hero p{margin:0;color:var(--muted)}
+.count{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.mode{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:right;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:10px 0}
+.mode:hover,.mode:focus-visible{border-color:var(--brand);outline:none}
+.mode .ic{flex:none;width:42px;height:42px;border-radius:12px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-weight:800;font-size:18px}
+.mode b{display:block;font-size:16px}.mode span{color:var(--muted);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.h{font-size:15px;font-weight:800;margin:18px 0 6px;color:var(--muted)}
+.qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.tag{font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--muted)}
+.tag.k{background:var(--brand-soft);color:var(--brand);border-color:transparent}
+.ctx{background:var(--soft);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:15px}
+.q{font-size:18px;font-weight:700;margin:0 0 12px;line-height:1.8}
+.m{direction:ltr;unicode-bidi:isolate;font-family:Roboto,'Segoe UI',Arial,sans-serif}.m.nw{white-space:nowrap}
+.tw{overflow-x:auto;margin-top:8px}
+table{border-collapse:collapse;margin:0 auto;font-size:15px;min-width:100%;direction:rtl}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:center}td{white-space:nowrap}
+@media (max-width:480px){table{font-size:13.5px}th,td{padding:5px 5px}}th{background:var(--surface);font-weight:700}
+.opts{display:grid;gap:8px}.opts.tf{grid-template-columns:1fr 1fr}
+.opt{display:flex;gap:10px;align-items:center;text-align:right;width:100%;min-height:52px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);font-size:16px;font-weight:600}
+.opt .l{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-weight:800;font-size:14px}
+.opt:hover{border-color:color-mix(in srgb,var(--brand) 55%,var(--line))}
+.opt.sel{border-color:var(--brand);background:var(--brand-soft)}.opt.sel .l{background:var(--brand);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}.opt.right .l{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}.opt.wrong .l{background:var(--bad);color:#fff}
+.opt[disabled]{cursor:default}
+.tf .opt{justify-content:center;font-size:17px}
+.fb{margin-top:12px;border-radius:12px;padding:10px 14px;font-size:15px}
+.fb.ok{background:var(--ok-soft)}.fb.no{background:var(--bad-soft)}.fb b{display:block}
+.fb .why{margin-top:4px}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:6;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.nav .in{max-width:760px;margin:0 auto;display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:8px 16px;border-radius:12px;border:0;background:var(--brand);color:#fff;font-weight:800;font-size:16px;flex:1}
+.btn.alt{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);flex:none}
+.btn:disabled{opacity:.45;cursor:default}
+.flag.on{color:var(--warn);border-color:var(--warn);background:var(--warn-soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin:6px 0 4px}
+.gi{height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-weight:700;font-size:14px;position:relative}
+.gi.done{background:var(--brand-soft);border-color:var(--brand)}.gi.cur{outline:2px solid var(--brand);outline-offset:1px}
+.gi.fl::after{content:'';position:absolute;top:4px;left:4px;width:7px;height:7px;border-radius:50%;background:var(--warn)}
+.gi.right{background:var(--ok-soft);border-color:var(--ok)}.gi.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.score{text-align:center}.score .big{font-size:48px;font-weight:800;line-height:1.2}.score .pct{font-size:18px;color:var(--muted)}
+.tb{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;font-size:14px}
+.tb .bg{height:10px;border-radius:99px;background:var(--line);overflow:hidden}.tb .bg i{display:block;height:100%;background:var(--ok)}
+.rv{border-top:1px solid var(--line);padding:12px 0}.rv:first-child{border-top:0}
+.rv .a{font-size:14px;margin-top:4px}.rv .a .y{color:var(--bad);font-weight:700}.rv .a .c{color:var(--ok);font-weight:700}
+.muted{color:var(--muted)}.sm{font-size:14px}.row{display:flex;gap:8px;flex-wrap:wrap}
+.modal{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+.modal .box{background:var(--surface);width:100%;max-width:760px;max-height:85vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+a{color:var(--brand)}
+.hide{display:none!important}
+#mkHome{display:none!important}.lib{text-decoration:none;color:var(--ink)}
+@media (min-width:700px){.q{font-size:19px}}
+.m sup,.m sub{font-size:.72em;line-height:0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.88em;margin:0 2px;line-height:1.15}.fr>span:first-child{border-bottom:1.2px solid currentColor;padding:0 3px}.fr>span:last-child{padding:0 3px}
+.sq{white-space:nowrap}.rad{border-top:1.2px solid currentColor;padding:0 2px}
+.mx{display:inline-flex;align-items:stretch;vertical-align:middle;margin:2px 3px;direction:ltr}.mx::before,.mx::after{content:"";width:5px;border-top:1.4px solid currentColor;border-bottom:1.4px solid currentColor}
+.mxm::before{border-left:1.4px solid currentColor}.mxm::after{border-right:1.4px solid currentColor}.mxd::before,.mxd::after{width:0;border:0;border-left:1.4px solid currentColor;margin:0 2px}
+.mg{display:inline-grid;gap:1px 12px;padding:2px 5px;text-align:center;align-items:center;direction:ltr}
+.m{font-family:"STIX Two Text","Cambria Math","Times New Roman",serif;direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-size:1.06em;line-height:1.4}
+.m sup,.m sub{font-size:.72em;line-height:0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.86em;margin:0 2px;line-height:1.15}.fr>span:first-child{border-bottom:1.2px solid currentColor;padding:0 3px}.fr>span:last-child{padding:0 3px}
+.sq{white-space:nowrap}.rad{border-top:1.2px solid currentColor;padding:0 2px}
+.mx{display:inline-flex;align-items:stretch;vertical-align:middle;margin:2px 3px}.mx::before,.mx::after{content:"";width:5px;border-top:1.4px solid currentColor;border-bottom:1.4px solid currentColor}
+.mxm::before{border-left:1.4px solid currentColor}.mxm::after{border-right:1.4px solid currentColor}.mxd::before,.mxd::after{width:0;border:0;border-left:1.4px solid currentColor;margin:0 2px}
+.nt{display:block;margin-top:6px;color:var(--warn)}
+.opt>span:last-child{overflow-x:auto}
+</style>
+</head>
+<body>
+<div class="top"><div class="in"><h1 id="ttl">بنك الاختبار النهائي</h1><span class="pill hide" id="tmr"></span><a class="pill lib" id="lib" href="../" title="العودة إلى مكتبتي الدراسية">المكتبة</a><span class="pill hide" id="prog"></span></div><div class="bar"><i id="pbar" style="width:0"></i></div></div>
+<main class="wrap" id="app"></main>
+<div class="nav hide" id="nav"><div class="in" id="navin"></div></div>
+<div id="modal"></div>
+<script>
+const DATA={"topics": ["مفاهيم أساسية (الباب الأول)", "عرض وتنظيم البيانات (الباب الثاني)", "المقاييس الإحصائية الوصفية (الباب الثالث)", "الارتباط والانحدار الخطي البسيط (الباب الرابع)", "الاحتمالات والتوزيعات الاحتمالية", "تطبيقات عملية (الإحصاء السكاني والأرقام القياسية)", "الاستدلال الإحصائي واختبارات الفروض"], "items": [{"k": "mc", "n": 1, "t": 0, "q": "الجزء المختار من المجتمع بطريقة مناسبة ليمثله تمثيلاً صحيحاً يسمى:", "o": ["المعلمة", "المتغير", "العينة", "الإحصاء الوصفي"], "a": 2, "e": "العينة هي الجزء المختار من المجتمع ليمثله تمثيلاً صحيحاً."}, {"k": "mc", "n": 2, "t": 0, "q": "عدد حوادث السيارات اليومية يُعد من البيانات:", "o": ["الكمية المتصلة", "الكمية المنفصلة", "النوعية الاسمية", "النوعية الترتيبية"], "a": 1, "e": "عدد الحوادث يُعدّ عداً بأعداد صحيحة (0، 1، 2، ...) فهو بيانات كمية منفصلة."}, {"k": "mc", "n": 3, "t": 0, "q": "المستوى التعليمي (ابتدائي – ثانوي – جامعي) يُقاس بالمقياس:", "o": ["الترتيبي", "الاسمي", "الفترة", "النسبة"], "a": 0, "e": "المستوى التعليمي له ترتيب (ابتدائي < ثانوي < جامعي) لكن الفروق بين مستوياته غير محددة، فهو مقياس ترتيبي."}, {"k": "mc", "n": 4, "t": 1, "q": "إذا كانت أكبر قيمة في البيانات 90 وأصغر قيمة 20 وعدد الفئات المطلوب 7، فإن طول الفئة يساوي:", "o": ["7", "10", "13", "70"], "a": 1, "e": "طول الفئة = (أكبر قيمة − أصغر قيمة) ÷ عدد الفئات = (90 − 20) ÷ 7 = 10."}, {"k": "mc", "n": 5, "t": 1, "q": "إذا كان التكرار النسبي لإحدى الفئات 0.2، فإن زاوية القطاع الدائري الممثل لها تساوي:", "o": ["20°", "36°", "72°", "90°"], "a": 2, "e": "زاوية القطاع = التكرار النسبي × 360° = 0.2 × 360° = 72°."}, {"k": "mc", "n": 6, "t": 1, "q": "التغيرات التي تتكرر بانتظام خلال فترة زمنية أقل من سنة (مثل المواسم) في السلسلة الزمنية تسمى:", "o": ["الاتجاه العام", "التغيرات الدورية", "التغيرات العرضية", "التغيرات الموسمية"], "a": 3, "e": "التغيرات المنتظمة خلال أقل من سنة (كالمواسم) هي التغيرات الموسمية."}, {"k": "mc", "n": 7, "t": 2, "q": "الوسط الحسابي للقيم 4، 8، 6، 10، 12 يساوي:", "o": ["6", "7", "8", "9"], "a": 2, "e": "الوسط = المجموع ÷ العدد = (4 + 8 + 6 + 10 + 12) ÷ 5 = 40 ÷ 5 = 8."}, {"k": "mc", "n": 8, "t": 2, "q": "وسيط القيم 3، 9، 5، 7، 11، 2 يساوي:", "o": ["5", "6", "6.5", "7"], "a": 1, "e": "نرتب القيم: 2، 3، 5، 7، 9، 11. عددها زوجي، فالوسيط = متوسط القيمتين الوسطيتين (5 + 7) ÷ 2 = 6."}, {"k": "mc", "n": 9, "t": 2, "q": "المقياس الذي يُفضَّل استخدامه عند وجود قيم شاذة (متطرفة) في البيانات هو:", "o": ["الوسيط", "الوسط الحسابي", "المدى", "التباين"], "a": 0, "e": "الوسيط لا يتأثر بالقيم الشاذة، بخلاف الوسط الحسابي والمدى والتباين."}, {"k": "mc", "n": 10, "t": 3, "q": "إذا كان معامل الارتباط r = −0.85 فإن العلاقة بين المتغيرين:", "o": ["ارتباط طردي قوي", "ارتباط عكسي قوي", "ارتباط عكسي ضعيف", "لا يوجد ارتباط"], "a": 1, "e": "الإشارة السالبة تعني ارتباطاً عكسياً، والقيمة 0.85 قريبة من 1 فهو قوي."}, {"k": "mc", "n": 11, "t": 3, "q": "يُستخدم معامل سبيرمان لارتباط الرتب عندما تكون البيانات:", "o": ["كمية فقط", "اسمية ثنائية التقسيم", "وصفية ترتيبية", "تتبع التوزيع الطبيعي فقط"], "a": 2, "e": "معامل سبيرمان لارتباط الرتب، فيناسب البيانات الوصفية الترتيبية."}, {"k": "mc", "n": 12, "t": 3, "q": "يُستخدم معامل الاقتران (فاي) لقياس العلاقة بين متغيرين:", "o": ["كميين متصلين", "ترتيبيين", "زمنيين", "اسميين كل منهما ثنائي التقسيم"], "a": 3, "e": "معامل الاقتران (فاي) يقيس العلاقة بين متغيرين اسميين كل منهما ثنائي التقسيم."}, {"k": "mc", "n": 13, "t": 3, "q": "إذا كانت معادلة خط الانحدار ŷ = 2 + 3x فإن القيمة المقدرة لـ y عندما x = 4 تساوي:", "o": ["14", "12", "10", "24"], "a": 0, "e": "التعويض: ŷ = 2 + 3 × 4 = 2 + 12 = 14."}, {"k": "mc", "n": 14, "t": 4, "q": "عند إلقاء زهرة طاولة متزنة مرة واحدة، فإن احتمال ظهور عدد زوجي يساوي:", "o": ["1/6", "1/3", "1/2", "2/3"], "a": 2, "e": "الأعداد الزوجية على الزهرة: 2، 4، 6، أي 3 من 6 حالات، فالاحتمال 3/6 = 1/2."}, {"k": "mc", "n": 15, "t": 4, "q": "إذا كان الحدثان A و B مستقلين وكان P(A) = 0.6 و P(B) = 0.5، فإن احتمال وقوعهما معاً P(A ∩ B) يساوي:", "o": ["1.1", "0.3", "0.1", "0.55"], "a": 1, "e": "للحدثين المستقلين: P(A ∩ B) = P(A) × P(B) = 0.6 × 0.5 = 0.3."}, {"k": "mc", "n": 16, "t": 4, "q": "متغير عشوائي يتبع توزيع ذي الحدين بالمعلمتين n = 10 و p = 0.3، فإن متوسطه يساوي:", "o": ["3", "0.3", "2.1", "7"], "a": 0, "e": "متوسط ذي الحدين = n × p = 10 × 0.3 = 3."}, {"k": "mc", "n": 17, "t": 4, "q": "في التوزيع الطبيعي، تقع تقريباً نسبة من البيانات تساوي ........ ضمن انحرافين معياريين عن المتوسط (المتوسط ± 2σ):", "o": ["99%", "68%", "50%", "95%"], "a": 3, "e": "قاعدة التوزيع الطبيعي: ±1σ ≈ 68%، ±2σ ≈ 95%، ±3σ ≈ 99.7%."}, {"k": "mc", "n": 18, "t": 5, "q": "الأساس الذي يتم فيه حصر الأشخاص حسب محل إقامتهم بصرف النظر عن أماكن تواجدهم وقت التعداد هو:", "o": ["الأساس الفعلي", "الأساس المتحيز", "الأساس النظري (الحقيقي)", "الأساس العشوائي"], "a": 2, "e": "الأساس النظري (الحقيقي) يحصر الأشخاص حسب محل إقامتهم المعتاد بصرف النظر عن مكان وجودهم وقت التعداد."}, {"k": "mc", "n": 19, "t": 5, "q": "دولة عدد سكانها 60 مليون نسمة ومساحتها 2 مليون كم²، فإن كثافة السكان تساوي ........ شخص لكل كم²:", "o": ["30", "20", "62", "120"], "a": 0, "e": "الكثافة السكانية = عدد السكان ÷ المساحة = 60 ÷ 2 = 30 شخصاً لكل كم²."}, {"k": "mc", "n": 20, "t": 5, "q": "إذا كان عدد المواليد الأحياء خلال العام 3000 مولود، وعدد السكان في منتصف العام 150000 نسمة، فإن معدل المواليد الخام لكل ألف نسمة يساوي:", "o": ["2", "20", "50", "200"], "a": 1, "e": "معدل المواليد الخام = (3000 ÷ 150000) × 1000 = 20 لكل ألف نسمة."}, {"k": "mc", "n": 21, "t": 5, "q": "إذا كان الرقم القياسي لأسعار مجموعة من السلع 120% فهذا يدل على أن الأسعار:", "o": ["انخفضت بنسبة 20%", "لم تتغير", "زادت بنسبة 120%", "زادت بنسبة 20%"], "a": 3, "e": "الرقم القياسي 120% يعني أن الأسعار زادت 120 − 100 = 20% عن سنة الأساس."}, {"k": "mc", "n": 22, "t": 6, "q": "الخاصية أو المقياس الذي يُحسب من بيانات المجتمع محل الدراسة يسمى:", "o": ["العينة", "الإحصاءة", "الخطأ المعياري", "المعلمة"], "a": 3, "e": "المعلمة (Parameter) تُحسب من بيانات المجتمع، أما الإحصاءة فتُحسب من العينة."}, {"k": "mc", "n": 23, "t": 6, "q": "الخطأ من النوع الأول يحدث عندما:", "o": ["نقبل فرض العدم وهو صحيح", "نرفض فرض العدم وهو صحيح", "نقبل فرض العدم وهو خاطئ", "نرفض فرض العدم وهو خاطئ"], "a": 1, "e": "الخطأ من النوع الأول: رفض فرض العدم وهو صحيح، واحتماله α."}, {"k": "mc", "n": 24, "t": 6, "q": "إذا كان الفرض البديل H1: μ ≠ μ0 فإن الاختبار يكون:", "o": ["ذا طرف واحد (أيمن)", "ذا طرف واحد (أيسر)", "ذا طرفين", "لا يمكن تحديد اتجاهه"], "a": 2, "e": "الفرض البديل بعلامة ≠ يعني أن الاختلاف في الاتجاهين، فالاختبار ذو طرفين."}, {"k": "mc", "n": 25, "t": 6, "q": "إذا كانت قيمة P-value أقل من مستوى المعنوية α فإننا:", "o": ["نرفض فرض العدم", "نقبل فرض العدم", "نزيد حجم العينة فقط", "لا يمكن اتخاذ قرار"], "a": 0, "e": "إذا كانت P-value < α فنرفض فرض العدم."}, {"k": "tf", "n": 1, "t": 0, "q": "يهتم الإحصاء الاستدلالي بتلخيص البيانات ووصفها فقط دون تعميم النتائج على المجتمع.", "o": ["صح", "خطأ"], "a": 1, "e": "العبارة خاطئة. الإحصاء الاستدلالي يستخدم نتائج العينة لتعميمها على المجتمع واتخاذ القرارات، أما التلخيص والوصف فهو وظيفة الإحصاء الوصفي."}, {"k": "tf", "n": 2, "t": 0, "q": "درجة الحرارة تُقاس بمقياس الفترة لأن الصفر فيها ليس له معنى حقيقي.", "o": ["صح", "خطأ"], "a": 0, "e": "العبارة صحيحة."}, {"k": "tf", "n": 3, "t": 0, "q": "في أسلوب المسح الشامل تُجمع البيانات من بعض مفردات المجتمع فقط.", "o": ["صح", "خطأ"], "a": 1, "e": "العبارة خاطئة. في المسح الشامل تُجمع البيانات من جميع مفردات المجتمع، أما جمعها من بعض المفردات فهو المسح بالعينة."}, {"k": "tf", "n": 4, "t": 1, "q": "مركز الفئة التي حدها الأدنى 40 وحدها الأعلى 50 يساوي 45.", "o": ["صح", "خطأ"], "a": 0, "e": "العبارة صحيحة."}, {"k": "tf", "n": 5, "t": 1, "q": "يُستخدم المضلع التكراري لتمثيل البيانات النوعية.", "o": ["صح", "خطأ"], "a": 1, "e": "العبارة خاطئة. المضلع التكراري (مثل المدرج والمنحنى التكراري) يُستخدم لتمثيل البيانات الكمية المتصلة."}, {"k": "tf", "n": 6, "t": 1, "q": "التكرار المتجمع الصاعد للفئة الأخيرة يساوي مجموع التكرارات (حجم العينة).", "o": ["صح", "خطأ"], "a": 0, "e": "العبارة صحيحة."}, {"k": "tf", "n": 7, "t": 2, "q": "المنوال هو المقياس الوحيد من مقاييس النزعة المركزية الذي يمكن إيجاده للبيانات الوصفية (الاسمية).", "o": ["صح", "خطأ"], "a": 0, "e": "العبارة صحيحة."}, {"k": "tf", "n": 8, "t": 2, "q": "التباين هو الجذر التربيعي الموجب للانحراف المعياري.", "o": ["صح", "خطأ"], "a": 1, "e": "العبارة خاطئة. الانحراف المعياري هو الجذر التربيعي الموجب للتباين."}, {"k": "tf", "n": 9, "t": 2, "q": "المدى مقياس تشتت تدخل جميع قيم البيانات في حسابه.", "o": ["صح", "خطأ"], "a": 1, "e": "العبارة خاطئة. المدى = أكبر قيمة − أصغر قيمة، فلا تدخل في حسابه إلا قيمتان فقط، ويتأثر بالقيم الشاذة."}, {"k": "tf", "n": 10, "t": 3, "q": "تقع قيمة معامل الارتباط r دائماً بين −1 و +1.", "o": ["صح", "خطأ"], "a": 0, "e": "العبارة صحيحة."}, {"k": "tf", "n": 11, "t": 3, "q": "إذا كانت إشارة معامل الانحدار β سالبة فإن الارتباط بين المتغيرين طردي.", "o": ["صح", "خطأ"], "a": 1, "e": "العبارة خاطئة. الإشارة السالبة لمعامل الانحدار تدل على ارتباط عكسي."}, {"k": "tf", "n": 12, "t": 3, "q": "أول خطوة في تحديد طبيعة العلاقة بين متغيرين هي رسم شكل الانتشار.", "o": ["صح", "خطأ"], "a": 0, "e": "العبارة صحيحة."}, {"k": "tf", "n": 13, "t": 3, "q": "يمكن استخدام معامل بيرسون للارتباط الخطي مع البيانات الوصفية الاسمية.", "o": ["صح", "خطأ"], "a": 1, "e": "العبارة خاطئة. يشترط في معامل بيرسون أن يكون كلا المتغيرين كمياً."}, {"k": "tf", "n": 14, "t": 4, "q": "مجموع احتمالات جميع قيم المتغير العشوائي المنفصل يساوي 1.", "o": ["صح", "خطأ"], "a": 0, "e": "العبارة صحيحة."}, {"k": "tf", "n": 15, "t": 4, "q": "احتمال وقوع أحد حدثين مانعين A أو B يساوي P(A) + P(B) − P(A ∩ B).", "o": ["صح", "خطأ"], "a": 1, "e": "العبارة خاطئة. هذا القانون للحدثين غير المانعين؛ أما الحدثان المانعان فإن P(A ∪ B) = P(A) + P(B)."}, {"k": "tf", "n": 16, "t": 4, "q": "أجور العمال في إحدى الشركات متغير عشوائي منفصل.", "o": ["صح", "خطأ"], "a": 1, "e": "العبارة خاطئة. الأجور متغير عشوائي مستمر (متصل) لأنه يأخذ قيماً صحيحة وكسرية."}, {"k": "tf", "n": 17, "t": 4, "q": "في التوزيع الطبيعي تساوي المساحة تحت نصف المنحنى 0.5 لأن المنحنى متماثل حول متوسطه.", "o": ["صح", "خطأ"], "a": 0, "e": "العبارة صحيحة."}, {"k": "tf", "n": 18, "t": 5, "q": "معدل الوفيات الخام = (عدد الوفيات خلال العام ÷ عدد السكان في منتصف العام) × 1000.", "o": ["صح", "خطأ"], "a": 0, "e": "العبارة صحيحة."}, {"k": "tf", "n": 19, "t": 5, "q": "الرقم القياسي لباشي هو الرقم القياسي المرجح بكميات سنة الأساس.", "o": ["صح", "خطأ"], "a": 1, "e": "العبارة خاطئة. الرقم القياسي المرجح بكميات سنة الأساس هو رقم لسبير، أما باشي فيرجَّح بكميات سنة المقارنة."}, {"k": "tf", "n": 20, "t": 5, "q": "يُحسب معدل الخصوبة العام بقسمة عدد المواليد الأحياء على عدد النساء المتزوجات فقط في سن الحمل.", "o": ["صح", "خطأ"], "a": 1, "e": "العبارة خاطئة. هذا هو معدل التوالد؛ أما معدل الخصوبة العام فيُقسم على عدد النساء في سن الحمل (متزوجات وغير متزوجات)."}, {"k": "tf", "n": 21, "t": 5, "q": "الرقم القياسي الأمثل (فيشر) يساوي الجذر التربيعي لحاصل ضرب رقمي لسبير وباشي.", "o": ["صح", "خطأ"], "a": 0, "e": "العبارة صحيحة."}, {"k": "tf", "n": 22, "t": 6, "q": "التقدير بنقطة يستخدم بيانات العينة لتقدير معلمة المجتمع المجهولة بقيمة واحدة فقط.", "o": ["صح", "خطأ"], "a": 0, "e": "العبارة صحيحة."}, {"k": "tf", "n": 23, "t": 6, "q": "تُستخدم إحصاءة الاختبار z عندما يكون تباين المجتمع غير معلوم وحجم العينة صغير.", "o": ["صح", "خطأ"], "a": 1, "e": "العبارة خاطئة. في هذه الحالة تُستخدم إحصاءة t؛ أما z فتُستخدم عند معلومية تباين المجتمع أو عندما يكون حجم العينة كبيراً."}, {"k": "tf", "n": 24, "t": 6, "q": "الخطأ من النوع الثاني يحدث عند قبول فرض العدم وهو خاطئ.", "o": ["صح", "خطأ"], "a": 0, "e": "العبارة صحيحة."}, {"k": "tf", "n": 25, "t": 6, "q": "احتمال الوقوع في الخطأ من النوع الأول يساوي β.", "o": ["صح", "خطأ"], "a": 1, "e": "العبارة خاطئة. احتمال الخطأ من النوع الأول هو مستوى المعنوية α، أما β فهو احتمال الخطأ من النوع الثاني."}], "ess": [{"t": 4, "q": "سُحبت ورقة واحدة عشوائياً من أوراق اللعب (الكوتشينة) المكونة من 52 ورقة، منها 12 ورقة صورة. ما احتمال أن تكون الورقة المسحوبة صورة؟", "s": ["احتمال الحدث = عدد مرات ظهور الحدث ÷ عدد الحالات الكلية للتجربة."], "eq": "P(face card) = 12 ÷ 52 = 3/13 ≈ 0.23", "note": ""}, {"t": 5, "q": "بلغ عدد سكان مدينة في منتصف العام 50000 نسمة، وبلغ عدد الوفيات خلال العام 400 حالة. احسب معدل الوفيات الخام.", "s": ["معدل الوفيات الخام = (عدد الوفيات خلال العام ÷ عدد السكان في منتصف العام) × 1000."], "eq": "Crude death rate = (400 ÷ 50000) × 1000 = 8", "note": "أي 8 وفيات لكل ألف نسمة."}, {"t": 6, "q": "اذكر نوعي الخطأ في اختبارات الفروض، مع تعريف كل منهما.", "s": ["الخطأ من النوع الأول: رفض فرض العدم وهو صحيح، واحتماله هو مستوى المعنوية α.", "الخطأ من النوع الثاني: قبول فرض العدم وهو خاطئ، واحتماله β."], "eq": null, "note": ""}]};
+(function(){
+const T=DATA.topics,ITEMS=DATA.items.map((x,i)=>Object.assign({id:i},x));
+const L='أبجد',EXAM=new Date('2026-12-27T09:00:00+03:00'),KEY='sfinal-v1';
+const $=s=>document.querySelector(s),app=$('#app'),nav=$('#nav'),navin=$('#navin');
+let ST=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(_){return{}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(_){}}
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const RE=/[A-Za-zμσαβŷ0-9][A-Za-zμσαβŷ0-9\u0302₀-₉\s=+×÷−\-.,:()∩∪≠≤≥\/%^²°]*[A-Za-zμσαβŷ0-9)²%°]|[A-Za-zμσαβ0-9]/g;
+function fmt(s){s=String(s);let o='',k=0,m;RE.lastIndex=0;while((m=RE.exec(s))){o+=esc(s.slice(k,m.index))+'<span class="m">'+esc(m[0])+'</span>';k=m.index+m[0].length}return o+esc(s.slice(k))}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let S=null,timer=null;
+function setTop(t,p){$('#ttl').textContent=t;$('#prog').classList.toggle('hide',!p)}
+function daysLeft(){const d=Math.ceil((EXAM-new Date())/864e5);return d>1?'باقي '+d+(d<=10?' أيام':' يوماً')+' على الاختبار':d===1?'الاختبار غداً':d===0?'الاختبار اليوم':''}
+function stopTimer(){if(timer){clearInterval(timer);timer=null}}
+function topicsCount(i){return ITEMS.filter(x=>x.t===i).length}
+/* ---- الرئيسية ---- */
+function home(){
+  stopTimer();S=null;nav.classList.add('hide');setTop('بنك الاختبار النهائي',false);$('#tmr').classList.add('hide');$('#pbar').style.width='0';
+  const wrong=Object.keys(ST.wrong||{}).length,res=ST.resume&&ST.resume.ids&&ST.resume.ids.length?ST.resume:null,best=ST.best;
+  app.innerHTML=`<section class="card hero"><h2>بنك أسئلة الاختبار النهائي</h2><p>مبادئ الإحصاء · المحاضرات من ١ إلى ٧ · ٢٥ اختياراً و٢٥ صح/خطأ و٣ أسئلة مقالية</p>
+   <div class="count"><span class="pill">${daysLeft()||'الاختبار النهائي'}</span>${best!=null?`<span class="pill">أفضل نتيجة في الكامل: ${best}/${ITEMS.length}</span>`:''}</div></section>
+   ${res?`<button class="mode" id="mRes"><span class="ic">↺</span><span><b>أكمل من حيث توقفت</b><span>${esc(res.title)} · أجبت ${Object.keys(res.ans||{}).length} من ${res.ids.length}</span></span></button>`:''}
+   <div class="h">اختر طريقة الحل</div>
+   <button class="mode" data-m="full"><span class="ic">٥٠</span><span><b>الاختبار الكامل</b><span>كل أسئلة الاختيار والصح والخطأ بترتيب البنك. تجيب على الكل ثم ترى النتيجة والتعليل.</span></span></button>
+   <button class="mode" data-m="short"><span class="ic">٢٠</span><span><b>نموذج قصير بوقت</b><span>١٠ اختيار و١٠ صح/خطأ عشوائية، ٢٠ دقيقة، بجو الاختبار.</span></span></button>
+   <button class="mode" data-m="train"><span class="ic">✓</span><span><b>تدريب فوري</b><span>التصحيح والتعليل بعد كل سؤال مباشرة.</span></span></button>
+   <button class="mode" data-m="topic"><span class="ic">#</span><span><b>حسب المحاضرة</b><span>اختر محاضرة أو أكثر وتدرّب على أسئلتها بتصحيح فوري.</span></span></button>
+   <div id="topics" class="card hide"><div class="chips">${T.map((t,i)=>`<button class="chip" data-t="${i}">${i+1}. ${esc(t)} (${topicsCount(i)})</button>`).join('')}</div><button class="btn" id="goT" disabled>ابدأ التدريب</button></div>
+   <button class="mode" data-m="ess"><span class="ic">✎</span><span><b>الأسئلة المقالية</b><span>٣ أسئلة: حاول على ورقتك أولاً، ثم افتح الحل.</span></span></button>
+   <button class="mode" data-m="wrong" ${wrong?'':'disabled style="opacity:.5"'}><span class="ic">!</span><span><b>أخطائي</b><span>${wrong?wrong+' سؤالاً أخطأت فيها سابقاً، تُحذف من القائمة عند الإجابة الصحيحة.':'لا أخطاء محفوظة بعد.'}</span></span></button>
+   <p class="muted sm">تُحفظ إجاباتك ونتائجك على هذا الجهاز. <a href="../stats/pdf/question-bank.pdf" target="_blank" rel="noopener">البنك PDF</a></p>`;
+  app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=b.dataset.m;
+    if(m==='full')start('full','الاختبار الكامل',ITEMS.map(x=>x.id),{});
+    if(m==='short'){const mc=shuffle(ITEMS.filter(x=>x.k==='mc')).slice(0,10),tf=shuffle(ITEMS.filter(x=>x.k==='tf')).slice(0,10);start('short','نموذج قصير',mc.concat(tf).map(x=>x.id),{limit:1200})}
+    if(m==='train')start('train','تدريب فوري',ITEMS.map(x=>x.id),{instant:1});
+    if(m==='topic')$('#topics').classList.toggle('hide');
+    if(m==='ess')essays();
+    if(m==='wrong'){const ids=Object.keys(ST.wrong||{}).map(Number);if(ids.length)start('wrong','أخطائي',ids,{instant:1})}});
+  const sel=new Set();
+  app.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{const t=+c.dataset.t;sel.has(t)?sel.delete(t):sel.add(t);c.classList.toggle('on');$('#goT').disabled=!sel.size});
+  const g=$('#goT');if(g)g.onclick=()=>{const ids=ITEMS.filter(x=>sel.has(x.t)).map(x=>x.id);start('topic','حسب المحاضرة',ids,{instant:1})};
+  const r=$('#mRes');if(r)r.onclick=()=>{S=Object.assign({},res,{t0:Date.now()-(res.used||0)*1000});renderQ();startTimer()};
+}
+function start(mode,title,ids,o){S={mode,title,ids,i:0,ans:{},flag:{},perm:{},instant:!!o.instant,limit:o.limit||0,t0:Date.now(),used:0};
+  ids.forEach(id=>{const it=ITEMS[id];S.perm[id]=it.k==='mc'?shuffle([0,1,2,3]):[0,1]});
+  persist();renderQ();startTimer();window.scrollTo(0,0)}
+function persist(){if(!S)return;S.used=Math.round((Date.now()-S.t0)/1000);ST.resume={mode:S.mode,title:S.title,ids:S.ids,i:S.i,ans:S.ans,flag:S.flag,perm:S.perm,instant:S.instant,limit:S.limit,used:S.used};save()}
+function startTimer(){stopTimer();const t=$('#tmr');if(!S||!S.limit){t.classList.add('hide');return}
+  t.classList.remove('hide');const tick=()=>{const left=S.limit-Math.round((Date.now()-S.t0)/1000);if(left<=0){stopTimer();finish();return}
+    t.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');t.style.color=left<120?'var(--bad)':''};tick();timer=setInterval(tick,1000)}
+/* ---- السؤال ---- */
+function renderQ(){
+  const id=S.ids[S.i],it=ITEMS[id],ans=S.ans[id],locked=S.instant&&ans!=null;
+  setTop(S.title,true);$('#prog').textContent=(S.i+1)+' / '+S.ids.length;$('#pbar').style.width=((S.i+1)/S.ids.length*100)+'%';
+  const perm=S.perm[id]||[0,1,2,3].slice(0,it.o.length);
+  const opts=perm.map((oi,pos)=>{let c='opt';if(locked){if(oi===it.a)c+=' right';else if(oi===ans)c+=' wrong'}else if(ans===oi)c+=' sel';
+    return `<button class="${c}" data-o="${oi}" ${locked?'disabled':''}>${it.k==='mc'?`<span class="l">${L[pos]}</span>`:''}<span>${fmt(it.o[oi])}</span></button>`}).join('');
+  let fb='';if(locked){const ok=ans===it.a;fb=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'إجابة صحيحة ✓':'إجابة خاطئة ✗'}</b><div class="why">${ok?'':'الصحيح: '+fmt(it.o[it.a])+'. '}${fmt(it.e)}</div></div>`}
+  app.innerHTML=`<section class="card"><div class="qhead"><span class="tag k">${it.k==='mc'?'اختيار من متعدد':'صح أو خطأ'} · س${it.n}</span><span class="tag">المحاضرة ${it.t+1}: ${esc(T[it.t])}</span>${S.flag[id]?'<span class="tag">🚩 مؤجل</span>':''}</div>
+   <p class="q">${fmt(it.q)}</p><div class="opts ${it.k==='tf'?'tf':''}">${opts}</div>${fb}</section>`;
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.o));
+  const last=S.i===S.ids.length-1;
+  navin.innerHTML=`<button class="btn ghost" id="bPrev" ${S.i?'':'disabled'}>السابق</button>${S.instant?'':`<button class="btn ghost flag ${S.flag[id]?'on':''}" id="bFlag">🚩</button>`}<button class="btn ghost" id="bGrid">▦</button><button class="btn" id="bNext">${last?'إنهاء':'التالي'}</button>`;
+  nav.classList.remove('hide');
+  $('#bPrev').onclick=()=>{S.i--;persist();renderQ();window.scrollTo(0,0)};
+  const bf=$('#bFlag');if(bf)bf.onclick=()=>{S.flag[id]=!S.flag[id];persist();renderQ()};
+  $('#bGrid').onclick=grid;
+  $('#bNext').onclick=()=>{if(last)confirmFinish();else{S.i++;persist();renderQ();window.scrollTo(0,0)}};
+}
+function pick(oi){const id=S.ids[S.i],it=ITEMS[id];if(S.instant&&S.ans[id]!=null)return;S.ans[id]=oi;
+  if(S.instant){ST.wrong=ST.wrong||{};if(oi===it.a)delete ST.wrong[id];else ST.wrong[id]=1}
+  persist();renderQ()}
+function grid(){const m=$('#modal');
+  m.innerHTML=`<div class="modal"><div class="box"><div class="row" style="justify-content:space-between;align-items:center"><b>خريطة الأسئلة</b><button class="btn ghost" id="cl">إغلاق</button></div><div class="grid">${S.ids.map((id,i)=>{const a=S.ans[id],it=ITEMS[id];let c='gi';if(S.instant&&a!=null)c+=a===it.a?' right':' wrong';else if(a!=null)c+=' done';if(i===S.i)c+=' cur';if(S.flag[id])c+=' fl';return `<button class="${c}" data-i="${i}">${i+1}</button>`}).join('')}</div><div class="legend"><span>أزرق/ملون: مُجاب</span><span>● نقطة: مؤجل</span></div><button class="btn" id="fin" style="margin-top:12px;width:100%">إنهاء الاختبار</button></div></div>`;
+  m.querySelector('#cl').onclick=()=>m.innerHTML='';m.querySelectorAll('.gi').forEach(b=>b.onclick=()=>{S.i=+b.dataset.i;m.innerHTML='';persist();renderQ()});m.querySelector('#fin').onclick=()=>{m.innerHTML='';confirmFinish()}}
+function confirmFinish(){const un=S.ids.filter(id=>S.ans[id]==null).length;
+  if(!un){finish();return}
+  $('#modal').innerHTML=`<div class="modal"><div class="box"><p><b>بقي ${un} سؤالاً بلا إجابة.</b> تُحسب الأسئلة غير المجابة خطأ.</p><div class="row"><button class="btn alt" id="no">أكمل الحل</button><button class="btn" id="yes">أنهِ الآن</button></div></div></div>`;
+  $('#no').onclick=()=>$('#modal').innerHTML='';$('#yes').onclick=()=>{$('#modal').innerHTML='';finish()}}
+/* ---- النتيجة ---- */
+function finish(){stopTimer();$('#tmr').classList.add('hide');
+  let ok=0;const by={};ST.wrong=ST.wrong||{};
+  S.ids.forEach(id=>{const it=ITEMS[id],r=S.ans[id]===it.a;by[it.t]=by[it.t]||[0,0];by[it.t][1]++;if(r){ok++;by[it.t][0]++;delete ST.wrong[id]}else ST.wrong[id]=1});
+  const n=S.ids.length,pct=Math.round(ok/n*100);
+  if(S.mode==='full'&&(ST.best==null||ok>ST.best))ST.best=ok;
+  const mode=S.mode,title=S.title,ids=S.ids.slice(),ans=Object.assign({},S.ans),perm=Object.assign({},S.perm);
+  ST.resume=null;save();nav.classList.add('hide');setTop('النتيجة',false);$('#pbar').style.width='100%';
+  const msg=pct>=90?'ممتاز، أنت جاهز.':pct>=75?'جيد جداً، راجع الأخطاء وستكتمل.':pct>=60?'مقبول، ركّز على المحاضرات الأضعف أدناه.':'أعد مراجعة المحاضرات ثم حاول مجدداً.';
+  const bars=Object.keys(by).sort((a,b)=>a-b).map(t=>`<span>${+t+1}. ${esc(T[t])}</span><span class="bg"><i style="width:${by[t][0]/by[t][1]*100}%"></i></span><span>${by[t][0]}/${by[t][1]}</span>`).join('');
+  const bad=ids.filter(id=>ans[id]!==ITEMS[id].a);
+  const rv=bad.map(id=>{const it=ITEMS[id];return `<div class="rv"><div class="qhead"><span class="tag k">${it.k==='mc'?'اختيار':'صح/خطأ'} · س${it.n}</span><span class="tag">المحاضرة ${it.t+1}</span></div><div>${fmt(it.q)}</div><div class="a">${ans[id]==null?'<span class="y">لم تجب</span>':'إجابتك: <span class="y">'+fmt(it.o[ans[id]])+'</span>'} · الصحيح: <span class="c">${fmt(it.o[it.a])}</span></div><div class="fb ok" style="margin-top:6px"><div class="why">${fmt(it.e)}</div></div></div>`}).join('');
+  app.innerHTML=`<section class="card score"><div class="big">${ok} / ${n}</div><div class="pct">${pct}%</div><p>${msg}</p></section>
+   <section class="card"><b>حسب المحاضرة</b><div class="tb" style="margin-top:8px">${bars}</div></section>
+   <section class="card"><b>${bad.length?'مراجعة الأخطاء ('+bad.length+')':'لا أخطاء، أحسنت!'}</b>${rv}</section>
+   <div class="row"><button class="btn alt" id="h">الرئيسية</button>${bad.length?'<button class="btn" id="rt">أعد حل الأخطاء</button>':''}</div>`;
+  $('#h').onclick=home;const rt=$('#rt');if(rt)rt.onclick=()=>start('wrong','أخطائي',bad,{instant:1});window.scrollTo(0,0)}
+/* ---- المقالية ---- */
+function essays(){nav.classList.add('hide');setTop('الأسئلة المقالية',false);
+  app.innerHTML=`<p class="muted sm">حاول الحل على ورقتك قبل فتح الحل.</p>`+DATA.ess.map((e,i)=>`<section class="card"><div class="qhead"><span class="tag k">سؤال ${i+1}</span><span class="tag">المحاضرة ${e.t+1}: ${esc(T[e.t])}</span></div><p class="q">${fmt(e.q)}</p><button class="btn alt" data-s="${i}">أظهر الحل</button><div class="hide fb ok" id="sol${i}"><b>الحل</b>${e.s.map(x=>`<div class="why">${fmt(x)}</div>`).join('')}${e.eq?`<div class="m" style="font-size:18px;font-weight:700;margin:8px 0;text-align:center">${esc(e.eq)}</div>`:''}${e.note?`<div class="why">${fmt(e.note)}</div>`:''}</div></section>`).join('')+`<button class="btn alt" id="h" style="width:100%">الرئيسية</button>`;
+  app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const el=$('#sol'+b.dataset.s);el.classList.toggle('hide');b.textContent=el.classList.contains('hide')?'أظهر الحل':'أخفِ الحل'});
+  $('#h').onclick=home;window.scrollTo(0,0)}
+$('#lib').addEventListener('click',()=>{});
+home();
+})();
+</script>
+<!--HOME-BEGIN--><style>#mkHome{position:fixed;left:12px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:2147483000;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#0f4c5c;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.28);text-decoration:none;opacity:.92;-webkit-tap-highlight-color:transparent}#mkHome:hover{opacity:1}#mkHome svg{width:24px;height:24px}@media print{#mkHome{display:none!important}}</style><a id="mkHome" href="../" title="العودة إلى مكتبتي الدراسية" aria-label="العودة إلى مكتبتي الدراسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M6 21h13v-3"/><path d="M9 7h7M9 10.5h5"/></svg></a><script>(function(){var a=document.getElementById('mkHome');if(!a)return;var h=location.hostname;if(!/github\.io$|^localhost$|^127\./.test(h)){a.href='https://claude.ai/artifact/KL6dThePxsGpMRT8PGNBZS';a.target='_top';a.addEventListener('click',function(e){try{window.top.location.href='https://claude.ai/artifact/KL6dThePxsGpMRT8PGNBZS';e.preventDefault()}catch(_){}})}})()</script><!--HOME-END--></body>
+</html>
