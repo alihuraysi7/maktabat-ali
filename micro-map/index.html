@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>خريطة الربط بين المحاضرات</title>
+<meta name="claude:search" content="ملخص بصري بالعربية يربط بين محاضرات مقرر مبادئ الاقتصاد الجزئي من الثالثة إلى العاشرة، على شكل شرائح بفكرة واحدة في كل شريحة مع مخططات وأسهم. يتنقل الطالب بين الشرائح بزر التالي أو يعرضها كلها عمودياً، وفي النهاية أسئلة ربط مخفية الإجابة. يشبه الخريطة الذهنية وبطاقات المراجعة.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Readex+Pro:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#eef3f4,#0e171b);--sf:light-dark(#fff,#15232a);--ink:light-dark(#18262e,#e3ebee);--mut:light-dark(#5b6c77,#93a6b0);--line:light-dark(#d6e0e4,#28393f);
+--pri:light-dark(#0f5f7a,#5fb6d2);--pri2:light-dark(#e1eff4,#163440);--on:light-dark(#fff,#0e171b);
+--acc:light-dark(#a8670f,#e8a94a);--acc2:light-dark(#fbf0dc,#352a18);
+--c1:light-dark(#2563a8,#7fb0ec);--c1b:light-dark(#e6eefa,#1a2a40);--c2:light-dark(#7c3a9a,#c79be0);--c2b:light-dark(#f3e9f8,#2e2038);
+--ok:light-dark(#17803d,#57c67d);--ok2:light-dark(#e5f5ea,#173023);--bad:light-dark(#b4232a,#f07a7f);--bad2:light-dark(#fbe9ea,#3a1c1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 'Tajawal',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Readex Pro','Tajawal',sans-serif;margin:0;text-wrap:balance;line-height:1.3}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.f{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--pri);color:var(--on);padding:14px 16px}
+.top .in{max-width:900px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.top h1{font-size:20px}.top p{margin:0;font-size:13px;opacity:.85}
+.tr{display:flex;gap:8px;align-items:center}.back{color:var(--on);text-decoration:none;font-weight:700;font-size:14px;border:1.5px solid color-mix(in srgb,var(--on) 40%,transparent);border-radius:999px;padding:8px 14px}
+.mode{display:flex;background:color-mix(in srgb,var(--on) 15%,transparent);border-radius:999px;padding:3px}
+.mode button{border:0;background:none;color:var(--on);padding:8px 14px;border-radius:999px;font-size:14px;font-weight:700;min-height:40px}
+.mode button[aria-pressed=true]{background:var(--on);color:var(--pri)}
+main{max-width:900px;margin:0 auto;padding:16px 16px 110px}
+.slide{background:var(--sf);border:1px solid var(--line);border-radius:18px;padding:22px clamp(16px,4vw,32px);display:grid;gap:14px;align-content:start}
+body.one .slide{display:none}body.one .slide.on{display:grid;min-height:calc(100vh - 230px)}
+body.all .slide{margin-bottom:16px}
+.lec{display:flex;gap:6px;flex-wrap:wrap}
+.lec span{font-size:13px;font-weight:800;border-radius:6px;padding:1px 9px;background:var(--acc2);color:var(--acc)}
+.slide h2{font-size:clamp(22px,4.5vw,30px);color:var(--pri)}
+.slide p{margin:0}
+.lead{font-size:18px}
+.big{font-size:19px;font-weight:700;background:var(--pri2);border-radius:12px;padding:12px 16px}
+.note{background:var(--acc2);border-inline-start:4px solid var(--acc);border-radius:10px;padding:10px 14px}
+.note b{color:var(--acc)}
+.why{background:var(--ok2);border-radius:10px;padding:10px 14px}.why b{color:var(--ok)}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.flow .b{flex:1 1 130px;background:var(--pri2);border-radius:12px;padding:10px 12px;display:grid;gap:2px;text-align:center}
+.flow .b small{font-size:12.5px;color:var(--acc);font-weight:800}
+.flow .b b{font-size:16px}
+.flow .b span{font-size:14px;color:var(--mut)}
+.flow .ar{flex:none;align-self:center;font-size:22px;color:var(--pri);font-weight:800}
+@media(max-width:600px){.flow{flex-direction:column}.flow .ar{transform:rotate(-90deg);align-self:center;line-height:1}}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.box{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:6px;align-content:start}
+.box h3{font-size:17px}
+.box.a{border-color:var(--c1);background:var(--c1b)}.box.a h3{color:var(--c1)}
+.box.b{border-color:var(--c2);background:var(--c2b)}.box.b h3{color:var(--c2)}
+.box ul,.slide ul,.slide ol{margin:0;padding-inline-start:20px}
+.box li,.slide li{margin-bottom:3px}
+.chain{display:grid;gap:6px;counter-reset:c}
+.chain div{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--sf)}
+.chain div::before{counter-increment:c;content:counter(c);flex:none;width:28px;height:28px;border-radius:50%;background:var(--pri);color:var(--on);display:grid;place-items:center;font-weight:800;font-size:14px}
+.chain div em{font-style:normal;margin-inline-start:auto;font-size:12.5px;font-weight:800;color:var(--acc);background:var(--acc2);border-radius:6px;padding:0 8px;white-space:nowrap}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.map .m{border-radius:14px;padding:10px 12px;display:grid;gap:2px;border:1.5px solid var(--line)}
+.map .m small{font-weight:800;color:var(--acc);font-size:13px}.map .m b{font-size:16px}.map .m span{font-size:14px;color:var(--mut)}
+.map .m.mi{background:var(--c1b);border-color:var(--c1)}.map .m.ma{background:var(--c2b);border-color:var(--c2)}
+.band{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font-weight:800;font-size:14px}.band .x{color:var(--c1)}.band .y{color:var(--c2)}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:right;vertical-align:top}
+th{background:var(--pri2);color:var(--pri)}
+.scroll{overflow-x:auto}
+svg{max-width:100%;height:auto;display:block;margin:0 auto}
+svg text{font-family:'Tajawal',sans-serif;fill:var(--ink)}
+details{border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--sf)}
+details summary{cursor:pointer;font-weight:700;list-style:none;display:flex;gap:10px;align-items:flex-start;min-height:28px}
+details summary::before{content:"؟";flex:none;width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--on);display:grid;place-items:center;font-weight:800}
+details[open] summary::before{content:"✓";background:var(--ok)}
+details .ans{margin-top:8px;background:var(--ok2);border-radius:10px;padding:8px 12px}
+.hint{color:var(--mut);font-size:14.5px}
+.nav{position:fixed;inset:auto 0 0 0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+.nav .in{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.nav button{border:0;border-radius:12px;padding:10px 18px;font-weight:800;min-height:46px}
+#next{background:var(--pri);color:var(--on)}#prev{background:var(--pri2);color:var(--pri)}
+#prev:disabled,#next:disabled{opacity:.35;cursor:default}
+.dots{flex:1;display:flex;gap:4px;justify-content:center;flex-wrap:wrap}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--line);cursor:pointer}
+.dots i.on{background:var(--pri);width:22px;border-radius:6px}
+.pos{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+body.all .nav{display:none}
+</style>
+
+<header class="top"><div class="in">
+<div><h1>خريطة الربط بين المحاضرات</h1><p>مبادئ الاقتصاد الجزئي · المحاضرات 3 إلى 10 · للفهم قبل الحفظ</p></div>
+<div class="tr"><a class="back" href="../" title="العودة إلى مكتبتي الدراسية">المكتبة</a><div class="mode" role="group" aria-label="طريقة العرض"><button id="m1" aria-pressed="true">شريحة شريحة</button><button id="m2" aria-pressed="false">عرض الكل</button></div></div>
+</div></header>
+
+<main id="deck">
+
+<section class="slide">
+<div class="lec"><span>الصورة الكبيرة</span></div>
+<h2>المحاضرات الثماني قصة واحدة</h2>
+<p class="lead">كل محاضرة تجيب عن سؤال تركته المحاضرة التي قبلها. إذا فهمت السؤال الذي يربط كل محاضرة بالتي بعدها، صارت المادة كلها متصلة في ذهنك بدل أن تكون معلومات منفصلة.</p>
+<div class="band"><span class="x">◀ الاقتصاد الجزئي: فرد، منشأة، سوق</span><span class="y">الاقتصاد الكلي: الاقتصاد كله ▶</span></div>
+<div class="map">
+<div class="m mi"><small>م3</small><b>السوق</b><span>أين يلتقي البائع والمشتري؟</span></div>
+<div class="m mi"><small>م4</small><b>المستهلك</b><span>لماذا يشتري أقل إذا ارتفع السعر؟</span></div>
+<div class="m mi"><small>م5</small><b>المنتج</b><span>كم ينتج ليعظّم ربحه؟</span></div>
+<div class="m mi"><small>م6–7</small><b>المنافسة الكاملة</b><span>ماذا يفعل إذا كان السعر مفروضاً عليه؟</span></div>
+<div class="m ma"><small>م8</small><b>الناتج المحلي</b><span>كم أنتجت كل الأسواق معاً؟</span></div>
+<div class="m ma"><small>م9</small><b>النقود</b><span>بماذا نتبادل ونقيس هذا الإنتاج؟</span></div>
+<div class="m ma"><small>م10</small><b>البنوك والسياسة النقدية</b><span>من يتحكم في كمية النقود؟</span></div>
+</div>
+<div class="note"><b>الخيط الذي يربطها:</b> نبدأ من شخص واحد يشتري ومنشأة واحدة تبيع، ثم نجمع كل البيع والشراء في الدولة فنحصل على الناتج المحلي، ثم نسأل عن النقود التي تمر بها كل هذه العمليات، وعن البنك المركزي الذي يتحكم فيها.</div>
+</section>
+
+<section class="slide">
+<div class="lec"><span>م3</span></div>
+<h2>البداية: السوق يجمع طرفين يحتاج كلٌّ منهما الآخر</h2>
+<p>السوق هو الآلية التي يتفاعل فيها البائع والمشتري، سواء في مكان مادي أو افتراضي. وفيه قطاعان يتبادلان الأدوار:</p>
+<div class="flow">
+<div class="b"><small>قطاع المستهلكين</small><b>يشتري السلع</b><span>ويبيع عمله ورأس ماله</span></div>
+<div class="ar">⇄</div>
+<div class="b"><small>قطاع الأعمال</small><b>يبيع السلع</b><span>ويشتري العمل ورأس المال</span></div>
+</div>
+<div class="two">
+<div class="box a"><h3>جانب المشتري = الطلب</h3><p>علاقة <b>عكسية</b> بين السعر والكمية، فالمنحنى ينحدر من أعلى اليسار إلى أسفل اليمين. المحور الأفقي = الكمية، والعمودي = السعر.</p></div>
+<div class="box b"><h3>جانب البائع = العرض</h3><p>علاقة <b>طردية</b> بين السعر والكمية، فالمنحنى يصعد من أسفل اليسار إلى أعلى اليمين.</p></div>
+</div>
+<div class="big">يلتقي المنحنيان عند سعر التوازن. إذا زاد المعروض على المطلوب صار عندنا <b>فائض عرض</b> (مثال: مطلوب 40 ومعروض 80)، وإذا زاد المطلوب على المعروض صار <b>فائض طلب</b>.</div>
+<div class="note"><b>السؤال المفتوح:</b> لماذا ينزل منحنى الطلب ويصعد منحنى العرض؟ المحاضرة 4 تفسّر الطلب، والمحاضرة 5 تفسّر العرض.</div>
+</section>
+
+<section class="slide">
+<div class="lec"><span>م3</span></div>
+<h2>حركة على المنحنى أم انتقال للمنحنى؟</h2>
+<p>هذه أكثر نقطة تتكرر في الأسئلة، وفهمها يغنيك عن حفظ أمثلة كثيرة:</p>
+<svg viewBox="0 0 420 220" role="img" aria-label="منحنى عرض ينتقل إلى اليمين">
+<line x1="50" y1="190" x2="400" y2="190" stroke="currentColor" stroke-width="2" opacity=".6"/>
+<line x1="50" y1="190" x2="50" y2="15" stroke="currentColor" stroke-width="2" opacity=".6"/>
+<text x="400" y="210" text-anchor="end" font-size="13">الكمية</text>
+<text x="44" y="18" text-anchor="end" font-size="13">السعر</text>
+<line x1="80" y1="175" x2="260" y2="35" stroke="var(--c2)" stroke-width="3"/>
+<line x1="150" y1="175" x2="330" y2="35" stroke="var(--c2)" stroke-width="3" stroke-dasharray="7 5"/>
+<text x="250" y="28" font-size="13" fill="var(--c2)" text-anchor="middle">العرض</text>
+<text x="335" y="28" font-size="13" fill="var(--c2)" text-anchor="middle">بعد الإعانة</text>
+<path d="M205 105 L250 105" stroke="var(--acc)" stroke-width="2.5" marker-end="url(#ah)"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--acc)"/></marker></defs>
+</svg>
+<div class="two">
+<div class="box a"><h3>تغيّر سعر السلعة نفسها</h3><p><b>حركة على المنحنى نفسه</b>، فتتغير الكمية المطلوبة أو المعروضة فقط.</p></div>
+<div class="box b"><h3>تغيّر أي عامل آخر</h3><p><b>ينتقل المنحنى كله</b>: الدخل والأذواق وأسعار السلع البديلة والمكملة تنقل الطلب، والإعانات تنقل العرض إلى اليمين.</p></div>
+</div>
+<div class="why"><b>لماذا تنقل الإعانة العرض إلى اليمين؟</b> لأنها تخفض تكاليف الإنتاج، فيستطيع المنتج أن يعرض كمية أكبر عند كل سعر. وهذه الفكرة نفسها تعود معك في المحاضرة 5 عن التكاليف.</div>
+</section>
+
+<section class="slide">
+<div class="lec"><span>م4</span><span>يفسّر م3</span></div>
+<h2>وراء منحنى الطلب: لماذا نشتري أقل كلما ارتفع السعر؟</h2>
+<p>المستهلك <b>رشيد</b>: يريد أقصى منفعة من دخله المحدود. و<b>المنفعة الحدية</b> هي التغير في المنفعة الكلية بسبب وحدة إضافية، وهي تقل مع كل وحدة:</p>
+<div class="scroll"><table><tr><th>الوجبة</th><th>الأولى</th><th>الثانية</th><th>الثالثة</th><th>الرابعة</th></tr><tr><td>المنفعة الحدية</td><td>10</td><td>8</td><td>5</td><td>1</td></tr></table></div>
+<div class="chain">
+<div>كل وحدة إضافية تعطيك منفعة أقل <em>تناقص المنفعة الحدية</em></div>
+<div>فلن تدفع فيها نفس السعر الذي دفعته في الأولى <em>الرشد الاقتصادي</em></div>
+<div>إذن لن تشتري كمية أكبر إلا إذا انخفض السعر <em>قانون الطلب</em></div>
+<div>فينحدر منحنى الطلب من أعلى اليسار إلى أسفل اليمين <em>م3</em></div>
+</div>
+<div class="why"><b>والمنفعة الكلية؟</b> تزيد لكن بمعدل متناقص (10، ثم 18، ثم 23، ثم 24) حتى تصل إلى أقصاها، ثم قد تبدأ في التناقص.</div>
+<div class="note"><b>الربط:</b> قانون تناقص المنفعة الحدية هو "السبب"، وقانون الطلب في المحاضرة 3 هو "النتيجة".</div>
+</section>
+
+<section class="slide">
+<div class="lec"><span>م4</span><span>يفسّر م3</span></div>
+<h2>الدخل والأسعار يحددان ما يستطيع المستهلك شراءه</h2>
+<p><b>منحنيات السواء</b> تمثل ما يرغب فيه المستهلك، و<b>خط الدخل</b> يمثل ما يقدر عليه. ويختار المستهلك أعلى منحنى سواء يستطيع الوصول إليه بدخله.</p>
+<div class="two">
+<div class="box a"><h3>زاد الدخل</h3><p>ينتقل خط الدخل <b>للخارج موازياً</b> لنفسه، فيستطيع الوصول إلى منحنى سواء أعلى، أي إشباع أكبر.</p><p class="hint">وفي المحاضرة 3: زيادة الدخل تنقل منحنى الطلب كله.</p></div>
+<div class="box b"><h3>تغيّر سعر سلعة واحدة</h3><p>يدور خط الدخل حول نقطة تقاطعه مع محور السلعة الأخرى.</p><p class="hint">وفي المحاضرة 3: هذه حركة على منحنى طلب تلك السلعة.</p></div>
+</div>
+<div class="why"><b>خصائص منحنى السواء باختصار:</b> ميله سالب، ولا تتقاطع المنحنيات، وكلما ابتعد المنحنى عن نقطة الأصل زاد الإشباع.</div>
+</section>
+
+<section class="slide">
+<div class="lec"><span>م5</span><span>يفسّر م3</span></div>
+<h2>وراء منحنى العرض: المنتج يوازن بين الإيراد والتكلفة</h2>
+<p>هدف المنتج <b>تعظيم الربح</b>، وليس تعظيم الإيراد. والربح = الإيراد الكلي − التكاليف الكلية، والإيراد الكلي = السعر × الكمية (مثال: 50 ريالاً × 100 وحدة = 5,000 ريال).</p>
+<div class="two">
+<div class="box a"><h3>الإيراد الحدي <span class="f">MR</span></h3><p>ما تضيفه الوحدة الأخيرة إلى الإيراد.</p></div>
+<div class="box b"><h3>التكلفة الحدية <span class="f">MC</span></h3><p>ما تضيفه الوحدة الأخيرة إلى التكلفة، وهي <b>متزايدة</b>.</p></div>
+</div>
+<div class="chain">
+<div>إذا كان <span class="f">MR &gt; MC</span> فالوحدة الإضافية مربحة، فيزيد الإنتاج <em>زِد</em></div>
+<div>إذا كان <span class="f">MR &lt; MC</span> فالوحدة الأخيرة خاسرة، فيقلل الإنتاج <em>قلّل</em></div>
+<div>يتوقف عند <span class="f">MR = MC</span> مع تكلفة حدية متزايدة، وهنا يحقق أقصى ربح أو أقل خسارة <em>توازن المنتج</em></div>
+</div>
+<div class="note"><b>الربط مع م3:</b> لأن التكلفة الحدية تتزايد، لا يقبل المنتج إنتاج كمية أكبر إلا بسعر أعلى. وهذا بالضبط سبب صعود منحنى العرض.</div>
+</section>
+
+<section class="slide">
+<div class="lec"><span>م5</span><span>م6–7</span></div>
+<h2>نوع السوق يحدد: هل يصنع المنتج السعر أم يتلقاه؟</h2>
+<div class="two">
+<div class="box a"><h3>المنافسة الكاملة (م6–7)</h3><ul><li>منتجون كثيرون، والسلعة متجانسة.</li><li>إنتاج كل منتج جزء ضئيل من السوق، فهو <b>متقبل للسعر</b>.</li><li>منحنى الطلب الذي يواجهه <b>أفقي</b>، ومرونته لا نهائية.</li><li>كل وحدة تُباع بنفس السعر، فيكون <span class="f">P = MR</span>.</li><li>مثال: سوق القمح والأرز.</li></ul></div>
+<div class="box b"><h3>الاحتكار المطلق (م5)</h3><ul><li>بائع واحد فقط.</li><li>لا توجد بدائل قريبة للسلعة.</li><li>عوائق تمنع دخول منافسين جدد.</li><li>المحتكر <b>صانع للسعر</b>.</li></ul></div>
+</div>
+<div class="why"><b>خطوات حل مسألة المنافسة الكاملة:</b> (1) خذ سعر السوق، (2) حدّد تقاطع <span class="f">MC</span> مع <span class="f">MR</span>، (3) اقرأ الكمية المثلى، (4) قارن السعر بمتوسط التكلفة الكلية لتعرف الربح أو الخسارة.</div>
+<div class="note"><b>الربط:</b> القاعدة واحدة في السوقين: المنتج ينتج حتى <span class="f">MR = MC</span>. الفرق أن <span class="f">MR</span> في المنافسة الكاملة يساوي سعر السوق مباشرة، فتصبح القاعدة عندها <span class="f">P = MC</span>.</div>
+</section>
+
+<section class="slide">
+<div class="lec"><span>م6–7</span><span>يستخدم م5</span></div>
+<h2>قرار البقاء أو الإغلاق يعتمد على نوع التكلفة</h2>
+<p>نوعا التكاليف من المحاضرة 5 هما مفتاح هذا القرار: <b>الثابتة</b> يدفعها المنتج حتى لو توقف، و<b>المتغيرة</b> (مثل المواد الخام) تتوقف إذا توقف.</p>
+<div class="scroll"><table>
+<tr><th>إذا كان سعر السوق…</th><th>النتيجة</th><th>القرار</th></tr>
+<tr><td>أكبر من متوسط التكلفة الكلية</td><td>ربح اقتصادي</td><td>يستمر</td></tr>
+<tr><td>يساوي متوسط التكلفة الكلية <span class="f">P = ATC</span></td><td>ربح اقتصادي صفر (ربح عادي فقط)</td><td>يستمر</td></tr>
+<tr><td>أقل من متوسط التكلفة الكلية وأعلى من متوسط المتغيرة</td><td>خسارة، لكنه يغطي المتغيرة وجزءاً من الثابتة</td><td>يستمر في الأجل القصير</td></tr>
+<tr><td>أقل من متوسط التكلفة المتغيرة أو يساويه <span class="f">P ≤ AVC</span></td><td>نقطة الإغلاق</td><td>يتوقف، وخسارته = التكاليف الثابتة</td></tr>
+</table></div>
+<div class="why"><b>المنطق:</b> لو توقف المنتج سيخسر التكاليف الثابتة كاملة. فما دام الإنتاج يغطي المتغيرة ويخفف جزءاً من الثابتة، فالاستمرار أقل خسارة من التوقف.</div>
+</section>
+
+<section class="slide">
+<div class="lec"><span>م8</span><span>يجمع م3–7</span></div>
+<h2>من سوق واحد إلى الاقتصاد كله: الناتج المحلي الإجمالي</h2>
+<p>إلى الآن درسنا سوقاً واحداً ومنتجاً واحداً. المحاضرة 8 تجمع إنتاج <b>كل الأسواق</b> داخل الدولة في رقم واحد، وهنا ننتقل من الجزئي إلى <b>الكلي</b> الذي يدرس النمو والتضخم والبطالة والسياسات النقدية والمالية.</p>
+<div class="big">GDP = القيمة السوقية لكل السلع والخدمات <b>النهائية</b> المنتجة <b>داخل حدود الدولة</b> خلال سنة، أياً كانت جنسية المنتج. أما GNP فيقيس إنتاج <b>مواطني الدولة</b> أينما كانوا.</div>
+<div class="flow">
+<div class="b"><small>المزارع</small><b>قمح 100</b><span>قيمة مضافة 100</span></div><div class="ar">←</div>
+<div class="b"><small>المطحنة</small><b>دقيق 250</b><span>قيمة مضافة 150</span></div><div class="ar">←</div>
+<div class="b"><small>المخبز</small><b>خبز 400</b><span>قيمة مضافة 150</span></div>
+</div>
+<div class="why"><b>لماذا السلع النهائية فقط؟</b> لأن القمح دخل في سعر الدقيق، والدقيق دخل في سعر الخبز. لو جمعنا الثلاثة (100 + 250 + 400) لحسبنا القمح ثلاث مرات. مجموع القيم المضافة 400 يساوي سعر الخبز النهائي.</div>
+<div class="two"><div class="box a"><h3>طريقة القيمة المضافة</h3><p>نجمع ما يضيفه كل منتج في كل مرحلة، كمثال الخبز.</p></div><div class="box b"><h3>طريقة الدخل</h3><p>الأجور + الإيجار + الفائدة + الأرباح، ثم نضيف الضرائب غير المباشرة ونطرح الإعانات.</p></div></div>
+<div class="note"><b>الربط مع م5:</b> كل مرحلة هنا منتج من المحاضرة 5 يشتري مدخلاته ويضيف عليها ويبيع. والناتج المحلي هو مجموع ما أضافه كل هؤلاء المنتجين.</div>
+</section>
+
+<section class="slide">
+<div class="lec"><span>م8</span><span>تمهيد لـ م9–10</span></div>
+<h2>الاسمي والحقيقي: لماذا نحتاج أن نعرف عن النقود؟</h2>
+<p>إذا ارتفع الناتج المحلي، فقد يكون السبب أننا أنتجنا أكثر، أو أن الأسعار ارتفعت فقط. لذلك يوجد قياسان:</p>
+<div class="two">
+<div class="box a"><h3>GDP الاسمي</h3><p>بأسعار السنة الحالية، فيتأثر بالتضخم.</p></div>
+<div class="box b"><h3>GDP الحقيقي</h3><p>بأسعار سنة أساس ثابتة، فيقيس النمو الفعلي.</p></div>
+</div>
+<div class="big">النمو الحقيقي ≈ النمو الاسمي − التضخم. مثال: 5% − 3% = 2%.</div>
+<div class="note"><b>الربط:</b> التضخم هو ارتفاع مستمر في المستوى العام للأسعار، وهو ظاهرة نقدية. ولذلك تأتي المحاضرة 9 عن النقود، والمحاضرة 10 عن البنك المركزي الذي يحارب التضخم.</div>
+<div class="why"><b>قيد مهم:</b> الناتج المحلي لا يحسب الأنشطة غير السوقية مثل العمل المنزلي غير المدفوع، فلا يعكس الرفاهية بدقة.</div>
+</section>
+
+<section class="slide">
+<div class="lec"><span>م9</span><span>يخدم م3 و م8</span></div>
+<h2>النقود: الأداة التي تجعل السوق ممكناً</h2>
+<p>قبل النقود كانت <b>المقايضة</b>: تبادل سلعة بسلعة دون وسيط، ومشكلتها أن البيع لا يتم إلا إذا أراد كل طرف ما يملكه الآخر. النقود حلّت ذلك، ولكل وظيفة من وظائفها مكان فيما درسناه:</p>
+<div class="scroll"><table>
+<tr><th>الوظيفة</th><th>معناها</th><th>أين رأيناها؟</th></tr>
+<tr><td><b>وسيط للتبادل</b></td><td>تسهّل البيع والشراء وتلغي مشكلة تطابق الرغبات</td><td>كل تبادل في السوق (م3)</td></tr>
+<tr><td><b>وحدة للحساب</b></td><td>مقياس موحد للأسعار والمقارنة بينها، كمقارنة سكن جامعي بـ10,000 ريال بسكن خاص بـ15,000 ريال</td><td>السعر في منحنى الطلب والعرض (م3)، وقيمة الناتج المحلي (م8)</td></tr>
+<tr><td><b>مخزن للقيمة</b></td><td>تحفظ القوة الشرائية للمستقبل</td><td>المدخرات التي تذهب إلى البنوك (م10)</td></tr>
+</table></div>
+<div class="two">
+<div class="box a"><h3>أنواع النقود</h3><p><b>سلعية</b> لها قيمة في ذاتها كالذهب. <b>إلزامية</b> قيمتها من قانون الدولة لا من الذهب. <b>رقمية</b> إلكترونية فقط.</p></div>
+<div class="box b"><h3>خطر النقود الإلزامية</h3><p>بما أنها بلا غطاء، فطباعتها بكميات تفوق حجم الاقتصاد تسبب <b>التضخم</b>، وقيمتها تعتمد على الثقة.</p></div>
+</div>
+<div class="why"><b>في السعودية:</b> البنك المركزي (ساما) وحده يصدر الريال، ورؤية 2030 تستهدف أن تصل المعاملات غير النقدية إلى 70%.</div>
+<div class="note"><b>السؤال المفتوح:</b> من يقرر كمية النقود حتى لا يحدث تضخم؟ الجواب في المحاضرة 10.</div>
+</section>
+
+<section class="slide">
+<div class="lec"><span>م10</span><span>يستخدم م9</span></div>
+<h2>البنوك: من مدخرات الناس إلى قروض تحرّك السوق</h2>
+<div class="flow">
+<div class="b"><small>أصحاب الفائض</small><b>المودعون</b><span>يأخذون فائدة 2%</span></div><div class="ar">←</div>
+<div class="b"><small>الوسيط</small><b>البنك التجاري</b><span>الربح = هامش الفائدة</span></div><div class="ar">←</div>
+<div class="b"><small>أصحاب العجز</small><b>المقترضون</b><span>يدفعون فائدة 7%</span></div>
+</div>
+<p>وظائف البنوك الثلاث: <b>الوساطة المالية</b>، و<b>خلق النقود</b> بالإقراض، و<b>تسهيل المدفوعات</b>.</p>
+<div class="two">
+<div class="box a"><h3>البنك التجاري</h3><p>يتعامل مع الجمهور ويهدف للربح. مثل الأهلي والراجحي.</p></div>
+<div class="box b"><h3>البنك المركزي (ساما)</h3><p>بنك البنوك، لا يتعامل مع الجمهور. يصدر العملة، ويدير السياسة النقدية، ويشرف على البنوك، ويدير الاحتياطي الأجنبي.</p></div>
+</div>
+<div class="note"><b>الربط مع م9:</b> المال المودع هو وظيفة "مخزن القيمة"، وعندما يقرضه البنك يعود "وسيطاً للتبادل" في السوق، فتزيد كمية النقود المتداولة.</div>
+</section>
+
+<section class="slide">
+<div class="lec"><span>م10</span><span>يغلق الدائرة مع م3 و م8</span></div>
+<h2>البنك المركزي يحرّك الاقتصاد كله بثلاث أدوات</h2>
+<p><b>السياسة النقدية:</b> قرارات البنك المركزي للتأثير على حجم المعروض النقدي وأسعار الفائدة، لتحقيق استقرار الأسعار وخفض البطالة. وأدواتها: سعر الفائدة، وعمليات السوق المفتوح (بيع وشراء السندات)، ونسبة الاحتياطي الإلزامي.</p>
+<div class="two">
+<div class="box a"><h3>ركود وبطالة ← سياسة توسعية</h3><ul><li>يخفض سعر الفائدة.</li><li>يشتري السندات الحكومية (السوق المفتوح).</li><li>يخفض نسبة الاحتياطي الإلزامي.</li></ul><p><b>النتيجة:</b> نقود أكثر في الاقتصاد.</p></div>
+<div class="box b"><h3>تضخم ← سياسة انكماشية</h3><ul><li>يرفع سعر الفائدة.</li><li>يبيع السندات الحكومية.</li><li>يرفع نسبة الاحتياطي الإلزامي.</li></ul><p><b>النتيجة:</b> نقود أقل في الاقتصاد.</p></div>
+</div>
+<p><b>تتبّع أثر خفض الفائدة عبر كل المحاضرات:</b></p>
+<div class="chain">
+<div>البنك المركزي يخفض الفائدة <em>م10</em></div>
+<div>الاقتراض يصبح أرخص، فتزيد النقود المتداولة <em>م9–10</em></div>
+<div>يزيد دخل المستهلكين المتاح للإنفاق، فينتقل منحنى الطلب إلى اليمين <em>م3–4</em></div>
+<div>المنتجون يرون MR أعلى من MC، فيزيدون الإنتاج <em>م5–7</em></div>
+<div>يرتفع الناتج المحلي الحقيقي وتقل البطالة <em>م8</em></div>
+</div>
+<div class="why"><b>والعكس مع التضخم:</b> رفع الفائدة يقلل الاقتراض والإنفاق، فيقل الطلب، فتهدأ الأسعار.</div>
+</section>
+
+<section class="slide">
+<div class="lec"><span>لأسئلة صح وخطأ</span></div>
+<h2>الفخاخ التي تتكرر في أسئلة صح وخطأ</h2>
+<p class="hint">أغلب العبارات الخاطئة في بنك الأسئلة تبدّل كلمة واحدة. إذا عرفت الكلمة الصحيحة، عرفت الإجابة.</p>
+<div class="scroll"><table>
+<tr><th>العبارة الخاطئة تقول…</th><th>والصحيح…</th><th>م</th></tr>
+<tr><td>العوامل غير السعرية تحرك الكمية <b>على المنحنى</b></td><td>تنقل <b>المنحنى كله</b></td><td>3</td></tr>
+<tr><td>منفعة الكوب الثالث <b>أكبر</b> من الثاني</td><td><b>أقل</b>، فالمنفعة الحدية تتناقص</td><td>4</td></tr>
+<tr><td>منحنى السواء الأبعد = إشباع <b>أقل</b></td><td>إشباع <b>أعلى</b></td><td>4</td></tr>
+<tr><td>منحنى السواء <b>يصعد</b> من أسفل اليسار</td><td>ميله <b>سالب</b>، فهو ينحدر</td><td>4</td></tr>
+<tr><td>هدف المنتج تعظيم <b>الإيراد</b></td><td>تعظيم <b>الربح</b></td><td>5</td></tr>
+<tr><td>التكاليف <b>الثابتة</b> تتغير مع الإنتاج كالمواد الخام</td><td>هذه <b>المتغيرة</b></td><td>5</td></tr>
+<tr><td>المنتج في المنافسة الكاملة <b>صانع</b> للسعر</td><td><b>متقبل</b> للسعر</td><td>5، 6–7</td></tr>
+<tr><td>مرونة طلب المنشأة في المنافسة الكاملة <b>صفر</b></td><td>الطلب <b>أفقي</b> ومرونته <b>لا نهائية</b></td><td>6–7</td></tr>
+<tr><td>إذا نزل السعر تحت <b>ATC</b> يغلق فوراً</td><td>يغلق فقط تحت <b>AVC</b></td><td>6–7</td></tr>
+<tr><td>الاقتصاد <b>الجزئي</b> يدرس التضخم والبطالة</td><td>هذا <b>الكلي</b></td><td>8</td></tr>
+<tr><td>تُحسب السلع <b>الوسيطة</b> في GDP</td><td><b>النهائية فقط</b></td><td>8</td></tr>
+<tr><td>المقايضة تعتمد على <b>وسيط</b></td><td>تبادل مباشر <b>بلا وسيط</b></td><td>9</td></tr>
+<tr><td>النقود الإلزامية مغطاة <b>بالذهب</b></td><td>قيمتها من <b>قانون الدولة</b></td><td>9</td></tr>
+<tr><td><b>مخزن القيمة</b> يلغي الحاجة لتطابق الرغبات</td><td>هذا <b>وسيط التبادل</b></td><td>9</td></tr>
+<tr><td>البنك المركزي يهدف <b>للربح</b> ويتعامل مع الجمهور</td><td>هذا <b>البنك التجاري</b></td><td>10</td></tr>
+<tr><td>السياسة <b>الانكماشية</b> تزيد المعروض النقدي</td><td><b>تقلله</b>؛ التوسعية هي التي تزيده</td><td>10</td></tr>
+<tr><td>رفع الاحتياطي الإلزامي <b>يزيد</b> الإقراض</td><td><b>يقلل</b> الإقراض</td><td>10</td></tr>
+</table></div>
+</section>
+
+<section class="slide">
+<div class="lec"><span>مراجعة</span></div>
+<h2>جدول "إذا … إذن" يجمع المادة</h2>
+<div class="scroll"><table>
+<tr><th>إذا…</th><th>إذن…</th><th>المحاضرة</th></tr>
+<tr><td>ارتفع سعر السلعة نفسها</td><td>حركة على المنحنى، وتقل الكمية المطلوبة</td><td>3</td></tr>
+<tr><td>ارتفع سعر سلعة بديلة</td><td>يزيد الطلب على سلعتنا (علاقة طردية)</td><td>3</td></tr>
+<tr><td>ارتفع سعر سلعة مكملة</td><td>يقل الطلب على سلعتنا (علاقة عكسية)</td><td>3</td></tr>
+<tr><td>قدّمت الدولة إعانات للمنتجين</td><td>ينتقل العرض إلى اليمين</td><td>3</td></tr>
+<tr><td>استهلكت وحدة إضافية</td><td>تقل المنفعة الحدية</td><td>4</td></tr>
+<tr><td>زاد الدخل</td><td>ينتقل خط الدخل للخارج موازياً</td><td>4</td></tr>
+<tr><td><span class="f">MR &gt; MC</span></td><td>زِد الإنتاج</td><td>5</td></tr>
+<tr><td>السعر أقل من متوسط التكلفة المتغيرة</td><td>أغلق، وخسارتك = التكاليف الثابتة</td><td>6–7</td></tr>
+<tr><td>حسبنا الدقيق والخبز معاً</td><td>ازدواجية، فنحسب النهائي أو القيمة المضافة</td><td>8</td></tr>
+<tr><td>زاد GDP الاسمي 5% والتضخم 3%</td><td>النمو الحقيقي 2%</td><td>8</td></tr>
+<tr><td>طُبعت نقود بلا غطاء بكثرة</td><td>تضخم</td><td>9</td></tr>
+<tr><td>رفع البنك المركزي الاحتياطي الإلزامي</td><td>تقل قدرة البنوك على الإقراض</td><td>10</td></tr>
+</table></div>
+</section>
+
+<section class="slide">
+<div class="lec"><span>اختبر فهمك</span></div>
+<h2>أسئلة ربط: فكّر أولاً ثم اكشف الإجابة</h2>
+<p class="hint">هذه الأسئلة ليست من بنك الأسئلة، بل تختبر هل فهمت العلاقة بين المحاضرات. وكل أسئلة البنك بإجاباتها موجودة في ملف البنك والاختبار التفاعلي.</p>
+<details><summary>ما علاقة قانون تناقص المنفعة الحدية بقانون الطلب؟</summary><div class="ans">تناقص المنفعة الحدية (م4) هو سبب قانون الطلب (م3). لأن كل وحدة إضافية تعطي منفعة أقل، فلن يشتري المستهلك المزيد إلا بسعر أقل، فينزل منحنى الطلب.</div></details>
+<details><summary>لماذا يكون <span class="f">P = MR</span> في المنافسة الكاملة ولا يكون كذلك عند المحتكر؟</summary><div class="ans">المنتج في المنافسة الكاملة متقبل للسعر، فكل وحدة يبيعها بنفس سعر السوق، فيصبح الإيراد الحدي هو السعر. أما المحتكر فهو صانع للسعر ويواجه طلب السوق كله، فإذا أراد بيع كمية أكبر عليه أن يخفض السعر.</div></details>
+<details><summary>ما الذي يربط التكاليف الثابتة (م5) بقرار الإغلاق (م6–7)؟</summary><div class="ans">التكاليف الثابتة تُدفع حتى لو توقف المنتج. لذلك يستمر ما دام السعر يغطي التكاليف المتغيرة، ويتوقف فقط إذا نزل السعر تحت متوسط التكلفة المتغيرة، وعندها تكون خسارته = التكاليف الثابتة.</div></details>
+<details><summary>لماذا يعتمد الناتج المحلي (م8) على فكرة القيمة المضافة لدى المنتجين (م5)؟</summary><div class="ans">لأن كل منتج يشتري مدخلات من منتج آخر. لو جمعنا كل المبيعات لحسبنا المدخلات أكثر من مرة. لذلك نجمع ما يضيفه كل منتج فقط، أو قيمة السلعة النهائية فقط.</div></details>
+<details><summary>كيف يمكن لقرار البنك المركزي برفع الاحتياطي الإلزامي أن يخفض التضخم؟</summary><div class="ans">رفع الاحتياطي يقلل ما تستطيع البنوك إقراضه (م10)، فتقل النقود المتداولة (م9)، فيقل إنفاق الناس وينتقل الطلب إلى اليسار (م3)، فتهدأ الأسعار ويقل التضخم الذي يجعل GDP الاسمي يبدو أكبر من الحقيقي (م8).</div></details>
+<details><summary>أي وظيفة للنقود تجعل البنوك ممكنة؟ ولماذا؟</summary><div class="ans">وظيفة <b>مخزن القيمة</b> (م9). لأن الناس يستطيعون حفظ قوتهم الشرائية وإيداعها، فيجمعها البنك ويقرضها لغيرهم (م10).</div></details>
+</section>
+
+</main>
+
+<nav class="nav" aria-label="التنقل بين الشرائح"><div class="in">
+<button id="prev">السابق</button>
+<div class="dots" id="dots"></div>
+<span class="pos" id="pos"></span>
+<button id="next">التالي</button>
+</div></nav>
+
+<script>
+{
+const S=[...document.querySelectorAll('.slide')];
+const dots=document.getElementById('dots'),pos=document.getElementById('pos'),prev=document.getElementById('prev'),next=document.getElementById('next');
+const m1=document.getElementById('m1'),m2=document.getElementById('m2');
+let i=0,mode='one';
+const H=window.claude?.hot;
+dots.innerHTML=S.map((_,k)=>`<i data-k="${k}" title="شريحة ${k+1}"></i>`).join('');
+function show(k){
+  i=Math.max(0,Math.min(S.length-1,k));
+  S.forEach((s,n)=>s.classList.toggle('on',n===i));
+  [...dots.children].forEach((d,n)=>d.classList.toggle('on',n===i));
+  pos.textContent=`${i+1} / ${S.length}`;
+  prev.disabled=i===0;next.disabled=i===S.length-1;
+  if(mode==='one')scrollTo(0,0);
+}
+function setMode(m){
+  mode=m;document.body.className=m;
+  m1.setAttribute('aria-pressed',m==='one');m2.setAttribute('aria-pressed',m==='all');
+  if(m==='all')S[i].scrollIntoView();else show(i);
+}
+prev.onclick=()=>show(i-1);next.onclick=()=>show(i+1);
+dots.onclick=e=>{const k=e.target.dataset.k;if(k!==undefined)show(+k)};
+m1.onclick=()=>setMode('one');m2.onclick=()=>setMode('all');
+addEventListener('keydown',e=>{if(mode!=='one'||e.target.closest('summary'))return;if(e.key==='ArrowLeft')show(i+1);if(e.key==='ArrowRight')show(i-1)});
+H?.snapshot(()=>({i,mode}));
+const boot=d=>{i=d?.i|0;setMode(d?.mode==='all'?'all':'one');show(i)};
+H?.ready?H.ready(boot):boot(H?.data??{});
+}
+</script>
+</body>
+</html>
