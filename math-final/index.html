@@ -133,7 +133,7 @@ function home(){
    <div id="topics" class="card hide"><div class="chips">${T.map((t,i)=>`<button class="chip" data-t="${i}">${t} (${ITEMS.filter(x=>x.t===i).length})</button>`).join('')}</div><button class="btn" id="goT" disabled>ابدأ</button></div>
    <button class="mode" data-m="ess"><span class="ic">✎</span><span><b>المسائل المقالية</b><span>٥ مسائل: حاول على ورقتك، ثم افتح الحل خطوة خطوة، وقيّم حلك.</span></span></button>
    <button class="mode" data-m="wrong" ${wrong?'':'disabled style="opacity:.5"'}><span class="ic">!</span><span><b>أخطائي</b><span>${wrong?wrong+' سؤالاً أخطأت فيها سابقاً، تُحذف من القائمة عندما تجيبها صح':'لا توجد أخطاء محفوظة بعد'}</span></span></button>
-   <p class="muted sm">تُحفظ إجاباتك ونتائجك على هذا الجهاز. <a href="../math/pdf/final-bank-solved.pdf" target="_blank" rel="noopener">البنك محلولاً PDF</a> · <a href="../math/pdf/final-bank-study.pdf" target="_blank" rel="noopener">شرح الدروس من البنك PDF</a></p>`;
+   <p class="muted sm">تُحفظ إجاباتك ونتائجك على هذا الجهاز. <a href="../math/pdf/final-bank-solved.pdf" target="_blank" rel="noopener">البنك محلولاً PDF</a> · <a href="../math/pdf/final-bank-study.pdf" target="_blank" rel="noopener">شرح الدروس من البنك PDF</a> · <a href="../math/pdf/final-bank-extra.pdf" target="_blank" rel="noopener">الدروس غير المقررة (للاطلاع)</a></p>`;
   app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=b.dataset.m;
     if(m==='full')start('full','الاختبار الكامل',ITEMS.map(x=>x.id),{exam:1});
     if(m==='short')start('short','نموذج قصير',shuffle(ITEMS.filter(x=>x.k==='tf')).slice(0,10).sort((a,b)=>a.n-b.n).map(x=>x.id).concat(shuffle(ITEMS.filter(x=>x.k==='mc')).slice(0,10).sort((a,b)=>a.n-b.n).map(x=>x.id)),{exam:1,secs:25*60});
